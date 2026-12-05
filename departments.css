@@ -1,0 +1,185 @@
+/* =====================================================================
+   DEPARTAMENTOS · cada uno con su propio diseño
+   ===================================================================== */
+
+/* ---- base común del panel ---- */
+.dept-enhanced .department-page-content,.dept-enhanced .department-note{display:none}
+.dept-live-panel{--d1:#8b5cf6;--d2:#c4b5fd;--dbg:rgba(15,12,35,.72);margin:1.6rem auto 0;max-width:1120px;padding:clamp(1rem,3vw,2rem);border:1px solid rgba(255,255,255,.16);border-radius:22px;background:var(--dbg);box-shadow:0 16px 45px rgba(0,0,0,.22);color:#fff}
+.dept-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1.2rem}
+.dept-stat{padding:.9rem 1rem;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;gap:.15rem}
+.dept-stat b{font-size:1.7rem;line-height:1;color:var(--d2)}.dept-stat span{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.dept-about{padding:1.1rem 1.3rem;border-radius:16px;background:rgba(255,255,255,.06);border-left:4px solid var(--d1)}
+.dept-about h3{margin:0 0 .4rem;font-size:1.05rem;color:var(--d2)}.dept-about p{margin:.2rem 0 .6rem;line-height:1.6;opacity:.92}
+.dept-about ul{margin:0;padding-left:1.1rem;display:grid;gap:.25rem}.dept-about li::marker{color:var(--d1)}
+.dept-gate{text-align:center;padding:clamp(2rem,6vw,4rem) 1rem}.dept-gate-icon{font-size:3.2rem;margin-bottom:.5rem}
+.dept-gate h3{margin:.2rem 0 .6rem;font-size:1.6rem}.dept-gate p{max-width:46ch;margin:0 auto;line-height:1.7;opacity:.85}
+.dept-live-join{margin:1rem 0}
+.dept-locked,.dept-member-state,.dept-readonly{margin:0;padding:.8rem 1rem;border-radius:12px;background:rgba(255,255,255,.08)}
+.dept-live-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.2rem 0}
+.dept-live-tab{border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:.55rem 1rem;background:transparent;color:inherit;cursor:pointer;font-weight:700;transition:background .15s,transform .15s}
+.dept-live-tab:hover{transform:translateY(-1px);background:rgba(255,255,255,.1)}
+.dept-live-tab.active{background:var(--d1);border-color:var(--d1);color:#10091f}
+.dept-live-tab[hidden]{display:none}
+.dept-pane[hidden]{display:none}
+.dept-section-title{margin:.2rem 0 1rem;font-size:1.3rem;color:var(--d2)}
+.dept-muted{opacity:.75}
+.dept-chip{padding:.18rem .6rem;border-radius:999px;background:var(--d1);color:#10091f;font-weight:800;font-size:.72rem}
+.dept-chip-warn{background:#ffbe3c}
+.empty-state{padding:1.4rem;text-align:center;border:1px dashed rgba(255,255,255,.25);border-radius:14px;opacity:.85}
+
+/* formularios */
+.dept-create{padding:1rem;border:1px solid rgba(255,255,255,.18);border-radius:14px;margin-bottom:1rem}
+.dept-create summary{cursor:pointer;font-weight:800;color:var(--d2)}
+.dept-create form,.dept-election form{display:grid;gap:.75rem;margin-top:1rem}
+.dept-create label,.dept-election label{display:grid;gap:.35rem;font-weight:600}
+.dept-create input,.dept-create textarea,.dept-create select,.dept-election input,.dept-election select,.dept-note-input{width:100%;padding:.7rem;border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+p[role=status][data-type=error]{color:#ff9aa8}p[role=status][data-type=success]{color:#8be0a3}
+
+/* tarjetas de publicaciones */
+.dept-content-card{padding:1rem;margin:.8rem 0;border:1px solid rgba(255,255,255,.15);border-radius:16px;background:rgba(255,255,255,.05);overflow-wrap:anywhere;break-inside:avoid}
+.dept-content-card h4{margin:.5rem 0 .3rem;font-size:1.1rem}.dept-content-card p{white-space:pre-wrap;line-height:1.6;margin:.3rem 0 .6rem}
+.dept-content-card video,.dept-card-img{display:block;width:100%;max-height:360px;object-fit:cover;border-radius:12px;margin-bottom:.7rem}
+.dept-card-link{display:inline-block;margin-bottom:.6rem;color:var(--d2);font-weight:700}
+.dept-content-meta{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;font-size:.78rem;opacity:.9}
+.dept-content-card small{opacity:.7}
+.dept-review-actions,.dept-request-row{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem;align-items:center}
+.dept-review-actions button,.dept-request-row button{border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:.45rem .8rem;background:rgba(255,255,255,.1);color:inherit;cursor:pointer;font-weight:700}
+.dept-review-actions button:hover,.dept-request-row button:hover{background:var(--d1);color:#10091f}
+.dept-note-input{flex:1 1 220px;padding:.45rem .7rem}
+.dept-pending-requests{padding:1rem;margin-top:.8rem;border-radius:12px;background:rgba(255,190,60,.1)}
+.dept-request-row{justify-content:space-between;border-top:1px solid rgba(255,255,255,.12);padding:.5rem 0}
+
+/* integrantes */
+.dept-leaders,.dept-roster{display:grid;gap:.8rem;margin-bottom:1rem}
+.dept-leaders{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.dept-roster{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.dept-member{display:flex;gap:.8rem;align-items:center;padding:.8rem;border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:inherit;text-decoration:none;transition:transform .15s,border-color .15s}
+.dept-member:hover{transform:translateY(-3px);border-color:var(--d1)}
+.dept-member.is-leader{border-color:var(--d1);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+.dept-avatar{flex:none;width:52px;height:52px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--d1);color:#10091f;font-weight:900;font-size:1.3rem;border:2px solid var(--d2)}
+.dept-avatar img{width:100%;height:100%;object-fit:cover}
+.dept-member-info{display:grid;min-width:0}.dept-member-info b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dept-member-info small{opacity:.65}.dept-member-info em{font-style:normal;font-size:.78rem;font-weight:800;color:var(--d2);margin-top:.15rem}
+
+/* votaciones */
+.dept-candidates{padding-left:1.4rem}.dept-candidates li{margin:.5rem 0}
+.dept-winner{padding:.9rem 1rem;border-radius:12px;background:rgba(255,210,58,.15);font-size:1.05rem}
+.dept-election button.button{margin-top:.4rem}
+
+/* avisos flotantes (sustituyen a las ventanas del navegador) */
+#deptToasts{position:fixed;z-index:9999;right:1rem;bottom:1rem;display:grid;gap:.5rem;max-width:min(92vw,360px)}
+.dept-toast{padding:.8rem 1rem;border-radius:12px;background:#1b1238;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.4);animation:deptToast .25s ease}
+.dept-toast.success{border-color:#8be0a3}.dept-toast.error{border-color:#ff7b8f}
+@keyframes deptToast{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.department-lock{display:inline-block;margin:.6rem 0 0;padding:.3rem .7rem;border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3);font-size:.72rem;font-weight:800}
+
+/* =====================================================================
+   1) CONSEJO ESTUDIANTIL · institucional, dorado, mesa directiva
+   ===================================================================== */
+.department-page.department-council{background:linear-gradient(160deg,#0f1b3d,#1f2f6b 55%,#3a2a70)}
+.department-council .department-page-hero{border-color:#ffd23a88;background:linear-gradient(135deg,rgba(255,210,58,.12),rgba(10,15,45,.55));border-top:6px solid #ffd23a}
+.department-council .department-page-hero h2{font-family:var(--serif,Georgia,serif);letter-spacing:.01em}
+[data-layout=podium]{--d1:#ffd23a;--d2:#ffe58a;--dbg:rgba(10,16,48,.78)}
+[data-layout=podium] .dept-leaders .dept-member{flex-direction:column;text-align:center;padding:1.3rem 1rem;position:relative;border-width:2px}
+[data-layout=podium] .dept-leaders .dept-member::before{content:"★";position:absolute;top:.5rem;right:.8rem;color:#ffd23a}
+[data-layout=podium] .dept-avatar{width:76px;height:76px}
+[data-layout=podium] .dept-content-card{border-left:5px solid #ffd23a}
+
+/* =====================================================================
+   2) EQUIPO DE COMPUTACIÓN · terminal, cian, monoespaciado
+   ===================================================================== */
+.department-page.department-tech{background:radial-gradient(circle at 80% 0,#0e4a63 0,transparent 45%),linear-gradient(160deg,#04121f,#0a2a3d 60%,#102a55)}
+.department-tech .department-page-hero{font-family:ui-monospace,Menlo,Consolas,monospace;border-color:#29b6e888;background:rgba(2,12,22,.7)}
+.department-tech .department-page-hero h2::before{content:"> ";color:#29e8b6}
+.department-tech .department-page-hero h2::after{content:"_";color:#29e8b6;animation:deptBlink 1s steps(1) infinite}
+@keyframes deptBlink{50%{opacity:0}}
+[data-layout=terminal]{--d1:#29e8b6;--d2:#7be9ff;--dbg:rgba(2,12,22,.86);font-family:ui-monospace,Menlo,Consolas,monospace;border-color:#29b6e866}
+[data-layout=terminal]::before{content:"● ● ●  equipo-computacion.sh";display:block;margin:-.4rem 0 1rem;font-size:.78rem;letter-spacing:.08em;color:#29e8b6;opacity:.9}
+[data-layout=terminal] .dept-live-tab{border-radius:6px}.dept-live-panel[data-layout=terminal] .dept-live-tab::before{content:"$ ";opacity:.6}
+[data-layout=terminal] .dept-stat,[data-layout=terminal] .dept-member,[data-layout=terminal] .dept-about,[data-layout=terminal] .dept-content-card{border-radius:6px}
+[data-layout=terminal] .dept-content-card{border-left:3px solid #29e8b6;background:rgba(41,232,182,.05)}
+[data-layout=terminal] .dept-member::before{content:"</>";color:#29e8b6;font-size:.75rem}
+[data-layout=terminal] .dept-avatar{border-radius:8px}
+
+/* =====================================================================
+   3) EQUIPO DE ARTE · galería, rosa y naranja
+   ===================================================================== */
+.department-page.department-art{background:radial-gradient(circle at 10% 10%,#ff75bd55,transparent 40%),radial-gradient(circle at 90% 70%,#ff9b5555,transparent 40%),linear-gradient(150deg,#2a0b3f,#5b1a63 60%,#7d2a58)}
+.department-art .department-page-hero{border:3px solid #ff75bd;border-radius:34px 10px 34px 10px;background:rgba(40,8,50,.55);transform:rotate(-.6deg)}
+[data-layout=gallery]{--d1:#ff75bd;--d2:#ffc2e2;--dbg:rgba(38,9,52,.8)}
+[data-layout=gallery] .dept-live-list{columns:2 280px;column-gap:1rem}
+[data-layout=gallery] .dept-content-card{display:inline-block;width:100%;padding:.7rem;border-radius:18px;border:2px solid #ffffff30;background:rgba(255,255,255,.07);transform:rotate(-.4deg)}
+[data-layout=gallery] .dept-content-card:nth-child(even){transform:rotate(.5deg)}
+[data-layout=gallery] .dept-card-img{max-height:none;border-radius:12px}
+[data-layout=gallery] .dept-avatar{border-radius:42% 58% 55% 45%}
+[data-layout=gallery] .dept-live-tab{border-radius:14px 4px 14px 4px}
+
+/* =====================================================================
+   4) CLUB DE CIENCIAS · laboratorio, verde
+   ===================================================================== */
+.department-page.department-science{background:linear-gradient(160deg,#04261f,#0b4a3b 55%,#16513f)}
+.department-science .department-page-hero{border-style:dashed;border-color:#8be0a3aa;background:rgba(2,28,22,.6)}
+[data-layout=lab]{--d1:#8be0a3;--d2:#c3f5d0;--dbg:rgba(3,30,24,.82)}
+[data-layout=lab] .dept-content-card{border:2px dashed #8be0a380;background:rgba(139,224,163,.06);position:relative;padding-top:1.5rem}
+[data-layout=lab] .dept-content-card::before{content:"EXPEDIENTE";position:absolute;top:.45rem;right:.8rem;font-size:.62rem;letter-spacing:.2em;color:#8be0a3;opacity:.8}
+[data-layout=lab] .dept-stat{border-style:dashed}
+[data-layout=lab] .dept-avatar{border-radius:12px}
+
+/* =====================================================================
+   5) EQUIPO DE DEPORTES · marcador, naranja
+   ===================================================================== */
+.department-page.department-sports{background:repeating-linear-gradient(115deg,#1a1020 0 38px,#20142a 38px 76px),linear-gradient(#1a1020,#1a1020)}
+.department-sports .department-page-hero{border:none;border-left:10px solid #ff9b55;border-radius:6px;background:rgba(255,155,85,.1)}
+.department-sports .department-page-hero h2{text-transform:uppercase;font-weight:900;font-style:italic}
+[data-layout=scoreboard]{--d1:#ff9b55;--d2:#ffc79e;--dbg:rgba(24,14,30,.86)}
+[data-layout=scoreboard] .dept-stat{background:#000;border-color:#ff9b55;border-radius:8px;text-align:center}
+[data-layout=scoreboard] .dept-stat b{font-size:2.3rem;font-family:ui-monospace,Menlo,monospace;color:#ff9b55}
+[data-layout=scoreboard] .dept-content-card{border-radius:8px;border-left:6px solid #ff9b55}
+[data-layout=scoreboard] .dept-content-card[data-content-type=match_result]{background:linear-gradient(90deg,rgba(255,155,85,.2),rgba(255,255,255,.04));border-left-color:#ffe36e}
+[data-layout=scoreboard] .dept-live-tab{border-radius:4px;text-transform:uppercase;font-size:.8rem;letter-spacing:.05em}
+[data-layout=scoreboard] .dept-member{border-radius:8px}
+
+/* =====================================================================
+   6) CLUB DE LITERATURA · libro, serif, lavanda
+   ===================================================================== */
+.department-page.department-library{background:linear-gradient(160deg,#241540,#3b2766 55%,#4b2f72)}
+.department-library .department-page-hero{border-color:#d0b1ffaa;background:rgba(246,238,255,.08);border-radius:6px 28px 28px 6px;border-left:12px solid #d0b1ff}
+.department-library .department-page-hero h2{font-family:var(--serif,Georgia,serif);font-style:italic}
+[data-layout=book]{--d1:#d0b1ff;--d2:#ead9ff;--dbg:rgba(33,19,60,.82);font-family:var(--serif,Georgia,serif)}
+[data-layout=book] .dept-content-card{border-radius:4px 14px 14px 4px;border-left:8px double #d0b1ff;background:rgba(246,238,255,.06)}
+[data-layout=book] .dept-content-card h4{font-size:1.3rem;font-style:italic}
+[data-layout=book] .dept-content-card p{line-height:1.9}
+[data-layout=book] .dept-content-card[data-content-type=poem] p{text-align:center;font-style:italic}
+[data-layout=book] .dept-live-tab{font-family:var(--serif,Georgia,serif)}
+
+/* =====================================================================
+   7) TEATRO Y EXPRESIÓN · escenario, carmesí
+   ===================================================================== */
+.department-page.department-theater{background:radial-gradient(ellipse at 50% -10%,#ff83a855,transparent 55%),linear-gradient(180deg,#3a0716,#5b0d26 60%,#2a0612)}
+.department-theater .department-page-hero{text-align:center;margin-inline:auto;border:2px solid #ffd23a88;border-radius:200px 200px 24px 24px;background:radial-gradient(ellipse at top,rgba(255,220,150,.22),rgba(40,5,15,.6) 70%)}
+.department-theater .department-page-hero h2{font-family:var(--serif,Georgia,serif);font-style:italic}
+[data-layout=stage]{--d1:#ff83a8;--d2:#ffc2d3;--dbg:rgba(42,6,18,.84)}
+[data-layout=stage] .dept-live-tabs{justify-content:center}
+[data-layout=stage] .dept-live-tab{border-radius:4px 14px 4px 14px;border-color:#ffd23a88}
+[data-layout=stage] .dept-content-card{border-radius:18px;background:radial-gradient(ellipse at top,rgba(255,220,150,.14),rgba(255,255,255,.03) 70%);border-color:#ffd23a55}
+[data-layout=stage] .dept-avatar{border-color:#ffd23a;box-shadow:0 0 18px #ffd23a66}
+[data-layout=stage] .dept-section-title{text-align:center}
+
+/* ---- admin (se conserva) ---- */
+.admin-article{display:flex;justify-content:space-between;padding:.8rem 1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+#departmentAssignForm{max-width:680px;margin:1.5rem 0;display:grid;gap:.8rem}
+#departmentAssignForm label{display:grid;gap:.35rem}
+#departmentAssignForm input,#departmentAssignForm select{padding:.7rem;border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(20,15,40,.9);color:inherit}
+
+@media(max-width:640px){
+  .dept-live-panel{border-radius:14px;margin:1rem .3rem;padding:1rem}
+  .dept-stats{grid-template-columns:repeat(3,1fr);gap:.4rem}.dept-stat{padding:.6rem}.dept-stat b{font-size:1.3rem}
+  .dept-live-tabs{gap:.35rem}.dept-live-tab{font-size:.8rem;padding:.45rem .7rem}
+  [data-layout=gallery] .dept-live-list{columns:1}
+  .department-theater .department-page-hero{border-radius:60px 60px 20px 20px}
+}
+
+/* Departamentos restringidos: ocultos por completo hasta verificar que el usuario es integrante o admin */
+.department-page[data-restricted]:not([data-access="open"]){display:none!important}
+.nav-sub a.is-locked{display:none}
+.department-open-link.is-locked{opacity:.55;cursor:not-allowed;background:rgba(0,0,0,.2)}
