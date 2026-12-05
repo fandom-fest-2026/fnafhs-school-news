@@ -1254,3 +1254,10 @@ body.christmas-lightbox-open{overflow:hidden}
 .christmas-quick-links a:hover{transform:translateY(-3px);background:linear-gradient(120deg,#72509b,#4b2c72)}
 .christmas-gallery-section[id="christmasAlbum"]{scroll-margin-top:90px}
 #christmasVideosTitle,#christmasMusicTitle{scroll-margin-top:90px}
+
+/* Botón flotante de música: solo visible en el apartado Navidad */
+.christmas-music-floating{position:fixed;right:18px;bottom:18px;z-index:60;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border:1px solid #e8c77d88;border-radius:999px;background:linear-gradient(135deg,#39205e,#21143f);color:#ffe8ac;font:700 13px var(--sans,system-ui,sans-serif);cursor:pointer;box-shadow:0 8px 24px #05031366;transition:transform .2s,background .2s}
+.christmas-music-floating:hover{transform:translateY(-3px)}
+.christmas-music-floating.is-playing{background:linear-gradient(135deg,#9c3d9c,#5b2a8c)}
+.christmas-music-floating[hidden]{display:none!important}
+body:not([data-apartado="navidad2026"]) .christmas-music-floating{display:none!important}

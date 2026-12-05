@@ -389,8 +389,16 @@ function initMusic() {
         button.setAttribute("aria-label", "Activar música navideña");
     }
 
-    // Intentar reproducción automática
-    playMusic();
+    // El botón y la música existen SOLO en la sección Especial Navidad
+    const enNavidad = () =>
+        document.body.dataset.apartado === "navidad2026" &&
+        !document.body.classList.contains("christmas-is-locked");
+
+    function syncMusicVisibility() {
+        const visible = enNavidad();
+        button.hidden = !visible;
+        if (!visible && playing) pauseMusic();
+    }
 
     // Botón para pausar y reanudar
     button.addEventListener("click", async () => {
@@ -401,8 +409,9 @@ function initMusic() {
         }
     });
 
-    // Reintentar al primer gesto del visitante
-    const unlockMusic = () => {
+    // Reintentar al primer gesto del visitante (solo dentro de Navidad)
+    const unlockMusic = (e) => {
+        if (!enNavidad() || button.contains(e.target)) return;
         if (!playing) playMusic();
 
         document.removeEventListener("pointerdown", unlockMusic);
@@ -411,6 +420,16 @@ function initMusic() {
 
     document.addEventListener("pointerdown", unlockMusic);
     document.addEventListener("keydown", unlockMusic);
+
+    // Mostrar / ocultar al cambiar de apartado
+    new MutationObserver(syncMusicVisibility).observe(document.body, {
+        attributes: true,
+        attributeFilter: ["data-apartado", "class"]
+    });
+    window.addEventListener("hashchange", syncMusicVisibility);
+
+    syncMusicVisibility();
+    if (enNavidad()) playMusic();
 
     // Avisar si Cloudinary no puede cargar el archivo
     audio.addEventListener("error", () => {
