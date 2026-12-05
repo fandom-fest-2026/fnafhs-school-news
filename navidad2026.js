@@ -363,6 +363,20 @@ function initMusic() {
     button.textContent = "♫ Activar música";
     button.setAttribute("aria-label", "Activar música navideña");
 
+    // Estilos propios (no dependen de que el CSS esté actualizado)
+    if (!document.getElementById("christmasMusicStyle")) {
+        const st = document.createElement("style");
+        st.id = "christmasMusicStyle";
+        st.textContent =
+            ".christmas-music-floating{position:fixed;right:18px;bottom:18px;z-index:60;" +
+            "display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;" +
+            "border:1px solid #e8c77d88;border-radius:999px;background:linear-gradient(135deg,#39205e,#21143f);" +
+            "color:#ffe8ac;font:700 13px system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px #05031366}" +
+            ".christmas-music-floating.is-playing{background:linear-gradient(135deg,#9c3d9c,#5b2a8c)}";
+        document.head.appendChild(st);
+    }
+
+    button.style.display = "none"; // oculto por defecto
     document.body.appendChild(button);
 
     let playing = false;
@@ -391,12 +405,12 @@ function initMusic() {
 
     // El botón y la música existen SOLO en la sección Especial Navidad
     const enNavidad = () =>
-        document.body.dataset.apartado === "navidad2026" &&
+        (document.body.dataset.apartado === "navidad2026" || location.hash === "#navidad2026") &&
         !document.body.classList.contains("christmas-is-locked");
 
     function syncMusicVisibility() {
         const visible = enNavidad();
-        button.hidden = !visible;
+        button.style.display = visible ? "inline-flex" : "none";
         if (!visible && playing) pauseMusic();
     }
 
