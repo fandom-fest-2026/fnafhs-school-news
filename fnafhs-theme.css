@@ -1208,12 +1208,14 @@ body.christmas-unlocked .christmas-lock-chain{animation:chainBurst .75s ease-in 
 body.christmas-lightbox-open{overflow:hidden}
 
 
-/* Botón flotante de música navideña */
-.christmas-music-floating {
-    position: fixed;
-    right: 22px;
-    bottom: 24px;
-    z-index: 99999;
+
+/* Botón de música exclusivo del especial navideño */
+.christmas-quick-links #christmasPlayMusic {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 
     padding: 13px 21px;
     border: 1px solid rgba(255, 220, 150, 0.7);
@@ -1226,23 +1228,21 @@ body.christmas-lightbox-open{overflow:hidden}
     font-weight: 800;
     cursor: pointer;
 
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
     transition: transform .2s ease, box-shadow .2s ease;
 }
 
-.christmas-music-floating:hover {
+.christmas-quick-links #christmasPlayMusic:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 30px rgba(255, 210, 140, 0.35);
 }
 
-.christmas-music-floating.is-playing {
+.christmas-quick-links #christmasPlayMusic.is-playing {
     background: linear-gradient(110deg, #ffe7a5, #ffc2d9);
 }
 
 @media (max-width: 600px) {
-    .christmas-music-floating {
-        right: 14px;
-        bottom: 16px;
+    .christmas-quick-links #christmasPlayMusic {
         padding: 12px 17px;
         font-size: 12px;
     }

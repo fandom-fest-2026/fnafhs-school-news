@@ -56,3 +56,23 @@
 .article-byline button{border:0;background:none;color:var(--orange);font-weight:700;cursor:pointer}
 .band-pending-requests{margin:24px 0;padding:20px;background:#e5ddcf;border:1px solid var(--line)}
 .band-pending-requests h3{font:26px var(--serif);margin:0 0 12px}
+
+.christmas-quick-links #christmasPlayMusic {
+    cursor: pointer;
+    border: 1px solid #f5b942;
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: white;
+    background: linear-gradient(135deg, #9b1717, #176b3a);
+    font-weight: bold;
+    transition: 0.3s ease;
+}
+
+.christmas-quick-links #christmasPlayMusic:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 15px rgba(245, 185, 66, 0.5);
+}
+
+.christmas-quick-links #christmasPlayMusic.playing {
+    background: linear-gradient(135deg, #176b3a, #9b1717);
+}
