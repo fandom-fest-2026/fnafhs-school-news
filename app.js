@@ -1,4 +1,3 @@
-
 (() => {
   "use strict";
 
@@ -2152,6 +2151,322 @@
   // Especial Navidad 2026: bloqueo y vista previa exclusiva para administradores.
   const CHRISTMAS_UNLOCK_AT = new Date("2026-12-20T13:30:00-05:00").getTime();
   let christmasTimer = null;
+  const CHRISTMAS_BREAK_MS = 8000; // duración TOTAL de la animación de la cadena (en milisegundos)
+  function injectChristmasUnlockStyles(){
+    if(document.getElementById("christmasUnlockStyle"))return;
+    const T=CHRISTMAS_BREAK_MS;
+    const B=Math.round(T*0.36);          // momento en que la cadena se rompe
+    const pct=ms=>(ms/T*100).toFixed(1);
+    const st=document.createElement("style");
+    st.id="christmasUnlockStyle";
+    st.textContent=`
+      body.christmas-unlocked .christmas-lock{animation:cbFade ${T}ms linear forwards}
+      body.christmas-unlocked .christmas-lock-card{animation:cbCard ${Math.round(T*0.14)}ms ease-out ${B}ms 1}
+      @keyframes cbCard{
+        0%{box-shadow:0 25px 100px #000b,0 0 50px #d29a4a20}
+        25%{box-shadow:0 25px 100px #000b,0 0 160px 50px #ffe08acc}
+        100%{box-shadow:0 25px 100px #000b,0 0 50px #d29a4a20}}
+      @keyframes cbFade{0%,${pct(T*0.72)}%{opacity:1}100%{opacity:0}}
+    `;
+    document.head.appendChild(st);
+  }
+
+  /* ───────── Cadena FNAFHS: eslabones gruesos + personajes + candado con cara ───────── */
+  const CFX_INK="#1b0a12";
+  // Paleta navideña: rojo, crema, verde pino y dorado
+  const CFX_COLORS=["#d6283a","#fff3d6","#1f9d55","#ffc933","#ff5a66","#3fbf78"];
+  // Personajes de personajes/cadena/ (se reparten en orden, nunca se repite el vecino inmediato)
+  const CFX_CHARS=["Freedy","ann_chica","bonnie","foxy","golden","shadow","meg","joy","abby","maggie","towntrap","puppet"];
+  // Gorritos: [color del gorro, sombra del gorro]
+  const CFX_HATS=[["#d6283a","#8f1426"],["#1f9d55","#0e6335"]];
+  // Aro de cada retrato (alterna crema / dorado para que combine con la cadena)
+  const CFX_RINGS=["#fff3d6","#ffc933"];
+
+  function injectChainFxStyles(){
+    if(document.getElementById("christmasChainStyle"))return;
+    const st=document.createElement("style");
+    st.id="christmasChainStyle";
+    st.textContent=`
+      #christmasChainFx{position:absolute;left:0;top:0;width:100%;z-index:5;pointer-events:none;overflow:hidden}
+      #christmasChainFx .cfx-links{position:absolute;inset:0;filter:drop-shadow(0 5px 3px #000c)}
+      #christmasChainFx .cfx-link{position:absolute;overflow:visible;animation:cfxWave 3.6s ease-in-out infinite}
+      #christmasChainFx .cfx-av{position:absolute;border-radius:50%;background:#fff6df;animation:cfxBob 4.6s ease-in-out infinite}
+      #christmasChainFx .cfx-av img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+      #christmasChainFx .cfx-hat{position:absolute;left:-10%;top:-63%;width:114%;height:auto;overflow:visible;transform:rotate(var(--r,-8deg));transform-origin:50% 88%;filter:drop-shadow(0 3px 2px #0008)}
+      #christmasChainFx .cfx-lock{position:absolute;transform-origin:50% 8%;animation:cfxSway 3.2s ease-in-out infinite alternate}
+      #christmasChainFx .cfx-lock svg{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+      #christmasChainFx .cfx-lock .cfx-body{filter:drop-shadow(0 8px 6px #000c)}
+      #christmasChainFx .cfx-pupils{animation:cfxLook 3.4s ease-in-out infinite}
+      #christmasChainFx .cfx-eyes{transform-box:fill-box;transform-origin:50% 50%;animation:cfxBlink 4s infinite}
+      #christmasChainFx .cfx-x{display:none}
+      #christmasChainFx.is-broken .cfx-eyes,#christmasChainFx.is-broken .cfx-pupils,#christmasChainFx.is-broken .cfx-mouth{display:none}
+      #christmasChainFx.is-broken .cfx-x{display:inline}
+      #christmasChainFx .cfx-spark,#christmasChainFx .cfx-ring,#christmasChainFx .cfx-flash,#christmasChainFx .cfx-conf,#christmasChainFx .cfx-comic{position:absolute;pointer-events:none}
+      #christmasChainFx .cfx-spark{border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe08a 45%,#ffb347 100%);box-shadow:0 0 10px 2px #ffd76acc}
+      #christmasChainFx .cfx-ring{border:5px solid #ffe08a;border-radius:50%;box-shadow:0 0 30px #ffd76a,inset 0 0 30px #ffd76a88}
+      #christmasChainFx .cfx-flash{inset:0}
+      #christmasChainFx .cfx-comic text{font-family:Bangers,Impact,"Arial Black",sans-serif;letter-spacing:2px}
+      .christmas-lock.has-fx .christmas-lock-chain span{visibility:hidden!important;animation:none!important}
+      @keyframes cfxWave{0%,100%{transform:translateY(-2px) rotate(-.8deg)}50%{transform:translateY(2px) rotate(.8deg)}}
+      @keyframes cfxBob{
+        0%,100%{transform:translateY(calc(var(--s)*3px)) rotate(-2.2deg)}
+        50%{transform:translateY(calc(var(--s)*-4px)) rotate(2.2deg)}}
+      @keyframes cfxSway{0%{transform:rotate(-2.5deg)}100%{transform:rotate(2.5deg)}}
+      @keyframes cfxLook{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+      @keyframes cfxBlink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+    `;
+    document.head.appendChild(st);
+  }
+
+  // Gorritos del video (120×100): 0 = Santa, 1 = duende con cascabel, 2 = cuernos de reno con acebo
+  const cfxHat=(type,rot)=>{
+    const I=CFX_INK;let g="";
+    if(type===0){
+      g=`<path d="M14 76C12 42 38 8 76 11c24 2 36 23 32 47l-6 18Z" fill="#d6283a" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M84 16c18 6 26 24 22 46l-5 14c-1-24-6-44-17-60Z" fill="#8f1426" opacity=".55"/>
+      <path d="M28 54c4-16 16-27 32-33" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+      <rect x="5" y="64" width="108" height="27" rx="13.5" fill="#fff7e6" stroke="${I}" stroke-width="5"/>
+      <path d="M20 72h38" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M24 84h72" stroke="#e6d3ae" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="108" cy="58" r="12.5" fill="#fff7e6" stroke="${I}" stroke-width="5"/>`;
+    }else if(type===1){
+      g=`<path d="M12 78C12 48 34 28 66 24C88 22 104 16 117 8C109 28 106 52 106 78Z" fill="#1f9d55" stroke="${I}" stroke-width="5" stroke-linejoin="round"/>
+      <path d="M84 22c12-2 22-6 30-12-6 18-8 40-8 68H92c4-22 0-44-8-56Z" fill="#0e6335" opacity=".5"/>
+      <path d="M26 58c4-12 14-20 28-24" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round"/>
+      <rect x="5" y="66" width="108" height="25" rx="9" fill="#d6283a" stroke="${I}" stroke-width="5"/>
+      <g fill="#1f9d55"><path d="M16 69h11l-7 19H9z"/><path d="M38 69h11l-7 19H31z"/><path d="M60 69h11l-7 19H53z"/><path d="M82 69h11l-7 19H75z"/></g>
+      <circle cx="117" cy="9" r="8" fill="#ffd54a" stroke="${I}" stroke-width="4"/><path d="M113 8h8" stroke="${I}" stroke-width="2.4" stroke-linecap="round"/>`;
+    }else{
+      const ant=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M30 82C24 62 20 44 20 22M24 54C16 52 10 46 8 36M21 38C28 36 31 30 30 20" stroke="${I}" stroke-width="13"/><path d="M30 82C24 62 20 44 20 22M24 54C16 52 10 46 8 36M21 38C28 36 31 30 30 20" stroke="#a46a34" stroke-width="6.5"/></g>`;
+      g=`${ant}<g transform="translate(120 0) scale(-1 1)">${ant}</g>
+      <path d="M22 87Q60 66 98 87" fill="none" stroke="${I}" stroke-width="12" stroke-linecap="round"/><path d="M22 87Q60 66 98 87" fill="none" stroke="#7a4a24" stroke-width="5.5" stroke-linecap="round"/>
+      <g transform="translate(60 74)" stroke="${I}" stroke-width="3.5" stroke-linejoin="round"><path d="M0 0C-8-12-24-10-26 0C-16 7-6 7 0 0Z" fill="#1f9d55"/><path d="M0 0C8-12 24-10 26 0C16 7 6 7 0 0Z" fill="#17844a"/><circle cx="-4" cy="-2" r="5" fill="#d6283a"/><circle cx="5" cy="-1" r="5" fill="#e83a4c"/><circle cx="0" cy="-8" r="4.6" fill="#d6283a"/></g>`;
+    }
+    return `<svg class="cfx-hat" viewBox="0 0 120 100" style="--r:${rot}deg" aria-hidden="true">${g}</svg>`;
+  };
+  const CFX_DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+    <linearGradient id="cfxGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff2a0"/><stop offset=".4" stop-color="#ffc83d"/><stop offset=".75" stop-color="#f09a1c"/><stop offset="1" stop-color="#b8650f"/></linearGradient>
+    <linearGradient id="cfxSilver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#b9c2d6"/><stop offset="1" stop-color="#7d869b"/></linearGradient>
+    <g id="cfxFlat">
+      <rect x="9" y="8" width="58" height="28" rx="14" fill="none" stroke="${CFX_INK}" stroke-width="18"/>
+      <rect x="9" y="8" width="58" height="28" rx="14" fill="none" stroke="currentColor" stroke-width="12"/>
+      <path d="M20 5.5h26" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="cfxEdge">
+      <rect x="17" y="14" width="42" height="16" rx="8" fill="none" stroke="${CFX_INK}" stroke-width="17"/>
+      <rect x="17" y="14" width="42" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="11"/>
+      <path d="M24 10.5h18" stroke="#fff" stroke-opacity=".7" stroke-width="2.6" stroke-linecap="round"/></g>
+  </defs></svg>`;
+
+  // Candado de caricatura (120×160). El arco y el cuerpo van en SVG separados para poder animarlos aparte.
+  const CFX_SHACKLE=`<svg viewBox="0 0 120 160"><path d="M32 74V48a28 28 0 0 1 56 0v26" fill="none" stroke="${CFX_INK}" stroke-width="22" stroke-linecap="round"/><path d="M32 74V48a28 28 0 0 1 56 0v26" fill="none" stroke="url(#cfxSilver)" stroke-width="13" stroke-linecap="round"/><path d="M38 70V50a22 22 0 0 1 14-20" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/>
+    <g transform="translate(61 31) rotate(-11) scale(.6) translate(-60 -86)"><path d="M14 76C12 42 38 8 76 11c24 2 36 23 32 47l-6 18Z" fill="#d6283a" stroke="${CFX_INK}" stroke-width="6" stroke-linejoin="round"/><path d="M84 16c18 6 26 24 22 46l-5 14c-1-24-6-44-17-60Z" fill="#8f1426" opacity=".55"/><path d="M28 54c4-16 16-27 32-33" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="5" stroke-linecap="round"/><rect x="5" y="64" width="108" height="27" rx="13.5" fill="#fff7e6" stroke="${CFX_INK}" stroke-width="6"/><path d="M20 72h38" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="108" cy="58" r="12.5" fill="#fff7e6" stroke="${CFX_INK}" stroke-width="6"/></g></svg>`;
+  const CFX_BODY=`<svg viewBox="0 0 120 160" class="cfx-body"><rect x="12" y="68" width="96" height="86" rx="20" fill="url(#cfxGold)" stroke="${CFX_INK}" stroke-width="7"/>
+    <path d="M26 80h44" stroke="#fff" stroke-opacity=".6" stroke-width="7" stroke-linecap="round"/>
+    <g class="cfx-eyes"><ellipse cx="42" cy="104" rx="15" ry="17" fill="#fff" stroke="${CFX_INK}" stroke-width="4.5"/><ellipse cx="78" cy="104" rx="15" ry="17" fill="#fff" stroke="${CFX_INK}" stroke-width="4.5"/></g>
+    <g class="cfx-pupils"><circle cx="44" cy="107" r="7" fill="${CFX_INK}"/><circle cx="80" cy="107" r="7" fill="${CFX_INK}"/><circle cx="46" cy="104" r="2.3" fill="#fff"/><circle cx="82" cy="104" r="2.3" fill="#fff"/></g>
+    <path class="cfx-mouth" d="M44 138q16-12 32 0" fill="none" stroke="${CFX_INK}" stroke-width="5" stroke-linecap="round"/>
+    <g class="cfx-x" stroke="${CFX_INK}" stroke-width="6" stroke-linecap="round"><path d="M31 93l22 22M53 93l-22 22M67 93l22 22M89 93l-22 22"/><ellipse cx="60" cy="140" rx="11" ry="9" fill="${CFX_INK}" stroke="none"/></g>
+    <path class="cfx-crack" d="M60 68l-8 16 12 10-10 14 8 12" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="90" stroke-dashoffset="90"/></svg>`;
+
+  /* ───────── Decoración navideña de la pantalla de bloqueo (nieve, luces, árboles, acebo) ───────── */
+  // Pino oscuro con vetas de nieve en zigzag (como en el video)
+  const XMAS_ZIG=`<path d="M68 50l9 11 7-10 10 13M50 118l10-12 8 14 10-14 9 14 10-12M34 196l12-14 9 16 12-16 10 16 12-16 10 16 12-14M62 142l7-9M96 150l8-8"/>`;
+  const XMAS_PINE=`<svg viewBox="0 0 160 270" aria-hidden="true"><g stroke="${CFX_INK}" stroke-width="6" stroke-linejoin="round">
+    <rect x="66" y="228" width="28" height="38" fill="#7a4a24"/><path d="M80 128 148 240H12Z" fill="#0b6b3b"/><path d="M80 70 134 162H26Z" fill="#0f8346"/><path d="M80 12 120 98H40Z" fill="#13974f"/></g>
+    <g fill="none" stroke="#5ec8e8" stroke-width="4" stroke-linejoin="miter" stroke-linecap="round" transform="translate(2 4)">${XMAS_ZIG}</g>
+    <g fill="none" stroke="#f1fdff" stroke-width="4.6" stroke-linejoin="miter" stroke-linecap="round">${XMAS_ZIG}</g></svg>`;
+  const xmasGift=(a,b,r)=>`<svg viewBox="0 0 110 104" aria-hidden="true"><g stroke="${CFX_INK}" stroke-width="6" stroke-linejoin="round">
+    <rect x="10" y="40" width="90" height="58" rx="6" fill="${a}"/><rect x="46" y="40" width="18" height="58" fill="${r}" stroke-width="4"/>
+    <rect x="4" y="24" width="102" height="22" rx="6" fill="${b}"/><rect x="46" y="24" width="18" height="22" fill="${r}" stroke-width="4"/>
+    <path d="M55 24C30 0 14 10 26 22c8 6 22 4 29 2Zm0 0C80 0 96 10 84 22c-8 6-22 4-29 2Z" fill="${r}" stroke-width="5"/><circle cx="55" cy="24" r="7" fill="${r}" stroke-width="4"/></g>
+    <g fill="#fff" opacity=".9"><path d="M26 64l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><path d="M82 76l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6Z"/><path d="M30 86l1.4 3.4 3.4 1.4-3.4 1.4-1.4 3.4-1.4-3.4-3.4-1.4 3.4-1.4Z"/></g></svg>`;
+  const XMAS_HOLLY=`<svg viewBox="0 0 130 100" aria-hidden="true"><g stroke="${CFX_INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M52 60C40 36 62 14 92 18c-2 22-16 38-40 42Z" fill="#1f9d55"/><path d="M52 60C28 62 10 46 8 24c26-4 42 8 44 36Z" fill="#17844a"/><path d="M52 60C58 82 82 92 108 82c-6-22-26-32-56-22Z" fill="#0f6e3c"/>
+    <circle cx="48" cy="56" r="10" fill="#d6283a"/><circle cx="66" cy="66" r="9" fill="#e83a4c"/><circle cx="38" cy="70" r="8.5" fill="#c0202f"/></g>
+    <g fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"><path d="M58 52C66 40 74 32 84 26"/><path d="M44 56C34 46 24 38 16 32"/><path d="M58 66C70 72 84 76 98 78"/></g>
+    <g fill="#fff"><circle cx="45" cy="52" r="2.8"/><circle cx="63" cy="62" r="2.5"/></g></svg>`;
+
+  function ensureXmasDecor(lock){
+    if(lock.querySelector(".xmas-decor"))return;
+    const wrap=document.createElement("div");
+    wrap.className="xmas-decor";wrap.setAttribute("aria-hidden","true");
+    let flakes="";
+    for(let i=0;i<60;i++){
+      const sz=(3+Math.random()*6).toFixed(1);
+      flakes+=`<b style="left:${(Math.random()*100).toFixed(1)}%;--sz:${sz}px;--d:${(9+Math.random()*10).toFixed(1)}s;--dl:${(-Math.random()*19).toFixed(1)}s;--dx:${(Math.random()*90-45).toFixed(0)}px;opacity:${(.55+Math.random()*.4).toFixed(2)}"></b>`;
+    }
+    const pine=(side,off,w,b)=>`<div class="xmas-pine" style="${side}:${off};width:${w};bottom:${b}">${XMAS_PINE}</div>`;
+    wrap.innerHTML=`<div class="xmas-hills"></div>
+      ${pine("left","0.5%","clamp(96px,12.5vw,210px)","15vh")}${pine("left","11.5%","clamp(66px,8vw,140px)","18.5vh")}
+      ${pine("right","0.5%","clamp(96px,12.5vw,210px)","15vh")}${pine("right","11.5%","clamp(66px,8vw,140px)","18.5vh")}
+      <div class="xmas-ground"></div>
+      <div class="xmas-gift" style="left:9%;bottom:5vh;width:clamp(58px,6.6vw,108px)">${xmasGift("#7a52d6","#8f66ea","#4db3ff")}</div>
+      <div class="xmas-gift" style="left:15.5%;bottom:3.4vh;width:clamp(44px,4.6vw,76px)">${xmasGift("#d6283a","#e8404f","#ffd54a")}</div>
+      <div class="xmas-gift" style="right:9%;bottom:4.6vh;width:clamp(58px,6.6vw,108px)">${xmasGift("#1f9d55","#2db56a","#fff3d6")}</div>
+      <div class="xmas-gift" style="right:15.5%;bottom:3vh;width:clamp(44px,4.6vw,76px)">${xmasGift("#7a52d6","#8f66ea","#4db3ff")}</div>
+      <div class="xmas-garland"></div>
+      <div class="xmas-snow">${flakes}</div>`;
+    lock.prepend(wrap);
+    const card=lock.querySelector(".christmas-lock-card");
+    if(card&&!card.querySelector(".xmas-holly"))
+      card.insertAdjacentHTML("beforeend",`<div class="xmas-holly xmas-holly-l" aria-hidden="true">${XMAS_HOLLY}</div><div class="xmas-holly xmas-holly-r" aria-hidden="true">${XMAS_HOLLY}</div>`);
+  }
+
+  function ensureChainFx(lock){
+    const row=lock.querySelector(".christmas-lock-chain");
+    if(!row||lock.hidden)return;
+    ensureXmasDecor(lock);
+    let fx=lock.querySelector("#christmasChainFx");
+    if(fx&&fx.dataset.state==="breaking")return;
+    injectChainFxStyles();
+    const small=lock.clientWidth<600,S=small?.72:.92;
+    row.style.minHeight=Math.round(165*S+22)+"px";
+    const lr=lock.getBoundingClientRect(),rr=row.getBoundingClientRect();
+    const W=lock.clientWidth,cx=rr.left-lr.left+rr.width/2,cy=rr.top-lr.top+lock.scrollTop+62*S+8;
+    const key=[W,Math.round(cy),Math.round(cx),S].join("|");
+    if(fx&&fx.dataset.key===key)return;
+    fx?.remove();
+    fx=document.createElement("div");
+    fx.id="christmasChainFx";fx.setAttribute("aria-hidden","true");
+    fx.dataset.key=key;fx.dataset.state="idle";fx.dataset.cx=cx;fx.dataset.cy=cy;fx.dataset.s=S;
+    fx.style.height=Math.max(lock.scrollHeight,lock.clientHeight)+"px";
+    const LW=76*S,LH=44*S,PITCH=44*S;
+    const LKW=120*S*.95,LKH=160*S*.95;
+    const K=Math.ceil((Math.max(cx,W-cx)+LW)/PITCH)+1;
+    let links="",avs="";
+    for(let k=-K;k<=K;k++){
+      if(k===0)continue;                                  // el centro lo tapa el candado
+      const x=cx+k*PITCH,ak=Math.abs(k);
+      const flat=ak%2===0,col=CFX_COLORS[(ak+(k<0?2:0))%4];   // rojo · crema · verde · dorado
+      links+=`<svg class="cfx-link" data-x="${x}" width="${LW}" height="${LH}" viewBox="0 0 76 44" style="left:${x-LW/2}px;top:${cy-LH/2}px;color:${col};animation-delay:${-(ak*180)}ms"><use href="#${flat?"cfxFlat":"cfxEdge"}"/></svg>`;
+    }
+    // Retratos con gorrito: mismo tamaño, centrados sobre la cadena y con la separación calculada
+    // para que NUNCA se toquen entre sí, ni con el candado, ni se corten en los bordes de la pantalla.
+    const D=(small?70:88)*S,GAP=(small?20:26)*S,EDGE=small?10:16;
+    const half=Math.min(cx,W-cx);
+    const first=LKW/2+GAP+D/2+4*S;                 // primer retrato (junto al candado)
+    const lastMax=half-D/2-EDGE;                   // último retrato posible, completo en pantalla
+    let nPer=0,pitch=D+GAP;
+    if(lastMax>=first){
+      nPer=Math.floor((lastMax-first)/(D+GAP))+1;
+      pitch=nPer>1?Math.min((lastMax-first)/(nPer-1),(D+GAP)*1.28):0;
+    }
+    for(let j=0;j<nPer;j++){
+      [-1,1].forEach((side,si)=>{
+        const x=cx+side*(first+j*pitch);
+        const n=CFX_CHARS[(j*2+si)%CFX_CHARS.length];
+        const hatType=(j*2+si)%3,ring=CFX_RINGS[(j+si)%2];
+        const dy=((j+si)%2?1:-1)*5*S;               // vaivén escalonado, como una guirnalda
+        const rot=(side<0?-1:1)*(7+(j%3)*3);
+        avs+=`<div class="cfx-av" data-x="${x}" data-below="0" style="--s:${S};left:${x-D/2}px;top:${cy+dy-D/2}px;width:${D}px;height:${D}px;box-shadow:0 0 0 ${4*S}px ${ring},0 0 0 ${8*S}px ${CFX_INK},0 8px 10px 3px #0009;animation-duration:${4.2+((j+si)%4)*.7}s;animation-delay:${-((j*2+si)*1.3)}s"><img src="personajes/cadena/${n}.png" alt="" onerror="this.onerror=null;this.src='personajes/${n}.png'">${cfxHat(hatType,rot)}</div>`;
+      });
+    }
+    fx.innerHTML=CFX_DEFS+`<div class="cfx-links">${links}</div>${avs}<div class="cfx-lock" style="left:${cx-LKW/2}px;top:${cy-LKH*.36}px;width:${LKW}px;height:${LKH}px">${CFX_SHACKLE}${CFX_BODY}</div>`;
+    lock.appendChild(fx);
+    lock.classList.add("has-fx");
+  }
+
+  // simulación de caída con rebote → fotogramas para la Web Animations API
+  function cfxFall(vx,vy,spin,durMs,floor,rest,g,pre=""){
+    const steps=Math.round(durMs/1000*30),kf=[];
+    let x=0,y=0;const dt=1/30;
+    for(let i=0;i<=steps;i++){
+      const t=i/steps;
+      kf.push({transform:`${pre}translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(spin*t).toFixed(0)}deg)`,opacity:t<.78?1:Math.max(0,1-(t-.78)/.22)});
+      vy+=g*dt;y+=vy*dt;x+=vx*dt;
+      if(y>floor){y=floor;vy=-vy*rest;vx*=.78;if(Math.abs(vy)<90)vy=0;}
+    }
+    return kf;
+  }
+
+  function breakChainFx(lock,T){
+    const fx=lock.querySelector("#christmasChainFx");
+    if(!fx||!fx.animate)return;
+    fx.dataset.state="breaking";
+    const cx=+fx.dataset.cx,cy=+fx.dataset.cy,S=+fx.dataset.s;
+    const B=Math.round(T*0.36);
+    const rnd=(a,b)=>a+Math.random()*(b-a);
+    const links=[...fx.querySelectorAll(".cfx-link")];
+    const avs=[...fx.querySelectorAll(".cfx-av")];
+    const lk=fx.querySelector(".cfx-lock");
+    const [shackle,body]=lk.querySelectorAll("svg");
+    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
+      fx.animate([{opacity:1},{opacity:0}],{duration:600,fill:"forwards"});
+      return;
+    }
+    const baseOf=new Map();
+    avs.forEach(a=>{const tr=getComputedStyle(a).transform;baseOf.set(a,tr&&tr!=="none"?tr+" ":"");});
+    [...links,...avs,lk].forEach(e=>{e.style.animation="none";});
+    const floor0=Math.max(80,lock.clientHeight+lock.scrollTop-cy-44);
+    // 1) TENSIÓN: todo vibra cada vez más, los personajes se asustan, el candado se agrieta
+    const tense=(amp,n=26)=>{const kf=[];for(let i=0;i<=n;i++){const k=i/n,a=k*k*amp;kf.push({transform:`translate(${(i%2?1:-1)*a*rnd(.4,1)}px,${(i%3?1:-1)*a*.5*rnd(.3,1)}px) rotate(${(i%2?-1:1)*k*3.2*rnd(.3,1)}deg)`});}return kf;};
+    links.forEach(l=>l.animate(tense(7*S),{duration:B,easing:"linear",delay:rnd(0,70)}));
+    avs.forEach(a=>{
+      const kf=tense(6*S),pre=baseOf.get(a);kf.forEach((f,i)=>{f.transform=pre+f.transform+` scale(${1+i/26*.1})`;});
+      a.animate(kf,{duration:B,easing:"linear"});
+    });
+    lk.animate(tense(8*S),{duration:B,easing:"linear"});
+    body.animate([{filter:"drop-shadow(0 0 4px #f7d98b)"},{filter:"drop-shadow(0 0 30px #fff6c9) drop-shadow(0 0 60px #ffb347) brightness(1.45)"}],{duration:B,easing:"ease-in",fill:"forwards"});
+    body.querySelector(".cfx-crack")?.animate([{strokeDashoffset:90},{strokeDashoffset:0}],{duration:B*.5,delay:B*.5,easing:"ease-out",fill:"forwards"});
+    body.querySelector(".cfx-pupils")?.animate([{transform:"translateX(-5px) scale(.8)"},{transform:"translateX(5px) scale(.8)"}],{duration:90,iterations:Math.ceil(B/90),direction:"alternate"});
+
+    // 2) ¡SE ROMPE!
+    window.setTimeout(()=>{
+      fx.classList.add("is-broken");
+      const mk=(cls,css)=>{const d=document.createElement("div");d.className=cls;if(css)d.style.cssText=css;fx.appendChild(d);return d;};
+      // destello
+      mk("cfx-flash",`background:radial-gradient(circle at ${cx}px ${cy}px,#fff 0,#fff4c4 14%,#ffd76a66 38%,transparent 70%)`)
+        .animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:1100,easing:"ease-out",fill:"forwards"});
+      // líneas de velocidad + explosión de cómic "¡CRACK!"
+      const lines=[];for(let i=0;i<28;i++){const an=i/28*Math.PI*2,r1=70+rnd(0,40),r2=330+rnd(0,160);lines.push(`<line x1="${Math.cos(an)*r1}" y1="${Math.sin(an)*r1}" x2="${Math.cos(an)*r2}" y2="${Math.sin(an)*r2}"/>`);}
+      const sp=mk("cfx-comic",`left:${cx-500}px;top:${cy-500}px;width:1000px;height:1000px`);
+      sp.innerHTML=`<svg viewBox="-500 -500 1000 1000" width="1000" height="1000" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".85">${lines.join("")}</svg>`;
+      sp.animate([{transform:"scale(.3)",opacity:1},{transform:"scale(1.15)",opacity:0}],{duration:650,easing:"ease-out",fill:"forwards"});
+      const pts=[];for(let i=0;i<20;i++){const an=i/20*Math.PI*2,r=i%2?78:132;pts.push(`${(Math.cos(an)*r).toFixed(1)},${(Math.sin(an)*r).toFixed(1)}`);}
+      const cb=mk("cfx-comic",`left:${cx-170}px;top:${cy-170}px;width:340px;height:340px`);
+      cb.innerHTML=`<svg viewBox="-170 -170 340 340" width="340" height="340"><polygon points="${pts.join(" ")}" fill="#ffe14a" stroke="${CFX_INK}" stroke-width="9" stroke-linejoin="round"/><text x="0" y="22" text-anchor="middle" font-size="72" fill="#ff3d5e" stroke="${CFX_INK}" stroke-width="9" paint-order="stroke" transform="rotate(-6)">¡CRACK!</text></svg>`;
+      cb.animate([{transform:"scale(.1) rotate(-25deg)",opacity:0},{transform:"scale(1.3) rotate(-6deg)",opacity:1,offset:.22},{transform:"scale(1) rotate(-4deg)",opacity:1,offset:.7},{transform:"scale(1.15) rotate(-3deg)",opacity:0}],{duration:1300,easing:"ease-out",fill:"forwards"});
+      // ondas expansivas
+      for(let r=0;r<2;r++){
+        const ring=mk("cfx-ring",`left:${cx-20}px;top:${cy-20}px;width:40px;height:40px`);
+        ring.animate([{transform:"scale(.3)",opacity:.95},{transform:`scale(${r?28:18})`,opacity:0}],{duration:r?1500:1100,delay:r*160,easing:"cubic-bezier(.1,.7,.2,1)",fill:"forwards"});
+      }
+      // eslabones: disparados desde el centro, caen y rebotan en el piso
+      const G=1700;
+      links.forEach(l=>{
+        const x=+l.dataset.x-cx,dir=x===0?(Math.random()<.5?-1:1):Math.sign(x);
+        const near=Math.max(0,1-Math.abs(x)/Math.max(fx.clientWidth/2,1));
+        l.animate(cfxFall(dir*(150+near*600+rnd(0,280))+x*.5,-(130+near*560+rnd(0,320)),(Math.random()<.5?-1:1)*rnd(300,1000),2300,floor0+rnd(-8,8),.45,G),{duration:2300,easing:"linear",fill:"forwards"});
+      });
+      // personajes: saltan por los aires, rebotan y se van girando
+      avs.forEach((a,i)=>{
+        const x=+a.dataset.x-cx,dir=x===0?1:Math.sign(x),pre=baseOf.get(a);
+        const fl=floor0+(a.dataset.below==="1"?-18*S:30*S);
+        a.animate(cfxFall(dir*(160+rnd(0,260))+x*.5,-(380+rnd(0,300)),dir*rnd(250,600),2600,fl,.5,1600,pre),{duration:2600,easing:"linear",fill:"forwards"});
+      });
+      // candado: el arco salta, el cuerpo cae girando y rebota
+      shackle.animate(cfxFall(rnd(60,120),-640,260,2400,floor0-4,.4,1800),{duration:2400,easing:"linear",fill:"forwards"});
+      body.animate(cfxFall(-rnd(40,90),-300,-120,2500,floor0-30,.5,1600),{duration:2500,easing:"linear",fill:"forwards"});
+      // chispas doradas y confeti de colores
+      for(let i=0;i<36;i++){
+        const sz=rnd(3,9),e=mk("cfx-spark",`left:${cx-sz/2}px;top:${cy-sz/2}px;width:${sz}px;height:${sz}px`);
+        const an=rnd(0,Math.PI*2),sv=rnd(260,1000),vx=Math.cos(an)*sv,vy=Math.sin(an)*sv-200,dur=rnd(700,1500),kf=[];
+        for(let k=0;k<=10;k++){const t=k/10,sec=t*dur/1000;kf.push({transform:`translate(${vx*sec}px,${vy*sec+450*sec*sec}px) scale(${1-t*.7})`,opacity:1-t*t});}
+        e.animate(kf,{duration:dur,easing:"linear",fill:"forwards"});
+      }
+      for(let i=0;i<40;i++){
+        const c=CFX_COLORS[i%CFX_COLORS.length],e=mk("cfx-conf",`left:${cx}px;top:${cy}px;width:${rnd(6,10)}px;height:${rnd(10,16)}px;background:${c};border:2px solid ${CFX_INK};border-radius:2px`);
+        const an=rnd(Math.PI*1.05,Math.PI*1.95),sv=rnd(300,1100),vx=Math.cos(an)*sv*1.3,vy=Math.sin(an)*sv,dur=rnd(1600,2800),kf=[];
+        for(let k=0;k<=24;k++){const t=k/24,sec=t*dur/1000;kf.push({transform:`translate(${vx*sec*(1-t*.5)}px,${vy*sec+260*sec*sec*2}px) rotate(${t*rnd(500,1000)}deg) rotateX(${t*900}deg)`,opacity:t<.8?1:1-(t-.8)/.2});}
+        e.animate(kf,{duration:dur,easing:"linear",fill:"forwards"});
+      }
+      lock.querySelector(".christmas-lock-card")?.animate([
+        {transform:"translate(0,0)"},{transform:"translate(-10px,5px)"},{transform:"translate(9px,-6px)"},
+        {transform:"translate(-7px,3px)"},{transform:"translate(4px,-2px)"},{transform:"translate(0,0)"}],{duration:560,easing:"ease-out"});
+    },B);
+  }
+
   function isChristmasAdmin(){
     return !!(state.session && state.profile && state.profile.role === "admin");
   }
@@ -2163,12 +2478,31 @@
     const remaining=CHRISTMAS_UNLOCK_AT-Date.now();
     const locked=onPage&&!admin&&remaining>0;
     const wasLocked=document.body.classList.contains("christmas-is-locked");
-    lock.hidden=!locked;
+    const bursting=onPage&&document.body.classList.contains("christmas-unlocked");
+    // Mientras la cadena se rompe el bloqueo sigue visible
+    lock.hidden=!locked&&!bursting;
     document.body.classList.toggle("christmas-is-locked",locked);
-    if(locked)document.body.dataset.christmasWasLocked="1";
+    if(locked){document.body.dataset.christmasWasLocked="1";ensureChainFx(lock);}
     if(!locked&&wasLocked&&document.body.dataset.christmasWasLocked==="1"){
+      injectChristmasUnlockStyles();
+      ["#christmasDays","#christmasHours","#christmasMinutes","#christmasSeconds"].forEach(sel=>{const n=$(sel);if(n)n.textContent="00";});
+      window.setTimeout(()=>{
+        const kicker=lock.querySelector(".christmas-kicker");
+        if(kicker)kicker.textContent="¡SE ROMPIÓ LA CADENA!";
+        const foot=lock.querySelector(".christmas-lock-foot");
+        if(foot)foot.textContent="🎄 ¡La sorpresa ya es de todos! Bienvenido a la Navidad FNAFHS.";
+      },Math.round(CHRISTMAS_BREAK_MS*0.36));
+      lock.hidden=false;
+      ensureChainFx(lock);
       document.body.classList.add("christmas-unlocked");
-      window.setTimeout(()=>document.body.classList.remove("christmas-unlocked"),1100);
+      breakChainFx(lock,CHRISTMAS_BREAK_MS);
+      window.setTimeout(()=>{
+        document.body.classList.remove("christmas-unlocked");
+        lock.hidden=true;
+        lock.querySelector("#christmasChainFx")?.remove();
+        lock.classList.remove("has-fx");
+        const rowEl=lock.querySelector(".christmas-lock-chain");if(rowEl)rowEl.style.minHeight="";
+      },CHRISTMAS_BREAK_MS+100);
       delete document.body.dataset.christmasWasLocked;
     }
     const preview=$("#christmas2026Content");
