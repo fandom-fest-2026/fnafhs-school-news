@@ -1,0 +1,105 @@
+/* ===== Página "El equipo" ===== */
+.crew-page{position:relative;isolation:isolate;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,72px) 5% 90px}
+.crew-hero{max-width:900px;margin:0 auto clamp(32px,5vw,56px);text-align:center}
+.crew-hero h1,.crew-hero h2{font:400 clamp(54px,9vw,104px)/.95 Bangers,var(--serif);letter-spacing:2px;margin:0 0 16px;color:#fff;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
+.crew-hero h1 em,.crew-hero h2 em{font-style:normal;color:var(--yellow)}
+.crew-hero p:last-child{max-width:660px;margin:0 auto;color:#f1e8ff;font-size:clamp(15px,1.6vw,18px);line-height:1.8}
+
+.crew-block{margin:0 0 clamp(36px,5vw,56px);padding:clamp(22px,4vw,44px);border:3px solid #ffffff66;border-radius:28px}
+.crew-block-ff{background:radial-gradient(#ffffff26 2px,#0000 2.5px) 0 0/22px 22px,linear-gradient(160deg,#ff3d9a55,#ffd23a2e)}
+.crew-block-dev{background:linear-gradient(160deg,#1f0b5299,#2a0f6b66)}
+.crew-block-support{background:repeating-linear-gradient(135deg,#ffffff14 0 14px,#0000 14px 28px),linear-gradient(160deg,#36c9ff33,#7be0b533)}
+.block-head{display:flex;align-items:center;gap:18px;margin-bottom:clamp(24px,4vw,36px)}
+.block-num{flex:none;width:64px;height:64px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--yellow);color:#2b2147;font:400 34px/1 Bangers,var(--serif);letter-spacing:1px;box-shadow:4px 4px 0 var(--pink);transform:rotate(-6deg)}
+.block-head h2{margin:0;font:400 clamp(30px,4.4vw,48px)/1.02 Bangers,var(--serif);letter-spacing:1.5px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
+.block-head p{margin:6px 0 0;color:#f1e8ff;font:600 15px/1.5 var(--sans)}
+
+.crew-photo{background:var(--tone);overflow:hidden}
+.crew-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.crew-role{margin:0;font:700 14px/1.4 var(--serif)}
+.crew-label{margin:14px 0 6px;font:700 12px var(--serif);letter-spacing:1.4px;text-transform:uppercase}
+.crew-funcs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.crew-funcs li{position:relative;padding-left:28px;font:600 14px/1.5 var(--sans)}
+.crew-funcs li::before{content:"✓";position:absolute;left:0;top:1px;width:19px;height:19px;display:grid;place-items:center;border-radius:50%;background:var(--tone);color:#2b2147;font:700 11px/1 var(--sans)}
+
+/* 01 · Pases de Fandom Fest */
+.ff-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,340px));justify-content:center;gap:32px}
+.ff-pass{display:flex;flex-direction:column;background:#fff;color:#2b2147;border:3px solid #fff;border-radius:22px;overflow:hidden;box-shadow:8px 8px 0 var(--tone);transition:transform .2s}
+.ff-grid .ff-pass:nth-child(odd){transform:rotate(-1.2deg)}
+.ff-grid .ff-pass:nth-child(even){transform:rotate(1.2deg)}
+.ff-pass:hover{transform:rotate(0)}
+.ff-top{display:flex;justify-content:space-between;align-items:center;padding:9px 16px;background:#1f0b52;color:var(--yellow);font:400 21px/1 Bangers,var(--serif);letter-spacing:2px}
+.ff-top b{padding:3px 10px;border-radius:99px;background:var(--pink);color:#fff;font:700 10px var(--serif);letter-spacing:1.5px}
+.ff-photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:radial-gradient(#ffffff59 2px,#0000 2.5px) 0 0/16px 16px,var(--tone)}
+.ff-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.ff-photo::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(#0000,#1f0b52d9)}
+.ff-photo h3{position:absolute;z-index:1;left:18px;right:18px;bottom:12px;margin:0;font:400 clamp(44px,6vw,60px)/1 Bangers,var(--serif);letter-spacing:2px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
+.ff-body{display:flex;flex-direction:column;flex:1;padding:18px 20px 16px}
+.ff-body .crew-role{align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--yellow);color:#2b2147;font-size:13px}
+.ff-body .crew-label{color:#8a5bf0}
+.ff-body .crew-funcs li{color:#4a4160}
+.ff-code{margin:auto 0 0;padding-top:14px;border-top:3px dashed #d9cdf5;font:700 11px var(--serif);letter-spacing:1.6px;color:#9a8fb8;margin-top:16px}
+
+/* 02 · Carnets de la plataforma */
+.crew-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,5vw,56px) clamp(20px,3vw,32px)}
+.crew-group-dev{grid-column:span 2}
+.crew-group-invest{grid-column:span 1}
+.crew-group-design{grid-column:1/-1}
+.group-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;padding-bottom:14px;border-bottom:3px dashed #ffffff80}
+.group-icon{flex:none;width:52px;height:52px;display:grid;place-items:center;border:3px solid #fff;border-radius:50%;background:var(--yellow);font-size:25px;transform:rotate(-6deg)}
+.group-head h3{margin:0;font:400 34px/1 Bangers,var(--serif);letter-spacing:1.5px;color:#fff;text-shadow:2px 2px 0 var(--pink)}
+.group-head p{margin:4px 0 0;font:600 14px/1.4 var(--sans);color:#f1e8ff}
+.group-cards{display:grid;gap:26px 24px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.crew-group-invest .group-cards{grid-template-columns:minmax(0,1fr)}
+.crew-group-design .group-cards,.crew-group-design .group-head{max-width:calc((100% - 24px) * 2 / 3);margin-left:auto;margin-right:auto}
+.crew-member{display:flex;flex-direction:column;background:#fff;color:#2b2147;border:3px solid #fff;border-radius:20px;overflow:hidden;box-shadow:6px 6px 0 var(--tone);transition:transform .2s}
+.group-cards .crew-member:nth-child(odd){transform:rotate(-1deg)}
+.group-cards .crew-member:nth-child(even){transform:rotate(1deg)}
+.crew-member:hover{transform:rotate(0)}
+.crew-strip{position:relative;display:flex;align-items:center;justify-content:center;height:34px;background:var(--rainbow);color:#fff;font:700 11px var(--serif);letter-spacing:2px;text-shadow:1px 1px 0 #1f0b52}
+.crew-strip i{position:absolute;left:50%;top:6px;width:44px;height:8px;margin-left:-22px;border-radius:99px;background:#1f0b52;opacity:.85}
+.crew-strip span{margin-top:12px}
+.crew-member .crew-photo{aspect-ratio:5/4;border-bottom:3px solid #fff}
+.crew-member .crew-info{display:flex;flex-direction:column;flex:1;padding:18px 20px 16px}
+.crew-member h4{font:700 23px/1.2 var(--serif);margin:0 0 8px;color:#4b1fa8}
+.crew-member .crew-role{align-self:flex-start;padding:4px 12px;border-radius:999px;background:var(--pink);color:#fff;font-size:13px}
+.crew-member .crew-label{color:#8a5bf0}
+.crew-member .crew-funcs li{color:#4a4160}
+.crew-code{margin:auto 0 0;padding-top:16px;font:700 11px var(--serif);letter-spacing:1.6px;color:#9a8fb8}
+
+/* 03 · Apoyo moral */
+.support-card{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;max-width:820px;margin:0 auto}
+.support-art{position:relative;height:clamp(300px,36vw,400px)}
+.support-art::before{content:"";position:absolute;inset:14% 4% 0;border-radius:50%;background:var(--pink);border:4px solid #fff;box-shadow:7px 7px 0 var(--yellow)}
+.support-art img{position:relative;display:block;height:100%;width:auto;max-width:100%;margin:0 auto;filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+.support-tag{display:inline-block;padding:5px 14px;border-radius:999px;background:var(--yellow);color:#2b2147;font:700 13px var(--serif)}
+.support-body h3{margin:10px 0 14px;font:400 clamp(52px,7vw,80px)/1 Bangers,var(--serif);letter-spacing:2px;color:#fff;text-shadow:3px 3px 0 var(--pink)}
+.support-bubble{position:relative;margin:0 0 6px;padding:14px 18px;border:3px solid #fff;border-radius:18px;background:#fff;color:#2b2147;font:700 15px/1.6 var(--sans);box-shadow:5px 5px 0 var(--cyan)}
+.support-bubble::before{content:"";position:absolute;left:-14px;top:22px;width:22px;height:22px;background:#fff;transform:rotate(45deg);border-radius:0 0 0 5px}
+.support-body .crew-label{color:var(--yellow)}
+.support-body .crew-funcs li{color:#fff}
+
+@media(max-width:960px){
+  .crew-groups{grid-template-columns:1fr}
+  .crew-group-dev,.crew-group-invest,.crew-group-design{grid-column:1/-1}
+  .crew-group-invest .group-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crew-group-invest .crew-member{grid-column:1/2}
+  .crew-group-design .group-cards,.crew-group-design .group-head{max-width:none}
+}
+@media(max-width:640px){
+  .crew-page{padding-left:4%;padding-right:4%}
+  .crew-block{padding:20px 16px}
+  .block-head{align-items:flex-start;gap:12px}
+  .block-num{width:48px;height:48px;font-size:26px}
+  .ff-grid .ff-pass:nth-child(n){transform:none}
+  .group-cards,.crew-group-invest .group-cards{grid-template-columns:1fr}
+  .crew-group-invest .crew-member{grid-column:auto}
+  .group-cards .crew-member:nth-child(n){transform:none}
+  .support-card{grid-template-columns:1fr;justify-items:center;text-align:left}
+  .support-bubble::before{left:50%;top:-12px;margin-left:-11px;border-radius:5px 0 0 0}
+}
+@media(prefers-reduced-motion:reduce){.crew-member,.ff-pass{transition:none}}
+
+/* Ajustes finales */
+.crew-page{scroll-margin-top:96px}
+.support-card{--tone:var(--yellow)}

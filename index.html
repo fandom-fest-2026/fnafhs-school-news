@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#2a0f6b">
+  <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FNAFHS">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" type="image/png" href="icon-192.png">
+  <meta name="description" content="El periódico escolar de la comunidad FNAFHS.">
+  <title>FNAFHS School News — La voz del campus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <script>(function(){try{var p=new URLSearchParams(location.search).get("perfil");if(p&&/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(p))document.documentElement.classList.add("carnet-only")}catch(e){}})()</script>
+  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="fnafhs-theme.css?v=24">
+  <link rel="stylesheet" href="departments.css?v=4">
+  <link rel="stylesheet" href="department-games.css?v=5">
+  <link rel="stylesheet" href="team.css?v=5">
+  <link rel="stylesheet" href="rol-escolar.css?v=5">
+  <link rel="stylesheet" href="navidad-arbol.css?v=4">
+  <link rel="stylesheet" href="logos.css?v=2">
+  <link rel="stylesheet" href="fnafhs-comunidad.css?v=3">
+  <link rel="stylesheet" href="fnsn-campus.css?v=2">
+</head>
+<body>
+  <div class="topline"><span>✦ FNAFHS HIGH SCHOOL · VIDA ESTUDIANTIL ✦</span><span>UN COLEGIO, MUCHAS VOCES · BIENVENIDOS</span></div>
+  <header class="site-header">
+    <a class="brand" href="#portada" aria-label="FNAFHS School News, inicio">
+      <img class="brand-logo" data-brand-logo src="logos/logo-principal.webp" alt="" decoding="async">
+    </a>
+    <div class="menu-wrap">
+      <button class="mobile-menu" id="menuToggle" aria-label="Abrir menú de navegación" aria-controls="mainNav" aria-expanded="false" title="Abrir navegación"><span></span><span></span><span></span></button>
+      <nav class="main-nav" id="mainNav">
+        <div class="nav-group">
+          <button type="button" class="nav-parent" aria-expanded="false" aria-haspopup="true">Colegio <span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-sub tree">
+            <div class="tree-node"><a href="#inicio">Inicio del colegio</a></div>
+            <div class="tree-node"><a href="#rol">🎒 Vida escolar</a></div>
+            <div class="tree-node"><a href="#eventos">📅 Eventos</a></div>
+          </div>
+        </div>
+        <a href="#navidad2026" class="christmas-nav-link">🎄 Especial Navidad</a>
+        <button
+          type="button"
+          id="weeklyMissionsButton"
+          class="weekly-missions-nav"
+        >
+          📜 Misiones
+        </button>
+        <div class="nav-group">
+          <button type="button" class="nav-parent" aria-expanded="false" aria-haspopup="true">Secciones <span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-sub tree">
+            <div class="tree-node"><a href="#ediciones">Periódico escolar</a></div>
+            <div class="tree-node"><a href="#noticias">Noticias</a></div>
+            <div class="tree-node"><a href="#rumores">Rumores</a></div>
+            <div class="tree-node"><a href="#entrevistas">Entrevistas</a></div>
+            <div class="tree-node"><a href="#avisos">Avisos</a></div>
+            <div class="tree-node"><a href="#cartas">Cartas</a></div>
+            <div class="tree-node"><a href="#batallas">Batallas de canto</a></div>
+            <div class="tree-node"><a href="#ships">Ships</a></div>
+            <div class="tree-node"><a href="#colabora">Colabora</a></div>
+          </div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-parent" aria-expanded="false" aria-haspopup="true">Equipos HS <span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-sub" id="teamNavList"></div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-parent" aria-expanded="false" aria-haspopup="true">Campus ✦ <span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-sub tree">
+            <div class="tree-node"><a href="#agenda">📅 Agenda escolar</a></div>
+            <div class="tree-node"><a href="#horario">🗓️ Mi horario</a></div>
+            <div class="tree-node"><a href="#objetos">🔎 Objetos perdidos</a></div>
+            <div class="tree-node"><a href="#anuario">📖 Anuario</a></div>
+            <div class="tree-node"><a href="#coleccion">🃏 Colección FNAFHS</a></div>
+            <div class="tree-node"><a href="#premios">🏆 Premios FNAFHS</a></div>
+            <div class="tree-node"><a href="#personaje">✨ ¿Qué personaje eres?</a></div>
+            <div class="tree-node"><a href="#radio">📻 Radio escolar</a></div>
+            <div class="tree-node"><a href="#mapa">🗺️ Mapa del colegio</a></div>
+            <div class="tree-node"><a href="#clasificacion">📊 Clasificación</a></div>
+          </div>
+        </div>
+        <div class="nav-group nav-group-end">
+          <button type="button" class="nav-parent" aria-expanded="false" aria-haspopup="true">Más <span class="caret" aria-hidden="true">▾</span></button>
+          <div class="nav-sub">
+            <a href="#comunidad">🌟 Vida de la comunidad</a>
+            <a href="#acerca">Acerca</a>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div class="account-area">
+      <div id="authActions" class="auth-actions" aria-label="Acceso a la cuenta">
+        <button class="button button-quiet" id="loginButton">Iniciar sesión</button>
+        <button class="button button-primary" id="signupButton">Unirme</button>
+      </div>
+
+<div id="userActions" class="user-actions" hidden aria-label="Cuenta iniciada">
+
+  <div class="account-dropdown" id="accountDropdown">
+
+    <button
+      type="button"
+      class="account-trigger"
+      id="accountTrigger"
+      aria-expanded="false"
+      aria-controls="accountDropdownMenu"
+    >
+      <img
+        id="menuProfileAvatar"
+        class="menu-profile-avatar"
+        src=""
+        alt=""
+      >
+
+      <span id="menuProfileFallback" class="menu-profile-fallback">
+        ♪
+      </span>
+
+      <span id="currentUser">Estudiante</span>
+      <span class="account-chevron"> ▾ </span>
+    </button>
+
+    <div
+      class="account-dropdown-menu"
+      id="accountDropdownMenu"
+    >
+
+      <a class="account-menu-item" id="profileButton" href="#perfil">
+        <span>👤</span> Mi perfil
+      </a>
+
+      <a class="account-menu-item" id="adminEntry"
+        href="admin.html" hidden>
+        <span>🛡️</span> Panel privado
+      </a>
+
+      <div id="accountTools"></div>
+
+      <div class="account-menu-divider"></div>
+
+      <button
+        type="button"
+        class="account-menu-item logout-menu-item"
+        id="logoutButton"
+      >
+        <span>↪</span> Cerrar sesión
+      </button>
+
+    </div>
+  </div>
+
+    </div>
+  </header>
+  <script src="logos.js?v=2"></script>
+
+  <main>
+    <section class="masthead" id="portada" data-view="inicio"><span class="doodle" aria-hidden="true" style="left:2%;top:80px;--c:#ec3d93;--r:-12deg">★</span><span class="doodle" aria-hidden="true" style="left:9%;top:150px;--c:#29b6e8;--r:10deg">♪</span><span class="doodle" aria-hidden="true" style="right:3%;top:40px;--c:#ffc933;--r:20deg">✎</span><span class="doodle" aria-hidden="true" style="right:10%;top:120px;--c:#6a3fd1;--r:-8deg">♥</span>
+      
+      <div class="masthead-rule"><span>LA VOZ DEL CAMPUS</span><span>EST. FNAFHS</span><span>EDICIÓN DE LA COMUNIDAD</span></div>
+      <div class="masthead-title">FNAFHS <em>HIGH SCHOOL</em></div>
+      <div class="masthead-bottom"><span>Una comunidad donde cada talento encuentra su lugar</span><span id="todayLabel">Vida escolar · Periódico · Comunidad</span></div>
+    </section>
+
+    <section class="school-intro" data-view="inicio">
+      <section id="homeRank" class="si-rank" hidden></section>
+      <div class="si-welcome">
+        <div>
+          <h1>Suena el timbre. <em>Es tu primer día.</em></h1>
+          <p>Bienvenido a FNAFHS High School, un colegio que vive gracias a su comunidad. Aquí no solo lees lo que pasa en el campus: creas tu personaje, eliges tus clubes y escribes la historia con los demás.</p>
+          <a class="si-cta" href="#rol">Entrar al colegio</a>
+        </div>
+        <aside class="si-letter">
+          <h2>Carta de ingreso</h2>
+          <p>Querido estudiante:</p>
+          <p>Tu casillero está listo. Llega con curiosidad, respeta a tus compañeros y no te asustes si las luces parpadean en la biblioteca.</p>
+          <p>La Dirección</p>
+        </aside>
+      </div>
+      <h2>Tu primer día, paso a paso</h2>
+      <ol class="si-steps">
+        <li><b>Matricúlate</b>Crea tu cuenta o inicia sesión.</li>
+        <li><b>Presenta tu personaje</b>Completa tu perfil con nombre y foto.</li>
+        <li><b>Elige un club</b><a href="#colegio">Mira los departamentos</a> y encuentra el tuyo.</li>
+        <li><b>Empieza tu historia</b><a href="#rol">Escribe tu primera escena</a>.</li>
+      </ol>
+      <h2>Recorre el campus</h2>
+      <div class="si-map">
+          <a href="#rol" data-go="aula"><span aria-hidden="true">🏫</span><b>Aula</b><small>Clases, notas secretas y compañeros nuevos.</small></a>
+          <a href="#rol" data-go="patio"><span aria-hidden="true">🌳</span><b>Patio</b><small>El punto de encuentro del recreo.</small></a>
+          <a href="#rol" data-go="cafeteria"><span aria-hidden="true">🍕</span><b>Cafetería</b><small>Donde empiezan los chismes y las amistades.</small></a>
+          <a href="#rol" data-go="biblioteca"><span aria-hidden="true">📚</span><b>Biblioteca</b><small>Silencio, misterios y libros raros.</small></a>
+          <a href="#rol" data-go="gimnasio"><span aria-hidden="true">🏀</span><b>Gimnasio</b><small>Entrenamientos, retos y torneos.</small></a>
+          <a href="#rol" data-go="auditorio"><span aria-hidden="true">🎤</span><b>Auditorio</b><small>Ensayos, audiciones y galas.</small></a>
+      </div>
+    </section>
+
+<section class="school-life-hub" id="colegio" data-view="inicio">
+      <div class="school-life-heading">
+        <p class="eyebrow">✦ FNAFHS HIGH SCHOOL · VIDA ESTUDIANTIL ✦</p>
+        <h2>Encuentra tu <em>lugar</em> en el colegio</h2>
+        <p>Los departamentos y clubes reúnen a estudiantes con intereses, talentos e ideas en común. Explora cada área y descubre todo lo que puedes aportar.</p>
+      </div>
+      <div class="departments-grid">
+        <article class="department-card department-council">
+          <span class="department-icon">🏛️</span><span class="department-tag">REPRESENTACIÓN</span>
+          <h3>Consejo Estudiantil</h3>
+          <p>Representa la voz del alumnado, propone mejoras y ayuda a organizar actividades para toda la comunidad escolar.</p>
+          <ul><li>Representación estudiantil</li><li>Propuestas y proyectos</li><li>Eventos y convivencia</li></ul>
+          <span class="department-status">Área institucional</span>
+        <a class="department-open-link" href="#consejo">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-tech">
+          <span class="department-icon">💻</span><span class="department-tag">TECNOLOGÍA</span>
+          <h3>Equipo de Computación</h3>
+          <p>Un espacio para quienes disfrutan la tecnología, la programación, el diseño digital y el soporte técnico.</p>
+          <ul><li>Programación y desarrollo</li><li>Diseño y medios digitales</li><li>Proyectos tecnológicos</li></ul>
+          <span class="department-status">Área académica</span>
+        <a class="department-open-link" href="#computacion">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-art">
+          <span class="department-icon">🎨</span><span class="department-tag">CREATIVIDAD</span>
+          <h3>Equipo de Arte</h3>
+          <p>Reúne a ilustradores, artistas y creativos que dan color e identidad a los proyectos del colegio.</p>
+          <ul><li>Ilustración y pintura</li><li>Diseño gráfico</li><li>Murales y exposiciones</li></ul>
+          <span class="department-status">Área cultural</span>
+        <a class="department-open-link" href="#arte">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-science">
+          <span class="department-icon">🔬</span><span class="department-tag">INVESTIGACIÓN</span>
+          <h3>Club de Ciencias</h3>
+          <p>Curiosidad, experimentos e ideas para descubrir cómo funciona el mundo dentro y fuera del aula.</p>
+          <ul><li>Experimentos</li><li>Investigación</li><li>Ferias científicas</li></ul>
+          <span class="department-status">Área académica</span>
+        <a class="department-open-link" href="#ciencias">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-sports">
+          <span class="department-icon">⚽</span><span class="department-tag">ACTIVIDAD FÍSICA</span>
+          <h3>Equipo de Deportes</h3>
+          <p>Promueve el compañerismo, la disciplina y la vida activa mediante entrenamientos y competencias.</p>
+          <ul><li>Deportes y entrenamientos</li><li>Competencias escolares</li><li>Actividades recreativas</li></ul>
+          <span class="department-status">Área deportiva</span>
+        <a class="department-open-link" href="#deportes">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-library">
+          <span class="department-icon">📚</span><span class="department-tag">CULTURA Y LECTURA</span>
+          <h3>Club de Literatura</h3>
+          <p>Un punto de encuentro para lectores, escritores y amantes de las historias, la poesía y el intercambio de ideas.</p>
+          <ul><li>Lectura compartida</li><li>Escritura creativa</li><li>Club de debate</li></ul>
+          <span class="department-status">Área cultural</span>
+        <a class="department-open-link" href="#literatura">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-theater">
+          <span class="department-icon">🎭</span><span class="department-tag">ARTES ESCÉNICAS</span>
+          <h3>Teatro y Expresión</h3>
+          <p>Para estudiantes que quieren actuar, bailar, presentar eventos o trabajar detrás del escenario.</p>
+          <ul><li>Actuación y danza</li><li>Producción escénica</li><li>Presentaciones</li></ul>
+          <span class="department-status">Área cultural</span>
+        <a class="department-open-link" href="#teatro">Explorar departamento <span aria-hidden="true">↗</span></a></article>
+        <article class="department-card department-music">
+          <span class="department-icon">🎵</span><span class="department-tag">MÚSICA</span>
+          <h3>Bandas Escolares</h3>
+          <p>Forma una banda, elige tu instrumento o rol y encuentra estudiantes para crear música juntos.</p>
+          <a class="department-link" href="#bandas">Explorar bandas <span>↗</span></a>
+        <a class="department-open-link" href="#bandas">Entrar a Bandas <span aria-hidden="true">↗</span></a></article>
+      </div>
+      <div class="school-life-note">
+        <span>✦</span><p>Los departamentos representan las distintas áreas de la vida escolar. Los <strong>Equipos HS</strong> de personajes y batallas de canto siguen siendo una función independiente.</p>
+      </div>
+      
+    </section>
+
+    <section class="crew-page" id="el-equipo" data-view="inicio" aria-labelledby="crewPageTitle">
+      <header class="crew-hero">
+        <p class="eyebrow">✦ CONOCE AL EQUIPO ✦</p>
+        <h2 id="crewPageTitle">About The <em>Team</em></h2>
+        <p>Las personas detrás de Fandom Fest y de la plataforma. Cada una se encarga de una parte distinta para que todo funcione, se vea bien y siga en línea.</p>
+      </header>
+
+      <div class="crew-block crew-block-ff">
+        <header class="block-head"><span class="block-num">01</span><div><h2>Creadores y organizadores de Fandom Fest</h2><p>Quienes dieron vida a Fandom Fest y lo organizan para toda la comunidad.</p></div></header>
+        <div class="ff-grid">
+            <article class="ff-pass" style="--tone:var(--yellow)">
+              <div class="ff-top"><span>FANDOM FEST</span><b>ORGANIZACIÓN</b></div>
+              <div class="ff-photo">
+                <img src="equipo/bloomy.webp" alt="Ilustración de Bloomy" width="720" height="720" loading="lazy" style="object-position:50% 20%">
+                <h3>Bloomy</h3>
+              </div>
+              <div class="ff-body">
+                <p class="crew-role">Organizadora y creadora de Fandom Fest</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>Creación de Fandom Fest</li><li>Organización de los eventos y encuentros</li></ul>
+                <p class="ff-code">FF · 01</p>
+              </div>
+            </article>
+            <article class="ff-pass" style="--tone:var(--cyan)">
+              <div class="ff-top"><span>FANDOM FEST</span><b>ORGANIZACIÓN</b></div>
+              <div class="ff-photo">
+                <img src="equipo/khrys.webp" alt="Ilustración de Khrys" width="863" height="1100" loading="lazy" style="object-position:50% 8%">
+                <h3>Khrys</h3>
+              </div>
+              <div class="ff-body">
+                <p class="crew-role">Creación y organización de Fandom Fest</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>Creación de Fandom Fest</li><li>Organización de los eventos y encuentros</li></ul>
+                <p class="ff-code">FF · 02</p>
+              </div>
+            </article>
+        </div>
+      </div>
+
+      <div class="crew-block crew-block-dev">
+        <header class="block-head"><span class="block-num">02</span><div><h2>Equipo de la plataforma</h2><p>Programación, control de calidad, hosting y diseño de la página.</p></div></header>
+        <div class="crew-groups">
+          <div class="crew-group crew-group-dev">
+            <header class="group-head"><span class="group-icon" aria-hidden="true">💻</span><div><h3>Desarrollo</h3><p>Construyen la página y revisan que funcione bien.</p></div></header>
+            <div class="group-cards">
+            <article class="crew-member" style="--tone:var(--cyan)">
+              <div class="crew-strip" aria-hidden="true"><i></i><span>FNAFHS · STAFF</span></div>
+              <div class="crew-photo"><img src="equipo/zen_zone.webp" alt="Ilustración de Zen Zone" width="692" height="720" loading="lazy"></div>
+              <div class="crew-info">
+                <h4>Zen Zone</h4>
+                <p class="crew-role">Programador y líder del proyecto</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>Programador encargado de la creación de la página web</li><li>Líder del proyecto</li></ul>
+                <p class="crew-code">FNSN · DESARROLLO</p>
+              </div>
+            </article>
+            <article class="crew-member" style="--tone:var(--pink)">
+              <div class="crew-strip" aria-hidden="true"><i></i><span>FNAFHS · STAFF</span></div>
+              <div class="crew-photo"><img src="equipo/fabian.webp" alt="Foto de Fabian Sandoval" width="540" height="720" loading="lazy" style="object-position:50% 12%"></div>
+              <div class="crew-info">
+                <h4>Fabian Sandoval</h4>
+                <p class="crew-role">Control de calidad y despliegue</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>QA: garantiza que cada función esté libre de errores antes de salir a producción</li><li>Actualizaciones de código</li><li>Futuro despliegue de la plataforma</li></ul>
+                <p class="crew-code">FNSN · CALIDAD</p>
+              </div>
+            </article>
+            </div>
+          </div>
+          <div class="crew-group crew-group-invest">
+            <header class="group-head"><span class="group-icon" aria-hidden="true">☁️</span><div><h3>Inversión</h3><p>Mantienen la página en línea.</p></div></header>
+            <div class="group-cards">
+            <article class="crew-member" style="--tone:var(--yellow)">
+              <div class="crew-strip" aria-hidden="true"><i></i><span>FNAFHS · STAFF</span></div>
+              <div class="crew-photo"><img src="equipo/rojo.webp" alt="Foto de Rojo" width="640" height="640" loading="lazy"></div>
+              <div class="crew-info">
+                <h4>Rojo</h4>
+                <p class="crew-role">Inversionista</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>Inversionista del hosting</li><li>Financia el servicio donde vive la página</li></ul>
+                <p class="crew-code">FNSN · HOSTING</p>
+              </div>
+            </article>
+            </div>
+          </div>
+          <div class="crew-group crew-group-design">
+            <header class="group-head"><span class="group-icon" aria-hidden="true">🎨</span><div><h3>Diseño</h3><p>Dan identidad visual al proyecto.</p></div></header>
+            <div class="group-cards">
+            <article class="crew-member" style="--tone:#b78cff">
+              <div class="crew-strip" aria-hidden="true"><i></i><span>FNAFHS · STAFF</span></div>
+              <div class="crew-photo"><img src="equipo/naza.webp" alt="Ilustración de Naza" width="720" height="720" loading="lazy"></div>
+              <div class="crew-info">
+                <h4>Naza</h4>
+                <p class="crew-role">Diseñadora</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>Diseño del logo</li><li>Diseño general de la página</li></ul>
+                <p class="crew-code">FNSN · DISEÑO</p>
+              </div>
+            </article>
+            <article class="crew-member" style="--tone:#7be0b5">
+              <div class="crew-strip" aria-hidden="true"><i></i><span>FNAFHS · STAFF</span></div>
+              <div class="crew-photo"><img src="equipo/cameron.webp" alt="Ilustración de Cameron" width="644" height="720" loading="lazy"></div>
+              <div class="crew-info">
+                <h4>Cameron</h4>
+                <p class="crew-role">Diseñadora</p>
+                <p class="crew-label">Funciones</p>
+                <ul class="crew-funcs"><li>Diseño del logo</li><li>Diseño general de la página</li></ul>
+                <p class="crew-code">FNSN · DISEÑO</p>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="crew-block crew-block-support">
+        <header class="block-head"><span class="block-num">03</span><div><h2>Apoyo moral</h2><p>Porque ningún proyecto sale adelante sin alguien que anime al equipo.</p></div></header>
+        <article class="support-card">
+          <div class="support-art"><img src="equipo/timo.webp" alt="Ilustración de Timo" width="374" height="1100" loading="lazy"></div>
+          <div class="support-body">
+            <span class="support-tag">Apoyo moral</span>
+            <h3>Timo</h3>
+            <p class="support-bubble">Siempre cerca del equipo para acompañar, animar y celebrar cada avance.</p>
+            <p class="crew-label">Funciones</p>
+            <ul class="crew-funcs"><li>Apoyo moral del equipo</li></ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="department-page department-council" id="departamento-consejo" data-view="consejo" data-restricted="1">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">🏛️</span>
+          <p class="eyebrow">REPRESENTACIÓN · FNAFHS HIGH SCHOOL</p>
+          <h2>Consejo Estudiantil</h2>
+          <p>Representa la voz del alumnado, impulsa propuestas y participa en la organización de actividades y proyectos para toda la comunidad escolar.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Representa la voz del alumnado, impulsa propuestas y participa en la organización de actividades y proyectos para toda la comunidad escolar.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Representación de estudiantes</li><li>Propuestas de mejora del campus</li><li>Organización de eventos y convivencia</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="department-page department-tech" id="departamento-computacion" data-view="computacion" data-restricted="1">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">💻</span>
+          <p class="eyebrow">TECNOLOGÍA · FNAFHS HIGH SCHOOL</p>
+          <h2>Equipo de Computación</h2>
+          <p>Un espacio para estudiantes interesados en programación, informática, diseño digital y soluciones tecnológicas para el colegio.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Un espacio para estudiantes interesados en programación, informática, diseño digital y soluciones tecnológicas para el colegio.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Programación y desarrollo</li><li>Diseño y medios digitales</li><li>Soporte y proyectos tecnológicos</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="department-page department-art" id="departamento-arte" data-view="arte" data-restricted="1">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">🎨</span>
+          <p class="eyebrow">CREATIVIDAD · FNAFHS HIGH SCHOOL</p>
+          <h2>Equipo de Arte</h2>
+          <p>Un lugar para ilustradores, artistas y creativos que construyen la identidad visual del colegio y comparten sus obras.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Un lugar para ilustradores, artistas y creativos que construyen la identidad visual del colegio y comparten sus obras.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Ilustración y pintura</li><li>Diseño gráfico y carteles</li><li>Murales y exposiciones</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="department-page department-science" id="departamento-ciencias" data-view="ciencias">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">🔬</span>
+          <p class="eyebrow">INVESTIGACIÓN · FNAFHS HIGH SCHOOL</p>
+          <h2>Club de Ciencias</h2>
+          <p>Explora preguntas, experimentos e ideas científicas junto a otros estudiantes curiosos.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Explora preguntas, experimentos e ideas científicas junto a otros estudiantes curiosos.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Experimentos y demostraciones</li><li>Investigación y divulgación</li><li>Ferias científicas</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="department-page department-sports" id="departamento-deportes" data-view="deportes">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">🏅</span>
+          <p class="eyebrow">ACTIVIDAD FÍSICA · FNAFHS HIGH SCHOOL</p>
+          <h2>Equipo de Deportes</h2>
+          <p>Promueve el trabajo en equipo, la actividad física y la participación en encuentros deportivos.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Promueve el trabajo en equipo, la actividad física y la participación en encuentros deportivos.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Entrenamientos y prácticas</li><li>Torneos y competencias</li><li>Bienestar y compañerismo</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="department-page department-library" id="departamento-literatura" data-view="literatura">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">📚</span>
+          <p class="eyebrow">LECTURA Y ESCRITURA · FNAFHS HIGH SCHOOL</p>
+          <h2>Club de Literatura</h2>
+          <p>Comparte historias, descubre autores y desarrolla tu creatividad a través de la lectura y la escritura.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Comparte historias, descubre autores y desarrolla tu creatividad a través de la lectura y la escritura.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Círculos de lectura</li><li>Escritura creativa</li><li>Debates y recomendaciones</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="department-page department-theater" id="departamento-teatro" data-view="teatro">
+      <div class="department-page-inner">
+        <a class="text-link department-back" href="#inicio">← Volver al colegio</a>
+        <div class="department-page-hero">
+          <span class="department-icon" aria-hidden="true">🎭</span>
+          <p class="eyebrow">ARTES ESCÉNICAS · FNAFHS HIGH SCHOOL</p>
+          <h2>Teatro y Expresión</h2>
+          <p>Un espacio para actuar, bailar, crear personajes y participar en producciones escénicas.</p>
+        </div>
+        <div class="department-page-content">
+          <article class="department-info-card"><h3>¿Qué hacemos?</h3><p>Un espacio para actuar, bailar, crear personajes y participar en producciones escénicas.</p></article>
+          <article class="department-info-card"><h3>Áreas de actividad</h3><ul><li>Actuación e improvisación</li><li>Danza y expresión corporal</li><li>Obras y presentaciones</li></ul></article>
+        </div>
+        <p class="department-note">Este departamento tiene su propio espacio dentro del campus. Las herramientas de inscripción y gestión se habilitarán cuando se conecten a los permisos y datos correspondientes.</p>
+      </div>
+    </section>
+<section class="bands-hub" id="bandas" data-view="bandas" aria-labelledby="bandsTitle">
+        <div class="bands-heading">
+          <p class="eyebrow">♪ CLUB DE MÚSICA · BANDAS ESCOLARES ♪</p>
+          <h2 id="bandsTitle">Crea tu <em>banda</em></h2>
+          <p>Esta área forma parte de los clubes del colegio. Crea tu grupo, elige tu rol y encuentra integrantes para compartir tu música.</p>
+          <p class="bands-rules"><span>① Un solo grupo por persona</span><span>② El líder no puede crear otro grupo</span><span>③ Los miembros solo pueden crear uno si salen del suyo</span></p>
+        </div>
+        <div class="band-mine" id="myBandBox"></div>
+        <div id="bandRequestsBox"></div>
+        <div class="bands-toolbar">
+          <label class="filter-label">Buscar grupo <input id="bandSearch" type="search" maxlength="40" placeholder="Nombre o género"></label>
+          <label class="filter-label">Buscan a un… <select id="bandRoleFilter"><option value="">Cualquier rol</option></select></label>
+          <label class="band-check"><input id="bandOpenOnly" type="checkbox"> Solo los que reclutan</label>
+        </div>
+        <p id="bandsStatus" class="status-message" role="status"></p>
+        <div class="bands-grid" id="bandsGrid"></div>
+      </section>
+
+    <section class="edition-section" id="hemeroteca" data-view="ediciones noticias rumores entrevistas eventos avisos cartas batallas ships"><span class="doodle" aria-hidden="true" style="left:4%;top:46px;--c:#6a3fd1;--r:-10deg">♪</span><span class="doodle" aria-hidden="true" style="left:94%;top:40px;--c:#ec3d93;--r:12deg">✦</span>
+      <div class="section-heading">
+        <div><p class="eyebrow">EL ARCHIVO ESCOLAR</p><h2>Busca tu edición</h2></div>
+        <p class="section-description">Selecciona un día para descubrir qué ocurrió en el campus.</p>
+      </div>
+      <div class="day-tabs" id="dayTabs" aria-label="Filtrar por día"></div>
+      <div class="feed-toolbar">
+        <div><p class="eyebrow">ARCHIVO DE NOTICIAS</p><h3 id="feedHeading">Todas las historias</h3></div>
+        <label class="filter-label">Sección
+          <select id="categoryFilter">
+            <option value="">Todas las secciones</option>
+            <option value="noticia">Noticias</option><option value="rumor">Rumores</option>
+            <option value="entrevista">Entrevistas</option><option value="evento">Eventos</option>
+            <option value="aviso">Avisos</option><option value="carta">Cartas</option><option value="batalla">Batallas de canto</option><option value="ship">Ships</option>
+          </select>
+        </label>
+        <label class="filter-label">Buscar por fecha
+          <input id="feedDateFilter" type="date">
+        </label>
+      </div>
+      <div id="feedStatus" class="status-message" role="status"></div>
+      <div class="news-grid" id="newsFeed"></div>
+      <div id="feedPagination" class="feed-pagination" hidden></div>
+    </section>
+
+    <section class="submit-section" id="enviar" data-view="colabora"><span class="doodle" aria-hidden="true" style="left:3%;top:30px;--c:#ffc933;--r:-10deg">★</span><span class="doodle" aria-hidden="true" style="left:93%;top:36px;--c:#ec3d93;--r:10deg">♥</span>
+      <div class="submit-copy">
+        <p class="eyebrow">PLUMA EN MANO</p>
+        <h2>Tu historia merece<br>una <em>primera plana.</em></h2>
+        <p>¿Presenciaste algo extraño? ¿Quieres anunciar un evento, compartir un rumor o escribir una carta? Envía tu publicación a la redacción.</p>
+        <div class="submit-steps"><span>01 <b>Escribe</b></span><span>02 <b>Envía</b></span><span>03 <b>Espera la revisión</b></span></div>
+      </div>
+      <form id="articleForm" class="paper-form">
+        <div class="form-heading"><span class="eyebrow">BUZÓN DE REDACCIÓN</span><span class="form-number">FNSN / 001 · REDACCIÓN</span></div>
+        <h3>Enviar una publicación</h3>
+        <p class="form-hint">Comparte noticias, historias y material audiovisual. Todo envío será revisado por el equipo editorial antes de publicarse.</p>
+        <label>Titular <input name="title" maxlength="140" required placeholder="Escribe un titular llamativo"></label>
+        <label>Entradilla <input name="subtitle" maxlength="220" placeholder="Una breve introducción (opcional)"></label>
+        <div class="form-row">
+          <label>Sección
+            <select name="category" required><option value="noticia">Noticia</option><option value="rumor">Rumor</option><option value="entrevista">Entrevista</option><option value="evento">Evento</option><option value="aviso">Aviso</option><option value="carta">Carta</option><option value="batalla">Batalla de canto</option><option value="ship">Ship</option></select>
+          </label>
+          <label>Día de edición
+            <select name="day" required><option value="lunes">Lunes</option><option value="martes">Martes</option><option value="miercoles">Miércoles</option><option value="jueves">Jueves</option><option value="viernes">Viernes</option><option value="sabado">Sábado</option><option value="domingo">Domingo</option></select>
+          </label>
+        </div>
+        <label>Fecha de edición <input name="date" type="date" required></label>
+        <div class="media-upload-grid">
+          <label class="upload-label">Fotografía o portada (opcional)
+            <input id="imageFile" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span class="upload-box"><span class="upload-icon">▧</span><span><b>Seleccionar imagen</b><small>JPG, PNG, WEBP o GIF · máximo 5 MB</small></span><span class="upload-action">Examinar</span></span>
+          </label>
+          <label class="upload-label">Video (opcional)
+            <input id="videoFile" name="video" type="file" accept="video/mp4,video/webm,video/quicktime,video/ogg">
+            <span class="upload-box"><span class="upload-icon">▶</span><span><b>Seleccionar video</b><small>MP4, WEBM, MOV u OGG · máximo 50 MB</small></span><span class="upload-action">Examinar</span></span>
+          </label>
+        </div>
+        <div id="imagePreview" class="image-preview" hidden><img id="previewImage" alt="Vista previa de la imagen seleccionada"><button type="button" id="removeImage" class="remove-image">Quitar imagen</button></div>
+        <div id="videoPreview" class="video-preview" hidden><video id="previewVideo" controls playsinline></video><div class="video-preview-footer"><span id="videoFileName"></span><button type="button" id="removeVideo" class="remove-image">Quitar video</button></div></div>
+        <p class="upload-note">Puedes enviar solo texto, una imagen, un video o combinar imagen y video. Evita compartir contenido privado o que no tengas permiso para publicar.</p>
+        <label>Contenido de la publicación <textarea name="content" rows="8" required minlength="5" maxlength="20000" placeholder="Cuenta lo sucedido con todos los detalles..."></textarea></label>
+        <button class="button button-primary submit-button" type="submit" id="submitArticle">Enviar a revisión <span>↗</span></button>
+        <p id="articleMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+
+    <section class="teams-hub" id="equipos" data-view="equipos">
+      <div class="teams-heading">
+        <p class="eyebrow">♪ EQUIPOS HS ♪</p>
+        <h2>Elige tu <em>equipo</em></h2>
+        <p>Cada personaje lidera su propio equipo de batalla. Entra a cada uno para conocer a sus integrantes y abrir sus perfiles.</p>
+      </div>
+      <div class="teams-grid" id="teamsGrid"></div>
+    </section>
+    <div id="teamViews"></div>
+
+    <section class="profile-section is-off" id="perfil" data-view="perfil">
+      <div class="profile-heading">
+        <p class="eyebrow">♪ TU CARNET DE FNAFHS ♪</p>
+        <h2>¡Sube al <em>escenario!</em></h2>
+        <p>Crea tu carnet de estudiante, elige tu equipo para las batallas de canto y deja que la comunidad te conozca.</p>
+      </div>
+      <div class="profile-stage">
+        <p class="stage-title">ELIGE TU EQUIPO DE BATALLA (HASTA 2)</p>
+        <p class="team-note" id="teamMessage" role="status">Puedes estar en 2 equipos como máximo. Aparecerán en la sección Equipos HS para que todos te vean.</p>
+        <div class="stage-row" id="stageRow">
+          <!-- Los personajes se generan desde TEAM_LIST en app.js -->
+        </div>
+      </div>
+      <div class="profile-layout">
+        <aside class="profile-preview-card id-card" id="idCard">
+          <div class="id-top"><span>FNAFHS HIGH</span><span>CARNET ESTUDIANTIL</span></div>
+          <div class="profile-cover"><span>♪ BATALLA DE CANTO ♪</span></div>
+          <div class="id-glyphs" id="idGlyphs" aria-hidden="true"></div>
+          <img id="teamSticker" class="team-sticker" src="" alt="" hidden>
+          <img id="teamSticker2" class="team-sticker team-sticker-2" src="" alt="" hidden>
+          <img id="profileAvatarPreview" class="profile-avatar" src="" alt="Foto de perfil">
+          <span id="profileRole" class="profile-role">MIEMBRO</span>
+          <h3 id="profileNamePreview">Tu nombre</h3>
+          <p id="profileBioPreview">Tu descripción aparecerá aquí.</p>
+          <div id="profileLinksPreview" class="profile-links-preview"></div>
+          <small id="profileUsernamePreview"></small>
+          <div class="id-team"><span id="teamName">Sin equipo</span></div>
+          <div class="id-band" id="idBand" hidden></div>
+          <div class="student-id-code" id="studentIdCode">FNSN- SIN ASIGNAR</div>
+          <div class="student-qr-wrap">
+            <div class="student-qr" id="studentQr" aria-label="Código QR de identificación"></div>
+            <small>ESCANEA PARA VER EL PERFIL</small>
+          </div>
+          <div class="student-barcode-wrap">
+            <div class="student-barcode" id="studentBarcode"></div>
+            <small>ESCANEA EL CÓDIGO DE BARRAS PARA ABRIR ESTE CARNET</small>
+          </div>
+          <div class="student-card-actions no-print">
+            <button type="button" class="student-card-button" id="printStudentCard">Imprimir credencial</button>
+            <button type="button" class="student-card-button secondary" id="shareStudentCard">Compartir enlace</button>
+          </div>
+          <small class="id-number">FNSN · IDENTIFICACIÓN DIGITAL</small>
+          <div class="holo-foil" aria-hidden="true"></div>
+          <div class="holo-sparkle" aria-hidden="true"></div>
+          <div class="holo-glare" aria-hidden="true"></div>
+        </aside>
+        <form id="profileForm" class="paper-form profile-form">
+          <div class="form-heading"><span class="eyebrow">CONFIGURACIÓN PERSONAL</span><span class="form-number">FNSN / PROFILE</span></div>
+          <h3>Editar perfil</h3>
+          <p class="form-hint">Comparte un poco sobre ti y añade enlaces para que puedan encontrarte.</p>
+          <label class="profile-upload-label">Foto de perfil
+            <input id="profileAvatarFile" name="avatar" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+            <span class="upload-box"><span class="upload-icon">＋</span><span><b>Elegir una fotografía</b><small>JPG, PNG, WEBP o GIF · máximo 5 MB</small></span><span class="upload-action">Examinar</span></span>
+          </label>
+          <label>Nombre visible <input name="character_name" maxlength="40" placeholder="¿Cómo quieres que te llamen?"></label>
+          <label>Descripción / biografía <textarea name="bio" rows="4" maxlength="500" placeholder="Cuéntale algo a la comunidad sobre ti..."></textarea></label>
+          <label>Tu tienda de mercancía <input name="store_url" type="url" maxlength="300" placeholder="https://tu-tienda.com"></label>
+          <label>Tu red social principal <input name="social_url" type="url" maxlength="300" placeholder="https://instagram.com/tuusuario"></label>
+          <label>Tu página web o proyecto <input name="website_url" type="url" maxlength="300" placeholder="https://tu-proyecto.com"></label>
+          <button class="button button-primary submit-button" id="saveProfileButton" type="submit">Guardar cambios <span>↗</span></button>
+          <p id="profileMessage" class="form-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+
+    
+
+    <section class="fnsn-feature-page" id="agenda" data-view="agenda"><header class="fnsn-feature-hero"><p class="eyebrow">CALENDARIO DEL CAMPUS</p><h2>Agenda <em>escolar</em></h2><p>Consulta fechas importantes y organiza tus actividades.</p></header><div class="fnsn-panel"><form id="fnsnEventForm" class="fnsn-form"><input name="title" maxlength="100" required placeholder="Nombre del evento"><input name="starts_at" type="datetime-local" required><input name="location" maxlength="100" placeholder="Lugar (opcional)"><textarea name="description" maxlength="500" placeholder="Detalles (opcional)"></textarea><button class="button button-primary">Añadir a mi agenda</button></form><div id="fnsnAgendaList" class="fnsn-list" aria-live="polite">Inicia sesión para consultar tu agenda personal. Los eventos públicos aparecerán aquí.</div></div></section>
+
+    <section class="fnsn-feature-page" id="horario" data-view="horario"><header class="fnsn-feature-hero"><p class="eyebrow">ORGANIZACIÓN PERSONAL</p><h2>Mi <em>horario</em></h2><p>Arma tu horario ficticio con materias, días y aulas.</p></header><div class="fnsn-panel"><form id="fnsnScheduleForm" class="fnsn-form"><input name="subject" maxlength="60" required placeholder="Materia"><select name="weekday"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select><input name="classroom" maxlength="40" placeholder="Aula"><label>Inicio <input name="starts_at" type="time" required></label><label>Fin <input name="ends_at" type="time" required></label><button class="button button-primary">Agregar materia</button></form><div id="fnsnScheduleList" class="fnsn-list">Inicia sesión para crear tu horario.</div></div></section>
+
+    <section class="fnsn-feature-page" id="objetos" data-view="objetos"><header class="fnsn-feature-hero"><p class="eyebrow">AYÚDANOS A ENCONTRARLOS</p><h2>Objetos <em>perdidos</em></h2><p>Publica un objeto perdido o encontrado. No publiques teléfonos, direcciones ni datos privados.</p></header><div class="fnsn-panel"><form id="fnsnLostForm" class="fnsn-form"><input name="title" maxlength="90" required placeholder="¿Qué objeto es?"><select name="kind"><option value="lost">Lo perdí</option><option value="found">Lo encontré</option></select><input name="location" maxlength="100" placeholder="Lugar aproximado"><textarea name="description" maxlength="500" placeholder="Descripción sin datos personales"></textarea><input name="contact" maxlength="100" placeholder="Cómo contactarte dentro de la web (opcional)"><button class="button button-primary">Publicar aviso</button></form><div id="fnsnLostList" class="fnsn-list"></div></div></section>
+
+    <section class="fnsn-feature-page" id="anuario" data-view="anuario"><header class="fnsn-feature-hero"><p class="eyebrow">GENERACIÓN FNAFHS</p><h2>Anuario <em>escolar</em></h2><p>Conoce a los estudiantes que forman parte del campus.</p></header><div class="fnsn-panel"><div class="fnsn-toolbar"><input id="fnsnYearbookSearch" placeholder="Buscar estudiante o departamento…" aria-label="Buscar estudiante"></div><div id="fnsnYearbookGrid" class="fnsn-grid">Cargando anuario…</div></div></section>
+
+    <section class="fnsn-feature-page" id="coleccion" data-view="coleccion"><header class="fnsn-feature-hero"><p class="eyebrow">COLECCIÓN OFICIAL DEL CAMPUS</p><h2>Tarjetas <em>FNAFHS</em></h2><p>Reúne personajes de distintas rarezas. Cada personaje aparece una sola vez en el catálogo.</p></header><div class="fnsn-panel"><div class="fnsn-toolbar"><button id="fnsnOpenPack" class="button button-primary" type="button">Abrir sobre de tarjetas</button><span id="fnsnPackResult" role="status"></span></div><div id="fnsnCardCollection" class="fnsn-grid"></div></div></section>
+
+    <section class="fnsn-feature-page" id="premios" data-view="premios"><header class="fnsn-feature-hero"><p class="eyebrow">RECONOCIMIENTO A LA COMUNIDAD</p><h2>Premios <em>FNAFHS</em></h2><p>Vota por el artista del mes y descubre quién recibe el reconocimiento.</p></header><div class="fnsn-panel"><div id="fnsnAwardVote" class="fnsn-list"></div><div class="fnsn-winner"><h3>🌟 Artista elegido</h3><div id="fnsnAwardWinner">Todavía no hay un artista elegido.</div></div></div></section>
+
+    <section class="fnsn-feature-page" id="personaje" data-view="personaje"><header class="fnsn-feature-hero"><p class="eyebrow">TEST DE PERSONALIDAD FNAFHS</p><h2>¿Qué personaje <em>eres?</em></h2><p>Responde según tu forma de ser y descubre qué personaje coincide más contigo.</p></header><div class="fnsn-panel"><div id="fnsnQuiz" class="fnsn-list"></div></div></section>
+
+    <section class="fnsn-feature-page" id="radio" data-view="radio"><header class="fnsn-feature-hero"><p class="eyebrow">TRANSMISIÓN DEL CAMPUS</p><h2>Radio <em>escolar</em></h2><p>Programas, anuncios y espacios temáticos de FNAFHS.</p></header><div class="fnsn-panel fnsn-radio"><div class="fnsn-radio-icon">📻</div><h3>La radio está preparando su primera emisión</h3><p>El reproductor permanecerá sin canciones hasta contar con archivos y permisos de uso. Por ahora este espacio podrá anunciar programas y novedades.</p><span class="fnsn-status">● SIN AUDIO · PRÓXIMAMENTE</span></div></section>
+
+    <section class="fnsn-feature-page" id="mapa" data-view="mapa"><header class="fnsn-feature-hero"><p class="eyebrow">EXPLORA EL CAMPUS</p><h2>Mapa del <em>colegio</em></h2><p>Selecciona un lugar para conocer su función y acceder a sus secciones.</p></header><div class="fnsn-panel"><div id="fnsnCampusMap" class="fnsn-map"><button data-place="entrada">🚪<b>Entrada principal</b></button><button data-place="aulas">🏫<b>Aulas</b></button><button data-place="biblioteca">📚<b>Biblioteca</b></button><button data-place="auditorio">🎤<b>Auditorio</b></button><button data-place="cafeteria">🍎<b>Cafetería</b></button><button data-place="patio">🌳<b>Patio central</b></button><button data-place="departamentos">🎨<b>Departamentos</b></button><button data-place="arcade">🎮<b>Sala arcade</b></button></div><div id="fnsnMapInfo" class="fnsn-map-info" aria-live="polite">Selecciona un lugar del mapa.</div></div></section>
+
+    <section class="fnsn-feature-page" id="clasificacion" data-view="clasificacion"><header class="fnsn-feature-hero"><p class="eyebrow">RÉCORDS Y RESULTADOS</p><h2>Clasificación <em>FNAFHS</em></h2><p>Los juegos arcade y las misiones de rol permanecen en Departamentos. Aquí solo se consulta la clasificación.</p></header><div class="fnsn-panel"><label>Juego / departamento <select id="fnsnRankingGame"><option value="consejo-estudiantil">Consejo Estudiantil</option><option value="club-ciencias">Club de Ciencias</option><option value="club-literatura">Club de Literatura</option><option value="equipo-arte">Equipo de Arte</option><option value="equipo-deportes">Equipo de Deportes</option><option value="teatro-expresion">Teatro y Expresión</option><option value="equipo-computacion">Equipo de Computación</option></select></label><div class="rol-rankings fnsn-ranking"><h4>🏆 Mejores jugadores</h4><div data-game-ranking><p class="rol-ranking-loading">Selecciona un juego para consultar las puntuaciones.</p></div><div data-faction-ranking></div></div></div></section>
+
+    <section class="about-section" id="acerca" data-view="acerca">
+      <div><p class="eyebrow">UN PERIÓDICO HECHO POR ESTUDIANTES</p><h2>Una escuela.<br>Muchas <em>versiones.</em></h2></div>
+      <p>FNAFHS School News es un espacio de escritura y roleplay para la comunidad. Las publicaciones forman parte de un universo ficticio: participa, crea historias y recuerda mantener el respeto entre estudiantes.</p>
+
+      <article class="fest" aria-labelledby="festTitle">
+        <div class="fest-head">
+          <p class="eyebrow">☆ CONOCE A LA COMUNIDAD</p>
+          <h3 id="festTitle">Fandom <em>Fest</em></h3>
+          <p class="fest-lead">Bueno, vengo a hablarte un poco de Fandom Fest.</p>
+        </div>
+
+        <div class="fest-story">
+          <p>En realidad, Fandom Fest nació como un proyecto entre amigos a los que les gustaban el arte y FNAFHS. No empezó con grandes planes: empezó con ganas de juntarse a crear cosas que les gustaban a ellos y, como pronto se vio, también a muchas otras personas.</p>
+          <p>Por eso su primer proyecto fue un picnic, un encuentro sencillo, cercano y lleno de fans, antes de la verdadera puesta en escena en cines. Esa función fue la que lo puso en el mapa y la que mostró hasta dónde podía llegar una idea nacida entre amigos.</p>
+          <p>Hoy, Fandom Fest es un espacio para divertirse, reírse y convivir con fans de la comunidad. Nos movemos precisamente por el fandom, y todo lo que realizamos es meramente para darle una buena experiencia a cada fan: a quien lleva años acompañándonos y a quien recién se está sumando.</p>
+        </div>
+
+        <ul class="fest-points">
+          <li><b>Nació entre amigos</b><span>Arte, FNAFHS y muchas ganas de crear juntos.</span></li>
+          <li><b>Del picnic al cine</b><span>Un primer encuentro cercano y después la puesta en escena en cines que lo puso en el mapa.</span></li>
+          <li><b>Para cada fan</b><span>Divertirse, reírse y convivir, sea que lleves años o apenas estés llegando.</span></li>
+        </ul>
+      </article>
+    </section>
+      <section class="christmas-2026-section is-off" id="navidad2026" data-view="navidad2026" aria-labelledby="christmas2026Title">
+      <div class="christmas-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="xforest" aria-hidden="true"></div>
+      <div class="christmas-snow" id="christmasSnow" aria-hidden="true"></div>
+      <div class="christmas-home-row"><a href="#inicio" class="christmas-home-btn" data-christmas-home>← Volver al inicio</a></div>
+      <div class="christmas-2026-hero">
+        <p class="christmas-kicker">FNAFHS SCHOOL NEWS · EDICIÓN ESPECIAL</p>
+        <div class="christmas-emblem" aria-hidden="true">✦</div>
+        <h2 id="christmas2026Title">Una Navidad para <em>recordar</em></h2>
+        <p class="christmas-lead">Un año de historias, encuentros, risas y personas que hicieron especial cada momento.</p>
+
+<div id="christmasQuickHost"></div>
+
+        <div class="christmas-content" id="christmas2026Content" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  <section class="rol-school" data-view="rol" id="vida-escolar">
+      <h2>Vida escolar</h2>
+      <p>Elige un lugar y actúa como tu personaje. Usa *asteriscos* para acciones y (( )) para hablar fuera de rol. Respeta a los demás: nada violento en exceso, romántico o sexual, ni datos personales.</p>
+      <strong id="rolClock"></strong>
+      <div id="rolExtras">
+        <section id="rolMission" hidden></section>
+        <section id="rolSchedule"></section>
+        <details id="rolSheetBox"><summary>🪪 Mi ficha (la misma de tu perfil)</summary><form id="rolSheetForm" class="fnsn-ficha-form"></form></details>
+        <section id="rolRank"></section>
+        <details id="rolAdmin" hidden><summary>🛠 Crear misión (admin)</summary><form id="rolMissionForm">
+          <input name="title" maxlength="80" required placeholder="Título (ej. El trofeo desaparecido)">
+          <textarea name="body" rows="3" maxlength="600" required placeholder="La misión que verá todo el colegio"></textarea>
+          <textarea name="reveal" rows="2" maxlength="800" placeholder="Desenlace secreto (se muestra al terminar)"></textarea>
+          <label>Termina el <input name="ends" type="datetime-local" required></label><button type="submit">Publicar misión</button><small id="rolMissionMsg"></small></form></details>
+      </div>
+      <nav id="rolPlaces" aria-label="Lugares del colegio"></nav>
+      <p>El dado decide si una acción te sale bien: escribe lo que intentas (por ejemplo, «abrir el casillero») y pulsa «Intentar acción». Con 10 o más lo logras.</p>
+      <p id="rolStatus" role="status"></p>
+      <ol id="rolFeed" aria-live="polite"></ol>
+      <form id="rolForm" hidden>
+        <div id="rolContext" hidden><span></span><button type="button" aria-label="Cancelar">✕</button></div>
+        <textarea id="rolText" rows="3" maxlength="600" aria-label="Tu mensaje de rol" placeholder="*Entra mirando a todos lados* ¿Este asiento está libre?" required></textarea>
+        <div class="rol-tools"><button type="submit">Enviar</button><button type="button" id="rolEvent">⚡ Lanzar evento</button><button type="button" id="rolDice">🎲 Intentar acción (d20)</button><button type="button" id="rolReload">↻ Actualizar</button></div>
+      </form>
+    </section>
+  </main>
+
+  <div class="christmas-lock" id="christmasLock" hidden aria-live="polite">
+    <div class="christmas-lock-card">
+      <div class="christmas-lock-chain" aria-hidden="true"><span>🔗</span><span>🔒</span><span>🔗</span></div>
+      <p class="christmas-kicker">UNA SORPRESA TE ESTÁ ESPERANDO</p>
+      <h2>El secreto de <em>Navidad 2026</em></h2>
+      <p>Estamos preparando algo especial para toda la comunidad FNAFHS. La sorpresa se abrirá cuando llegue el momento.</p>
+      <div class="christmas-countdown" id="christmasCountdown" aria-label="Cuenta regresiva">
+        <div><strong id="christmasDays">00</strong><span>DÍAS</span></div><div><strong id="christmasHours">00</strong><span>HORAS</span></div><div><strong id="christmasMinutes">00</strong><span>MINUTOS</span></div><div><strong id="christmasSeconds">00</strong><span>SEGUNDOS</span></div>
+      </div>
+      <small>DESBLOQUEO · DOMINGO 20 DE DICIEMBRE · 1:30 P. M. (PERÚ)</small>
+      <p class="christmas-lock-foot">🎁 ¡Ten paciencia! La sorpresa será para todos.</p>
+      <a href="#inicio" class="christmas-home-btn christmas-home-btn-lock" data-christmas-home>← Volver al inicio</a>
+    </div>
+  </div>
+
+
+  <div class="christmas-lightbox" id="christmasLightbox" hidden role="dialog" aria-modal="true" aria-label="Fotografía ampliada">
+    <button type="button" class="christmas-lightbox-close" id="christmasLightboxClose" aria-label="Cerrar fotografía">×</button>
+    <img id="christmasLightboxImage" alt="Fotografía ampliada">
+    <p id="christmasLightboxCaption"></p>
+  </div>
+
+  <div class="checker" aria-hidden="true"></div>
+  <footer class="site-footer"><a class="footer-brand" href="#portada">FNAFHS <span>SCHOOL NEWS</span></a><span>Las historias continúan después del timbre.</span><span>© <span id="year"></span> · EDICIÓN DIGITAL</span></footer>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="eyebrow">ACCESO AL CAMPUS</p><h2 id="authTitle">Bienvenido de nuevo</h2>
+      <p class="modal-intro" id="authDescription">Inicia sesión para participar en el periódico.</p>
+      <form id="authForm">
+        <label id="usernameField" hidden>Nombre de usuario <input name="username" maxlength="24" autocomplete="username" placeholder="Tu usuario"></label>
+        <label>Correo electrónico <input name="email" type="email" required autocomplete="email" placeholder="correo@ejemplo.com"></label>
+        <label>Contraseña <input name="password" type="password" required autocomplete="current-password" placeholder="Tu contraseña"></label>
+        <button class="button button-primary full-button" id="authSubmit" type="submit">Iniciar sesión</button>
+        <button type="button" class="switch-auth" id="forgotPassword">¿Olvidaste tu contraseña?</button>
+        <p id="authMessage" class="form-message" role="status"></p>
+      </form>
+      <button type="button" class="switch-auth" id="switchAuth">¿No tienes cuenta? Regístrate</button>
+    </div>
+  </div>
+
+  <div class="modal" id="passwordRecoveryModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="eyebrow">SEGURIDAD DE LA CUENTA</p>
+      <h2>Crear nueva contraseña</h2>
+      <p class="modal-intro">Escribe tu nueva contraseña para recuperar el acceso a tu cuenta.</p>
+      <form id="passwordRecoveryForm">
+        <label>Nueva contraseña <input name="newPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres"></label>
+        <label>Confirmar contraseña <input name="confirmPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Repite la contraseña"></label>
+        <button class="button button-primary full-button" id="saveNewPassword" type="submit">Guardar contraseña</button>
+        <p id="passwordRecoveryMessage" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="publicProfileModal" aria-hidden="true">
+    <div class="modal-card public-profile-card"><button class="modal-close" type="button" data-close aria-label="Cerrar">×</button><div id="publicProfileContent"></div></div>
+  </div>
+
+  <div class="modal" id="articleModal" aria-hidden="true">
+    <div class="modal-card article-modal-card"><button class="modal-close" type="button" data-close aria-label="Cerrar">×</button><div id="articleDetail"></div></div>
+  </div>
+
+
+  <div class="modal" id="bandModal" aria-hidden="true">
+    <div class="modal-card band-detail-card"><button class="modal-close" type="button" data-close aria-label="Cerrar">×</button><div id="bandDetail"></div></div>
+  </div>
+
+  <div class="modal" id="bandFormModal" aria-hidden="true">
+    <div class="modal-card band-form-card">
+      <button class="modal-close" type="button" data-close aria-label="Cerrar">×</button>
+      <p class="eyebrow">GRUPOS MUSICALES</p><h2 id="bandFormTitle">Crear mi grupo</h2>
+      <p class="modal-intro" id="bandFormIntro">Serás el líder. Recuerda: solo puedes estar en un grupo a la vez.</p>
+      <form id="bandForm">
+        <input type="hidden" name="id">
+        <label>Nombre del grupo <input name="name" maxlength="40" required minlength="3" placeholder="Ej: Los Animatrónicos del Ritmo"></label>
+        <label>Género musical <input name="genre" maxlength="40" list="bandGenres" placeholder="Pop, rock, rap…"></label>
+        <datalist id="bandGenres"><option value="Pop"><option value="Rock"><option value="Rap / Hip-hop"><option value="Indie"><option value="Metal"><option value="Electrónica"><option value="Balada"><option value="Latino"><option value="Alternativo"><option value="Familiar"></datalist>
+        <label>Descripción <textarea name="description" rows="4" maxlength="600" placeholder="¿Quiénes son, qué cantan, qué buscan en las batallas?"></textarea></label>
+        <label class="band-upload">Foto o logo del grupo
+          <input id="bandLogoFile" name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          <span class="upload-box"><span class="upload-icon">＋</span><span><b>Elegir una imagen</b><small>JPG, PNG, WEBP o GIF · máximo 5 MB</small></span><span class="upload-action">Examinar</span></span>
+        </label>
+        <div id="bandLogoPreview" class="band-logo-preview" hidden><img alt="Vista previa del logo"><button type="button" id="bandLogoRemove" class="remove-image">Quitar imagen</button></div>
+        <label>Red social o enlace del grupo <input name="social_url" type="url" maxlength="300" placeholder="https://instagram.com/tugrupo"></label>
+        <label id="bandFormRoleWrap">Tu rol en el grupo <select name="my_role" id="bandFormRole"></select></label>
+        <div class="band-row">
+          <label>Máximo de integrantes <input name="max_members" type="number" min="2" max="12" value="8" required></label>
+          <label class="band-check band-check-box"><input name="is_open" type="checkbox" checked> Reclutando integrantes</label>
+        </div>
+        <fieldset class="seek-box"><legend>Roles que buscas (opcional)</legend><div id="bandSeekBox"></div></fieldset>
+        <button class="button button-primary full-button" id="bandFormSubmit" type="submit">Crear grupo</button>
+        <p id="bandFormMsg" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Página del carnet: es lo único que se ve cuando se abre un QR (?perfil=ID) -->
+  <div id="carnetSolo" class="carnet-solo">
+    <div class="carnet-solo-bg" aria-hidden="true"></div>
+    <div class="carnet-solo-inner" id="carnetSoloInner" aria-live="polite">
+      <div class="carnet-loading"><span class="carnet-spinner" aria-hidden="true"></span><p>Cargando carnet…</p></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js?v=8"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script src="app.js?v=32"></script>
+  <script src="navidad2026.js?v=11"></script>
+  <script src="bands.js?v=8"></script>
+  <script src="carnet-holo.js?v=2"></script>
+  <script src="department-arcade.js?v=1"></script>
+  <script src="department-games.js?v=9"></script>
+  <script src="departments.js?v=9"></script>
+  <script src="rol-escolar.js?v=4"></script>
+  <script src="rol-extras.js?v=3" defer></script>
+  <script src="fnafhs-comunidad.js?v=4"></script>
+  <script src="misiones-semanales.js?v=1"></script>
+  <link rel="stylesheet" href="rol-escolar.css?v=6">
+  <script src="fnsn-campus.js?v=3"></script>
+<script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
+</body>
+</html>

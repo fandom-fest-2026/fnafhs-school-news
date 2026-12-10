@@ -1,0 +1,6 @@
+/* Logo del encabezado: la imagen la elige logos.js (temporada / día-noche / teléfono). */
+.brand{min-width:0!important;flex:0 1 auto}
+.brand-logo{display:block;height:68px;width:auto;max-width:none;margin:-10px 0;object-fit:contain;filter:drop-shadow(0 3px 0 rgba(0,0,0,.28))}
+.brand-logo[data-logo="reducido"]{height:52px;margin:-4px 0}
+.admin-header .brand-copy small{font:700 10px var(--serif);letter-spacing:2px;color:var(--muted)}
+@media(max-width:720px){.brand-logo,.brand-logo[data-logo="reducido"]{height:46px;margin:0}}

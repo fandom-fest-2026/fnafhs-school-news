@@ -1,0 +1,123 @@
+/* ===== Especial Navidad 2026: toda la página es un árbol gigante ===== */
+.christmas-2026-section{--pine:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 90'%3E%3Crect x='27' y='76' width='6' height='14' fill='%23422a18'/%3E%3Cpath d='M30 3 46 32H37L52 56H41L57 80H3L19 56H8L23 32H14Z' fill='%230d5a3c'/%3E%3Cpath d='M30 3 37 17H23ZM23 32 30 24 37 32ZM19 56 30 46 41 56Z' fill='%23fff' opacity='.9'/%3E%3C/svg%3E");position:relative;isolation:isolate;overflow-x:clip;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 12%,#fff9 50%,#0000 51%) 0 0/190px 170px,
+    radial-gradient(1px 1px at 70% 60%,#fff8 50%,#0000 51%) 0 0/130px 150px,
+    radial-gradient(ellipse at 50% 0,#27498f88 0,transparent 55%),
+    linear-gradient(180deg,#061029,#0c2150 30%,#12375f 65%,#184a66 100%)}
+.christmas-snow{position:fixed;inset:0;z-index:0}
+.snowflake{opacity:.85;filter:none!important;will-change:transform;box-shadow:0 0 3px #fff8}
+.snowflake:nth-child(3n){opacity:.55}
+.christmas-content{position:relative;z-index:1}
+
+/* Bosque de pinos nevados al fondo */
+.xforest{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.5;
+  background-image:var(--pine),var(--pine),var(--pine),var(--pine);
+  background-repeat:repeat-y;
+  background-size:150px 225px,90px 135px,150px 225px,90px 135px;
+  background-position:-40px 60px,80px 190px,calc(100% + 40px) 160px,calc(100% - 80px) 30px}
+
+/* Árbol */
+.xtree-stage{max-width:1180px;margin:6px auto 0;padding:0 8px}
+.xtree{position:relative;width:100%;container-type:inline-size;padding-top:2cqw}
+.xtree-star{display:block;position:relative;z-index:3;width:12cqw;min-width:56px;margin:0 auto -5cqw;filter:drop-shadow(0 0 2.4cqw #ffd23a);transform-origin:50% 55%;animation:xtStar 2.4s ease-in-out infinite alternate}
+@keyframes xtStar{from{transform:scale(.94) rotate(-4deg)}to{transform:scale(1.07) rotate(4deg)}}
+
+.xtier{--s:8.6cqw;--g:1.3cqw;position:relative;width:var(--w);margin:-2.6cqw auto 0;padding:7cqw 3.5cqw 6cqw;text-align:center}
+.xtier:first-of-type{margin-top:0}
+.xtier::before{content:"";position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse at 50% 0,#5fe39a40,transparent 62%),
+    repeating-linear-gradient(118deg,#0000 0 5px,#00000026 5px 6px),
+    repeating-linear-gradient(62deg,#0000 0 7px,#ffffff12 7px 8px),
+    linear-gradient(180deg,#2bab6a,#0e6038 58%,#06382a);
+  clip-path:var(--clip);transform-origin:50% 0;animation:xtSway 6.5s ease-in-out var(--d,0s) infinite alternate;transition:filter .3s}
+@keyframes xtSway{from{transform:skewX(-.5deg)}to{transform:skewX(.5deg)}}
+.xtier::after{content:"";position:absolute;left:0;right:0;bottom:-1.2cqw;height:3.4cqw;z-index:1;pointer-events:none;
+  background:radial-gradient(circle 2.4cqw at 50% 0,#fff 97%,transparent) 0 0/4.8cqw 3.4cqw repeat-x,radial-gradient(circle 1.5cqw at 50% 0,#eaf4ff 97%,transparent) 2.1cqw 0/3.3cqw 2.6cqw repeat-x}
+.xtier.is-hit::before{filter:brightness(1.35) saturate(1.25)}
+.xtier.is-hit .xtier-tag{box-shadow:0 0 0 .3cqw #ffd23a,0 0 3.4cqw #ffd23a}
+
+.xtier-tag{position:relative;z-index:2;display:inline-flex;align-items:center;gap:.5em;margin:0 auto 1.4cqw;padding:.4em 1.1em;border-radius:99px;
+  background:linear-gradient(#e0323f,#a8121f);color:#fff;font:800 clamp(11px,1.8cqw,16px) var(--sans);letter-spacing:.03em;box-shadow:0 0 0 .25cqw #f7d98b,0 .5cqw 1.2cqw #0006;transition:box-shadow .3s}
+.xtier-tag small{font-weight:600;opacity:.9}
+.xtier-sub{position:relative;z-index:2;display:flex;align-items:center;gap:.8em;margin:.6cqw auto 1.4cqw;max-width:60%;color:#d8f5e3;font:800 clamp(9px,1.4cqw,12px) var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.xtier-sub::before,.xtier-sub::after{content:"";flex:1;height:1px;background:#d8f5e3aa}
+.xtier-sub-v{margin-top:2.6cqw}
+.xtier-row{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g)}
+
+.xtier-bulbs{position:absolute;left:0;right:0;bottom:3.4cqw;height:0;z-index:1;pointer-events:none}
+.xtier-bulbs i{position:absolute;bottom:calc(var(--y) * -1);width:1.5cqw;height:1.5cqw;min-width:5px;min-height:5px;margin-left:-.75cqw;border-radius:50%;background:var(--c);color:var(--c);box-shadow:0 0 1.1cqw var(--c);animation:xtTwinkle 1.7s ease-in-out infinite alternate}
+@keyframes xtTwinkle{from{opacity:.35}to{opacity:1}}
+
+/* Fotos y videos colgando de la rama */
+.xtree-photo{position:relative;z-index:2;flex:0 0 auto;display:block;box-sizing:border-box;width:var(--s);padding:.5cqw .5cqw 1.3cqw;background:#fffdf6;border-radius:.3cqw;
+  box-shadow:0 .5cqw 1.2cqw #0009;transform:rotate(var(--r,0deg));transition:transform .25s ease,opacity .3s,filter .3s,box-shadow .3s}
+.xtree-photo::before{content:"";position:absolute;left:50%;top:-.8cqw;width:.9cqw;height:.9cqw;min-width:5px;min-height:5px;margin-left:-.45cqw;border-radius:50%;background:radial-gradient(#fff3b0,#e0a912);box-shadow:0 0 .8cqw #ffd23a}
+.xtree-photo img,.xtree-photo video{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:#1a1036}
+.xtree-photo video{pointer-events:none}
+.xtree-photo:hover,.xtree-photo:focus-visible{z-index:30;transform:rotate(0deg) scale(2.1);box-shadow:0 1.4cqw 3cqw #000c,0 0 0 .25cqw #f7d98b;outline:none}
+.xtree-photo.is-dim{opacity:.16;filter:grayscale(1)}
+.xtree-photo.is-hit{box-shadow:0 0 0 .3cqw #ffd23a,0 0 2.4cqw #ffd23a}
+.xtree-photo.media-error{display:none}
+.xtree-video{background:linear-gradient(160deg,#ffe3a0,#f7b955)}
+.xtree-video::before{background:radial-gradient(#ffd6d6,#d4202c);box-shadow:0 0 .8cqw #ff4d6d}
+.xtree-play{position:absolute;left:50%;top:calc(50% - .4cqw);transform:translate(-50%,-50%);display:grid;place-items:center;width:42%;aspect-ratio:1;border-radius:50%;background:#d4202cee;color:#fff;font-size:clamp(9px,1.6cqw,15px);padding-left:.2em;box-shadow:0 0 0 .3cqw #fff,0 .4cqw 1cqw #0008;pointer-events:none}
+
+/* Base del árbol: tronco clavado en la nieve, pinos, colina y regalos */
+.xtree-scene{position:relative;height:36cqw;margin-top:-1.5cqw}
+.xtree-pines{position:absolute;left:-30%;right:-30%;bottom:14cqw;height:16cqw;z-index:0;
+  background:var(--pine) 0 100%/8cqw 13cqw repeat-x,var(--pine) 3.5cqw 100%/5.5cqw 9cqw repeat-x;opacity:.92}
+.xtree-trunk{position:absolute;left:50%;top:0;width:10cqw;height:24cqw;margin-left:-5cqw;z-index:1;border:.3cqw solid #2c1608;border-top:0;
+  background:repeating-linear-gradient(90deg,#0000 0 1.2cqw,#0003 1.2cqw 1.4cqw),linear-gradient(90deg,#4a2810,#80502a 45%,#4a2810)}
+.xtree-hill{position:absolute;left:-30%;right:-30%;bottom:0;height:20cqw;z-index:2;border-radius:50% 50% 0 0/100% 100% 0 0;
+  background:linear-gradient(#fbfdff,#dbe9fa 60%,#b9d3f0);-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.xtree-mound{position:absolute;left:50%;top:14.2cqw;width:22cqw;height:6cqw;margin-left:-11cqw;z-index:3;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#fff,#e1edfb 70%,transparent 72%)}
+.xtree-gifts{position:absolute;left:0;right:0;bottom:2.5cqw;z-index:4;height:9cqw;pointer-events:none}
+.xtree-gifts span{position:absolute;bottom:0;left:calc(50% + var(--x));transform:translateX(-50%);font-size:7cqw;line-height:1}
+
+/* Lightbox con video */
+.christmas-lightbox-video{display:block;max-width:min(1100px,94vw);max-height:78vh;border-radius:12px;background:#000;box-shadow:0 20px 80px #0009}
+.christmas-lightbox [hidden]{display:none!important}
+
+/* Agradecimientos */
+.xthanks{margin:clamp(90px,12vw,150px) 0 40px;text-align:center}
+.xthanks-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,34px);max-width:1040px;margin:clamp(34px,5vw,56px) auto 0;padding-top:34px}
+.xthanks-card{position:relative;display:flex;flex-direction:column;align-items:center;padding:56px 22px 26px;border-radius:22px;background:linear-gradient(180deg,#fffaf0,#ffeccc);color:#4a2f3f;box-shadow:0 18px 40px #0007,0 0 0 4px #f7d98b;transform-origin:50% -34px;animation:xSway 5.5s ease-in-out infinite alternate}
+.xthanks-card:nth-child(2){animation-delay:-1.8s}
+.xthanks-card:nth-child(3){animation-delay:-3.6s}
+@keyframes xSway{from{transform:rotate(-1.4deg)}to{transform:rotate(1.4deg)}}
+.xthanks-card::before{content:"";position:absolute;left:50%;top:-34px;width:3px;height:34px;margin-left:-1.5px;background:#f7d98b}
+.xthanks-card::after{content:"";position:absolute;left:50%;top:14px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#2a0f6b;box-shadow:inset 0 2px 4px #0008}
+.xthanks-tag{padding:5px 14px;border-radius:999px;background:#1d7a4a;color:#fff;font:700 12px var(--serif);letter-spacing:.6px}
+.xthanks-photo{width:150px;height:150px;margin:18px 0 12px;padding:6px;border-radius:50%;background:repeating-conic-gradient(#d4202c 0 15deg,#fff 15deg 30deg);box-shadow:0 8px 18px #0004}
+.xthanks-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 12%;background:#ffd23a;border:3px solid #fff}
+.xthanks-card:nth-child(2) .xthanks-photo img{background:#ff9bd0}
+.xthanks-card:nth-child(3) .xthanks-photo img{background:#7be0f5}
+.xthanks-card:nth-child(1) .xthanks-photo img{background:#ff6b8f}
+.xthanks-card h4{margin:0 0 8px;font:400 44px/1 Bangers,var(--serif);letter-spacing:1.5px;color:#b3142a}
+.xthanks-card p{margin:0;font:600 15px/1.75 var(--sans);color:#5a3a4a}
+.xthanks-sign{margin:clamp(34px,5vw,54px) auto 0;max-width:620px;color:#f4eafa;font:600 16px/1.7 var(--sans)}
+.xthanks-sign b{color:#f7d98b}
+@media(max-width:860px){
+  .xthanks-grid{grid-template-columns:1fr;max-width:420px;gap:50px}
+}
+@media(max-width:700px){
+  .xtier{--s:15cqw;--g:2cqw;width:var(--wm);padding:10cqw 3cqw 8cqw;margin-top:-4cqw}
+  .xtier:first-of-type{margin-top:0}
+  .xtree-photo:hover,.xtree-photo:focus-visible{transform:rotate(0deg) scale(1.55)}
+  .xtier-sub{max-width:80%}
+  .xtree-scene{height:46cqw}
+  .xtree-pines{bottom:18cqw;height:22cqw;background:var(--pine) 0 100%/12cqw 19cqw repeat-x,var(--pine) 5cqw 100%/8cqw 12cqw repeat-x}
+  .xtree-trunk{height:32cqw;width:14cqw;margin-left:-7cqw}
+  .xtree-hill{height:26cqw}
+  .xtree-mound{top:19cqw;width:30cqw;margin-left:-15cqw;height:8cqw}
+  .xtree-gifts{bottom:3cqw}
+  .xtree-gifts span{font-size:10cqw}
+}
+/* Pausa las animaciones de lo que no está en pantalla */
+.xt-off,.xt-off *,.xt-off::before,.xt-off::after{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){
+  .xtier-bulbs i,.xtree-star,.xthanks-card,.xtier::before,.snowflake{animation:none}
+  .xtree-photo{transition:none}
+}
