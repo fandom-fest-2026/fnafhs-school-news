@@ -1,0 +1,1083 @@
+/* FNAFHS · Colores de Navidad (1 al 24 de diciembre)
+   Generado automáticamente a partir de los estilos normales de la página:
+   morados/azules → verde pino, rosas/magentas → rojo. Solo se carga en temporada. */
+/* --- styles.css (134 reglas) --- */
+html.xmas-season{--ink:#28231d;--muted:#777064;--paper:#eee8dc;--paper2:#e4dccd;--dark:#171512;--panel:#211e19;--line:#c9bdab;--orange:#c66f32;--orange2:#e19a5c;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--mono:"DM Mono",monospace}
+:where(html.xmas-season) body{background:var(--paper);color:var(--ink)}
+:where(html.xmas-season) a{color:inherit}
+:where(html.xmas-season) .topline{background:var(--dark);color:#bcb3a5}
+:where(html.xmas-season) .site-header{background:var(--paper);border-bottom:1px solid var(--line)}
+:where(html.xmas-season) .brand-mark{background:var(--dark);color:var(--orange2);border:1px solid #554637}
+:where(html.xmas-season) .brand-copy small{color:var(--muted)}
+:where(html.xmas-season) .main-nav a{border-bottom:1px solid transparent}
+:where(html.xmas-season) .main-nav a:hover{border-color:var(--orange);color:var(--orange)}
+:where(html.xmas-season) .user-dot{border-radius:50%;background:#66845b}
+:where(html.xmas-season) .button{border:1px solid transparent}
+:where(html.xmas-season) .button-primary{background:var(--orange);color:#fff8ee}
+:where(html.xmas-season) .button-primary:hover{background:#a95625}
+:where(html.xmas-season) .button-quiet{background:transparent;border-color:var(--line);color:var(--ink)}
+:where(html.xmas-season) .button-quiet:hover{border-color:var(--orange);color:var(--orange)}
+:where(html.xmas-season) .mobile-menu{background:none;border:0;color:var(--ink)}
+:where(html.xmas-season) .masthead{border-bottom:3px double var(--ink)}
+:where(html.xmas-season) .masthead-rule,:where(html.xmas-season) .masthead-bottom{color:var(--muted)}
+:where(html.xmas-season) .masthead-title em{color:var(--orange)}
+:where(html.xmas-season) .masthead-bottom{border-top:1px solid var(--line);color:var(--ink)}
+:where(html.xmas-season) .eyebrow{color:var(--orange)}
+:where(html.xmas-season) .intro-copy h1 em,:where(html.xmas-season) .submit-copy h2 em,:where(html.xmas-season) .about-section h2 em{color:var(--orange)}
+:where(html.xmas-season) .lead{color:#686156}
+:where(html.xmas-season) .text-link{border-bottom:1px solid var(--orange)}
+:where(html.xmas-season) .text-link span{color:var(--orange)}
+:where(html.xmas-season) .editor-note{background:var(--paper2);border:1px solid #d0c4b2;box-shadow:8px 9px 0 #d9d0c2}
+:where(html.xmas-season) .note-stamp{border:1px solid var(--orange);color:var(--orange)}
+:where(html.xmas-season) .editor-note small{color:var(--muted)}
+:where(html.xmas-season) .edition-section{background:#e5ddcf;border-top:1px solid #d3c7b5;border-bottom:1px solid #d3c7b5}
+:where(html.xmas-season) .section-description{color:var(--muted)}
+:where(html.xmas-season) .day-tabs{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+:where(html.xmas-season) .day-tab{background:transparent;border:1px solid #c8bcaa;color:#6c6459}
+:where(html.xmas-season) .day-tab:hover,:where(html.xmas-season) .day-tab.active{background:var(--dark);border-color:var(--dark);color:var(--paper)}
+:where(html.xmas-season) .filter-label{color:var(--muted)}
+:where(html.xmas-season) select,:where(html.xmas-season) input,:where(html.xmas-season) textarea{border:1px solid #c9bdab;background:#f7f2e9;color:var(--ink);outline:none;border-radius:0}
+:where(html.xmas-season) select:focus,:where(html.xmas-season) input:focus,:where(html.xmas-season) textarea:focus{border-color:var(--orange);box-shadow:0 0 0 2px #c66f321a}
+:where(html.xmas-season) .news-card{background:#f2ece1;border:1px solid #d1c5b3}
+:where(html.xmas-season) .news-card:hover{box-shadow:0 12px 25px #33291a12}
+:where(html.xmas-season) .news-image{background:#d9d0c2}
+:where(html.xmas-season) .image-placeholder{background:linear-gradient(135deg,#29241e,#504234);color:#e19a5c}
+:where(html.xmas-season) .card-meta{color:var(--orange)}
+:where(html.xmas-season) .news-card p{color:#766e62}
+:where(html.xmas-season) .card-foot{border-top:1px solid #ddd3c5}
+:where(html.xmas-season) .card-date{color:#8b8275}
+:where(html.xmas-season) .read-button{background:none;border:0;color:var(--orange)}
+:where(html.xmas-season) .status-message{color:var(--muted)}
+:where(html.xmas-season) .submit-section{background:var(--dark);color:var(--paper)}
+:where(html.xmas-season) .submit-copy>p:not(.eyebrow){color:#b6ad9f}
+:where(html.xmas-season) .submit-steps{color:var(--orange2)}
+:where(html.xmas-season) .submit-steps b{color:#e9e0d3}
+:where(html.xmas-season) .paper-form{background:var(--paper);color:var(--ink);border:1px solid #b9a991;box-shadow:10px 10px 0 #322b22}
+:where(html.xmas-season) .form-heading{border-bottom:1px solid var(--line)}
+:where(html.xmas-season) .form-number{color:var(--muted)}
+:where(html.xmas-season) .form-hint{color:var(--muted)}
+:where(html.xmas-season) .paper-form label,:where(html.xmas-season) .modal-card label{color:#5d554a}
+:where(html.xmas-season) .upload-box{border:1px dashed #bcae99;background:#f7f2e9}
+:where(html.xmas-season) .upload-icon{border:1px solid #cdbda7;color:var(--orange)}
+:where(html.xmas-season) .upload-box small{color:var(--muted)}
+:where(html.xmas-season) .upload-action{color:var(--orange)}
+:where(html.xmas-season) .image-preview img{background:#ded6c9}
+:where(html.xmas-season) .remove-image{border:0;background:none;color:#a04c37}
+:where(html.xmas-season) .form-message{color:#8a4f2b}
+:where(html.xmas-season) .admin-section{background:#ded5c7;border-bottom:1px solid var(--line)}
+:where(html.xmas-season) .admin-label{color:#fff;background:#66503a}
+:where(html.xmas-season) .pending-card{background:#f4eee4;border:1px solid #cbbda9}
+:where(html.xmas-season) .pending-card p{color:var(--muted)}
+:where(html.xmas-season) .approve-button,:where(html.xmas-season) .reject-button{border:0}
+:where(html.xmas-season) .approve-button{background:#536c4c;color:white}
+:where(html.xmas-season) .reject-button{background:#984c40;color:white}
+:where(html.xmas-season) .about-section>p{color:#6f675c}
+:where(html.xmas-season) .site-footer{background:var(--dark);color:#cfc5b6}
+:where(html.xmas-season) .footer-brand{color:var(--orange2)}
+:where(html.xmas-season) .footer-brand span{color:#cfc5b6}
+:where(html.xmas-season) .modal{background:#090806c9}
+:where(html.xmas-season) .modal-card{background:var(--paper);color:var(--ink);border:1px solid #bcae99;box-shadow:0 20px 80px #0008}
+:where(html.xmas-season) .modal-close{border:0;background:none;color:var(--ink)}
+:where(html.xmas-season) .modal-intro{color:var(--muted)}
+:where(html.xmas-season) .switch-auth{border:0;background:none;color:var(--orange)}
+:where(html.xmas-season) .detail-image{background:#ded6c9}
+:where(html.xmas-season) .detail-subtitle{color:#766d61}
+:where(html.xmas-season) .comments-area{border-top:1px solid var(--line)}
+:where(html.xmas-season) .comment-item{border-bottom:1px solid #d9cebf}
+:where(html.xmas-season) .comment-item small{color:var(--orange)}
+:where(html.xmas-season) .comment-delete{border:0;background:none;color:#a04c37}
+:where(html.xmas-season) .empty-state{border:1px dashed #bfb29f;color:var(--muted)}
+@media (max-width:720px){:where(html.xmas-season) .main-nav a{border-bottom:1px solid var(--line)}}
+:where(html.xmas-season) .profile-section{background:#e5ddcf}
+:where(html.xmas-season) .profile-heading h2 em{color:var(--orange)}
+:where(html.xmas-season) .profile-heading>p:last-child{color:var(--muted)}
+:where(html.xmas-season) .profile-preview-card{background:var(--paper);border:1px solid #cbbda9;box-shadow:7px 8px 0 #d5cbbb}
+:where(html.xmas-season) .profile-cover{background:linear-gradient(125deg,#1f2e27,#48665b 55%,#bd7444);color:#fff}
+:where(html.xmas-season) .profile-avatar{border-radius:50%;border:5px solid var(--paper);background:#d9d0c2}
+:where(html.xmas-season) .profile-role{background:var(--dark);color:var(--orange2)}
+:where(html.xmas-season) .profile-preview-card>p{color:#6f675c}
+:where(html.xmas-season) .profile-links-preview a{border:1px solid var(--line);color:var(--orange)}
+:where(html.xmas-season) .profile-preview-card>small{color:var(--muted)}
+:where(html.xmas-season) .profile-form{box-shadow:8px 8px 0 #d5cbbb}
+:where(html.xmas-season) .confirm-overlay{background:#100d0bd9}
+:where(html.xmas-season) .confirm-card{background:var(--paper);border:1px solid var(--orange);box-shadow:0 24px 80px #0008}
+:where(html.xmas-season) .confirm-mark{border:1px solid var(--orange);border-radius:50%;color:var(--orange)}
+:where(html.xmas-season) .confirm-card p{color:var(--muted)}
+:where(html.xmas-season) .article-author{border:0;background:none;color:var(--muted)}
+:where(html.xmas-season) .article-author img,:where(html.xmas-season) .article-author>span:first-child{border-radius:50%;background:var(--paper2)}
+:where(html.xmas-season) .article-author b{color:var(--orange)}
+:where(html.xmas-season) .feed-pagination{color:var(--muted)}
+:where(html.xmas-season) .public-profile-avatar{border-radius:50%;background:var(--paper2);border:4px solid var(--paper2)}
+:where(html.xmas-season) .public-profile-card p{color:var(--muted)}
+:where(html.xmas-season) .public-profile-links a{border:1px solid var(--line);color:var(--orange)}
+:where(html.xmas-season) .comment-user{border:0;background:none}
+:where(html.xmas-season) .comment-user img,:where(html.xmas-season) .comment-user .comment-avatar-placeholder{border-radius:50%;background:var(--paper2)}
+:where(html.xmas-season) .comment-actions button{border:0;background:none;color:var(--orange)}
+:where(html.xmas-season) .comment-reply{border-left:2px solid var(--line);background:#eee7db}
+:where(html.xmas-season) .band-request-card{background:var(--paper);border:1px solid var(--line)}
+:where(html.xmas-season) .band-request-actions button{border:0}
+:where(html.xmas-season) .band-request-actions [data-request-accept]{background:#536c4c;color:white}
+:where(html.xmas-season) .band-request-actions [data-request-reject]{background:#984c40;color:white}
+:where(html.xmas-season) .article-byline{color:var(--muted)}
+:where(html.xmas-season) .article-byline button{border:0;background:none;color:var(--orange)}
+:where(html.xmas-season) .band-pending-requests{background:#e5ddcf;border:1px solid var(--line)}
+:where(html.xmas-season) .christmas-quick-links #christmasPlayMusic{border:1px solid #f5b942;border-radius:12px;color:white;background:linear-gradient(135deg, #9b1717, #176b3a)}
+:where(html.xmas-season) .christmas-quick-links #christmasPlayMusic:hover{box-shadow:0 0 15px rgba(245, 185, 66, 0.5)}
+:where(html.xmas-season) .christmas-quick-links #christmasPlayMusic.playing{background:linear-gradient(135deg, #176b3a, #9b1717)}
+:where(html.xmas-season) .account-trigger{border:1px solid transparent;border-radius:30px;background:transparent;color:var(--ink)}
+:where(html.xmas-season) .account-trigger:hover,:where(html.xmas-season) .account-dropdown.is-open .account-trigger{background:var(--paper2);border-color:var(--line)}
+:where(html.xmas-season) .menu-profile-avatar,:where(html.xmas-season) .menu-profile-fallback{border-radius:50%;border:2px solid var(--orange)}
+:where(html.xmas-season) .menu-profile-fallback{background:var(--dark);color:var(--orange2)}
+:where(html.xmas-season) .account-chevron{color:var(--orange)}
+:where(html.xmas-season) .account-dropdown-menu{background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 35px rgba(0,0,0,.19);border-radius:13px}
+:where(html.xmas-season) .account-menu-item{border:0;border-radius:8px;background:transparent;color:var(--ink)}
+:where(html.xmas-season) .account-menu-item:hover{background:var(--paper2);color:var(--orange)}
+:where(html.xmas-season) .account-menu-divider{background:var(--line)}
+:where(html.xmas-season) .logout-menu-item{color:#bd514b}
+:where(html.xmas-season) .logout-menu-item:hover{background:rgba(189,81,75,.09);color:#bd514b}
+:where(html.xmas-season) #fcNoticeCount:not([hidden]){background:#c94b4b;color:white;border-radius:20px}
+/* --- fnafhs-theme.css (502 reglas) --- */
+html.xmas-season{--ink:#fff;--muted:#def9ed;--paper:#1e5c40;--paper2:#ffe66d;--dark:#164731;--line:#68b693;--orange:#ff3d53;--orange2:#ffd23a;--serif:"Fredoka","Trebuchet MS",sans-serif;--sans:"Nunito","DM Sans",Arial,sans-serif;--cyan:#29b6e8;--yellow:#ffd23a;--pink:#ff3d53;--navy:#164731;--rainbow:repeating-linear-gradient(115deg,#29b6e8 0 46px,#ffd23a 46px 92px,#ff3d53 92px 138px,#73d8ab 138px 184px)}
+:where(html.xmas-season) body{background:linear-gradient(160deg,#1e5c40 0%,#379d73 38%,#c22639 72%,#ff6a3d 100%) fixed;color:#fff}
+:where(html.xmas-season) :focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+:where(html.xmas-season) .eyebrow,:where(html.xmas-season) .card-meta{color:var(--yellow)}
+:where(html.xmas-season) .doodle{color:var(--c)}
+:where(html.xmas-season) .topline{background:var(--navy);color:#ecfbf5}
+:where(html.xmas-season) .site-header{background:var(--navy);border-bottom:5px solid;border-image:linear-gradient(90deg,#29b6e8,#ffd23a,#ff3d53,#73d8ab) 1}
+:where(html.xmas-season) .brand-mark{background:var(--yellow);color:var(--navy);border:3px solid #fff;border-radius:50%}
+:where(html.xmas-season) .brand-copy strong{color:var(--yellow);text-shadow:2px 2px 0 var(--pink)}
+:where(html.xmas-season) .brand-copy small{color:var(--muted)}
+:where(html.xmas-season) .main-nav a:hover{color:var(--yellow);border-color:var(--yellow)}
+:where(html.xmas-season) .mobile-menu{color:#fff}
+:where(html.xmas-season) .button{border-radius:999px}
+:where(html.xmas-season) .button-primary{background:var(--pink);color:#fff;box-shadow:0 4px 0 #a31d2c}
+:where(html.xmas-season) .button-primary:hover{background:#ff6274}
+:where(html.xmas-season) .button-quiet{color:#fff;border:2px solid #fff}
+:where(html.xmas-season) .button-quiet:hover{color:var(--yellow);border-color:var(--yellow)}
+:where(html.xmas-season) .masthead{border-bottom:5px solid;border-image:linear-gradient(90deg,#29b6e8,#ffd23a,#ff3d53,#73d8ab) 1}
+:where(html.xmas-season) .masthead::before{background:linear-gradient(105deg,#0000 28%,#ffffff1f 28% 36%,#0000 36%),linear-gradient(75deg,#0000 64%,#ffffff1f 64% 72%,#0000 72%)}
+:where(html.xmas-season) .masthead-rule,:where(html.xmas-season) .masthead-bottom{color:var(--muted)}
+:where(html.xmas-season) .masthead-title{color:#fff;text-shadow:5px 5px 0 var(--pink),9px 9px 0 var(--cyan)}
+:where(html.xmas-season) .masthead-title em{color:var(--yellow)}
+:where(html.xmas-season) .masthead-bottom{border-top:2px dashed var(--line);color:#fff}
+:where(html.xmas-season) .intro-copy h1 em,:where(html.xmas-season) .submit-copy h2 em,:where(html.xmas-season) .about-section h2 em{color:var(--yellow)}
+:where(html.xmas-season) .lead,:where(html.xmas-season) .about-section>p,:where(html.xmas-season) .section-description,:where(html.xmas-season) .submit-copy>p:not(.eyebrow){color:#ecfbf5}
+:where(html.xmas-season) .text-link span{color:var(--yellow)}
+:where(html.xmas-season) .editor-note{background:#ffe66d;color:var(--navy);border:0;box-shadow:8px 9px 0 var(--pink)}
+:where(html.xmas-season) .editor-note::before{background:#29b6e8bb}
+:where(html.xmas-season) .note-stamp{border-color:var(--pink);color:var(--pink)}
+:where(html.xmas-season) .editor-note small{color:#6b5a1a}
+:where(html.xmas-season) .edition-section{border:0;border-top:5px solid var(--yellow);border-bottom:5px solid var(--cyan);background:radial-gradient(#ffffff22 3px,#0000 3.5px) 0 0/44px 44px,#16473166}
+:where(html.xmas-season) .section-heading h2{color:var(--yellow);text-shadow:3px 3px 0 var(--pink)}
+:where(html.xmas-season) .day-tabs{border-color:var(--line)}
+:where(html.xmas-season) .day-tab{background:#ffffff1a;border:2px solid #fff;border-radius:999px;color:#fff}
+:where(html.xmas-season) .day-tab:hover,:where(html.xmas-season) .day-tab.active{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+:where(html.xmas-season) select,:where(html.xmas-season) input,:where(html.xmas-season) textarea{background:#fff;color:#274135;border:2px solid #fff;border-radius:10px}
+:where(html.xmas-season) .filter-label{color:#fff}
+:where(html.xmas-season) .news-card{background:linear-gradient(#368662,#286c4d);color:#fff;border:3px solid #fff;border-radius:16px;box-shadow:6px 6px 0 var(--cyan)}
+:where(html.xmas-season) .news-card:nth-child(3n/**/+2){box-shadow:6px 6px 0 var(--pink)}
+:where(html.xmas-season) .news-card:nth-child(3n){box-shadow:6px 6px 0 var(--yellow)}
+:where(html.xmas-season) .news-image,:where(html.xmas-season) .image-placeholder{border-radius:12px 12px 0 0;border-bottom:3px solid #fff}
+:where(html.xmas-season) .image-placeholder{background:var(--rainbow);color:#fff;text-shadow:3px 3px 0 var(--navy)}
+:where(html.xmas-season) .card-badge{background:var(--yellow);color:var(--navy);border:3px solid #fff;border-radius:50%}
+:where(html.xmas-season) .news-card p{color:#def9ed}
+:where(html.xmas-season) .card-foot{border-color:#68b693}
+:where(html.xmas-season) .card-date{color:#c2ebd9}
+:where(html.xmas-season) .read-button{color:var(--yellow)}
+:where(html.xmas-season) .submit-section{background:radial-gradient(#fff4 1.5px,#0000 2px) 0 0/60px 60px,linear-gradient(135deg,#164731,#297c59)}
+:where(html.xmas-season) .submit-steps b{color:#fff}
+:where(html.xmas-season) .paper-form{--muted:#eafbf4;--line:#ffffff55;background:linear-gradient(160deg,#4fd79c,#d6243a);color:#fff;border:3px solid #fff;border-radius:16px;box-shadow:10px 10px 0 var(--yellow)}
+:where(html.xmas-season) .paper-form label{color:#fff}
+:where(html.xmas-season) .paper-form input,:where(html.xmas-season) .paper-form select,:where(html.xmas-season) .paper-form textarea{background:#fff;color:#274135}
+:where(html.xmas-season) .upload-box{background:#ffffff26;border:2px dashed #fff;border-radius:12px}
+:where(html.xmas-season) .upload-icon{border-color:#fff;color:#fff}
+:where(html.xmas-season) .upload-action{color:var(--yellow)}
+:where(html.xmas-season) .form-message{color:#fff}
+:where(html.xmas-season) .admin-section{background:#1e5c40}
+:where(html.xmas-season) .admin-label{background:var(--pink);border-radius:6px}
+:where(html.xmas-season) .pending-card{background:#2c6b4f;color:#fff;border:3px solid #fff;border-radius:12px}
+:where(html.xmas-season) .pending-card p{color:#def9ed}
+:where(html.xmas-season) .modal-card{background:#2c6b4f;color:#fff;border:3px solid var(--yellow);border-radius:18px;box-shadow:8px 8px 0 var(--pink)}
+:where(html.xmas-season) .modal-card label{color:#fff}
+:where(html.xmas-season) .modal-card h2{color:var(--yellow)}
+:where(html.xmas-season) .modal-close{color:#fff}
+:where(html.xmas-season) .detail-subtitle{color:#def9ed}
+:where(html.xmas-season) .detail-image{background:#164731}
+:where(html.xmas-season) .checker{background:var(--rainbow)}
+:where(html.xmas-season) .site-footer{background:var(--navy)}
+:where(html.xmas-season) .footer-brand{color:var(--yellow)}
+:where(html.xmas-season) .site-header a,:where(html.xmas-season) .main-nav a,:where(html.xmas-season) .user-chip{color:#fff}
+:where(html.xmas-season) .main-nav a.on{color:var(--yellow);border-color:var(--yellow)}
+:where(html.xmas-season) .submit-section{background:radial-gradient(#fff4 1.5px,#0000 2px) 0 0/60px 60px,linear-gradient(135deg,#164731cc,#297c59cc)}
+:where(html.xmas-season) .admin-section{background:#1e5c40cc}
+:where(html.xmas-season) .news-image{background:#368662}
+:where(html.xmas-season) .comment-item{border-color:#68b693}
+:where(html.xmas-season) .comment-item small{color:var(--yellow)}
+:where(html.xmas-season) .comment-delete,:where(html.xmas-season) .remove-image{color:#ffe08a}
+:where(html.xmas-season) .switch-auth{color:var(--yellow)}
+:where(html.xmas-season) .form-message[data-type="error"]{color:#fff3b0}
+:where(html.xmas-season) .form-message[data-type="success"]{color:#b8ffd9}
+:where(html.xmas-season) .approve-button{background:#2f9e6e}
+:where(html.xmas-season) .reject-button{background:#d63344}
+:where(html.xmas-season) select option{color:#274135}
+:where(html.xmas-season) .deco-row img{filter:drop-shadow(0 6px 0 #0003)}
+:where(html.xmas-season) .profile-section{background:transparent;border-top:5px solid;border-image:linear-gradient(90deg,#29b6e8,#ffd23a,#ff3d53,#73d8ab) 1}
+:where(html.xmas-season) .profile-section::before{background:linear-gradient(105deg,#0000 22%,#ffffff1a 22% 30%,#0000 30%),linear-gradient(75deg,#0000 70%,#ffffff1a 70% 78%,#0000 78%)}
+:where(html.xmas-season) .profile-heading h2{text-shadow:4px 4px 0 var(--pink)}
+:where(html.xmas-season) .profile-heading h2 em{color:var(--yellow)}
+:where(html.xmas-season) .profile-heading>p:last-child{color:var(--muted)}
+:where(html.xmas-season) .stage-title{color:var(--yellow)}
+:where(html.xmas-season) .stage-row{border-bottom:8px solid var(--yellow);background:radial-gradient(ellipse at 50% 100%,#ffffff40,#0000 66%)}
+:where(html.xmas-season) .stage-char{background:none;border:0;color:#fff}
+:where(html.xmas-season) .stage-char img{filter:drop-shadow(0 6px 0 #0003)}
+:where(html.xmas-season) .stage-char span{background:var(--navy);border:2px solid #fff;border-radius:999px}
+:where(html.xmas-season) .stage-char.on img{filter:drop-shadow(0 0 12px var(--yellow)) drop-shadow(0 6px 0 #0003)}
+:where(html.xmas-season) .stage-char.on span{background:var(--pink);border-color:var(--yellow)}
+:where(html.xmas-season) .id-card{--team:#ff3d53;background:#fff;color:#274135;border:4px solid #fff;border-radius:22px;box-shadow:10px 10px 0 var(--team)}
+:where(html.xmas-season) .id-card::before{border-radius:10px;background:#ffffff59}
+:where(html.xmas-season) .id-top{background:var(--navy);color:var(--yellow)}
+:where(html.xmas-season) .id-card .profile-cover{background:linear-gradient(125deg,var(--team),#379d73);color:#fff}
+:where(html.xmas-season) .id-card .profile-avatar{border:5px solid #fff;box-shadow:0 0 0 4px var(--team);background:#e3f2eb}
+:where(html.xmas-season) .id-card .profile-avatar.is-char{background:var(--team)}
+:where(html.xmas-season) .team-sticker{filter:drop-shadow(0 4px 0 #0003)}
+:where(html.xmas-season) .id-card .profile-role{background:var(--navy);color:var(--yellow);border-radius:999px}
+:where(html.xmas-season) .id-card h3{color:#274135}
+:where(html.xmas-season) .id-card>p{color:#576b62}
+:where(html.xmas-season) .id-card .profile-links-preview a{border:2px solid var(--team);border-radius:999px;background:#fff;color:var(--navy)}
+:where(html.xmas-season) .id-card>small{color:#758d82}
+:where(html.xmas-season) .id-team span{background:var(--team);color:#fff;text-shadow:0 1px 0 #0006;border-radius:999px}
+:where(html.xmas-season) .id-barcode{background:repeating-linear-gradient(90deg,var(--navy) 0 2px,#0000 2px 5px,var(--navy) 5px 6px,#0000 6px 10px,var(--navy) 10px 13px,#0000 13px 15px)}
+:where(html.xmas-season) .id-card .id-number{color:#758d82}
+:where(html.xmas-season) .nav-parent{background:none;border:0;border-bottom:1px solid transparent;color:#fff}
+:where(html.xmas-season) .nav-parent:hover,:where(html.xmas-season) .nav-group.has-on>.nav-parent{color:var(--yellow);border-color:var(--yellow)}
+:where(html.xmas-season) .nav-sub{background:var(--navy);border:3px solid #fff;border-radius:16px;box-shadow:6px 6px 0 var(--pink)}
+:where(html.xmas-season) .nav-sub a{border-bottom:0;color:#fff}
+:where(html.xmas-season) .nav-sub a::before{color:var(--pink)}
+:where(html.xmas-season) .nav-sub a:hover{color:var(--yellow)}
+:where(html.xmas-season) .nav-sub a.on{color:var(--yellow)}
+@media (max-width:720px){:where(html.xmas-season) .nav-parent{border-bottom:1px solid var(--line)}
+:where(html.xmas-season) .nav-sub,:where(html.xmas-season) .nav-group:hover .nav-sub,:where(html.xmas-season) .nav-group:focus-within .nav-sub{background:transparent;border:0;box-shadow:none}}
+:where(html.xmas-season) .teams-hub{border-top:5px solid;border-image:linear-gradient(90deg,#29b6e8,#ffd23a,#ff3d53,#73d8ab) 1}
+:where(html.xmas-season) .teams-heading h2{text-shadow:4px 4px 0 var(--pink)}
+:where(html.xmas-season) .teams-heading h2 em{color:var(--yellow)}
+:where(html.xmas-season) .teams-heading>p:last-child{color:var(--muted)}
+:where(html.xmas-season) .team-card{background:#fff;color:#274135;border:4px solid #fff;border-radius:20px;box-shadow:8px 8px 0 var(--t)}
+:where(html.xmas-season) .team-card-img{background:linear-gradient(160deg,var(--t),var(--t2))}
+:where(html.xmas-season) .team-card-img img{filter:drop-shadow(0 6px 0 #0004)}
+:where(html.xmas-season) .team-card-body b{color:var(--t2)}
+:where(html.xmas-season) .team-card-body small{color:#576b62}
+:where(html.xmas-season) .team-card-count{color:#fff;background:var(--t2);border-radius:999px}
+:where(html.xmas-season) .team-page{background:linear-gradient(180deg,var(--t2),#0000 75%);border-top:6px solid var(--t)}
+:where(html.xmas-season) .team-mark{filter:grayscale(.2)}
+:where(html.xmas-season) .team-back{color:var(--yellow);border-bottom:2px solid var(--yellow)}
+:where(html.xmas-season) .team-hero h2{color:#fff;text-shadow:5px 5px 0 var(--t),8px 8px 0 #0004}
+:where(html.xmas-season) .team-tag{color:var(--yellow)}
+:where(html.xmas-season) .team-desc{color:#eafbf4}
+:where(html.xmas-season) .team-count{background:#fff;color:var(--t2);border-radius:999px}
+:where(html.xmas-season) .team-join{background:var(--t);color:#fff;box-shadow:0 4px 0 var(--t2);text-shadow:0 1px 0 #0005}
+:where(html.xmas-season) .team-join:hover{background:var(--t);filter:brightness(1.12)}
+:where(html.xmas-season) .team-join.is-mine{background:#fff;color:var(--t2);box-shadow:0 4px 0 var(--t2);text-shadow:none}
+:where(html.xmas-season) .team-join-msg{color:var(--yellow)}
+:where(html.xmas-season) .team-hero-stage::before{border-radius:50%;background:radial-gradient(ellipse at 50% 100%,var(--t),#0000 70%)}
+:where(html.xmas-season) .team-hero-img{filter:drop-shadow(0 10px 0 #0004)}
+:where(html.xmas-season) .team-members h3{color:#fff;text-shadow:3px 3px 0 var(--t)}
+:where(html.xmas-season) .member{background:#fff;color:#274135;border:3px solid #fff;border-radius:18px;box-shadow:6px 6px 0 var(--t)}
+:where(html.xmas-season) .member summary:hover{background:#f2fcf8}
+:where(html.xmas-season) .member-avatar{border-radius:50%;box-shadow:0 0 0 3px var(--t);background:#e3f2eb}
+:where(html.xmas-season) .member-avatar img.is-char{background:var(--t)}
+:where(html.xmas-season) .member-name small{color:#758d82}
+:where(html.xmas-season) .member-me{background:var(--pink);color:#fff;border-radius:999px}
+:where(html.xmas-season) .chev{color:var(--t2)}
+:where(html.xmas-season) .member-body{border-top:2px dashed #dbf0e7}
+:where(html.xmas-season) .member-role{background:var(--t2);color:#fff;border-radius:999px}
+:where(html.xmas-season) .member-body p{color:#576b62}
+:where(html.xmas-season) .member-links a{border:2px solid var(--t);border-radius:999px;color:var(--t2)}
+:where(html.xmas-season) .member-links a:hover{background:var(--t);color:#fff}
+:where(html.xmas-season) .team-note{color:#eafbf4}
+:where(html.xmas-season) .team-vote h3{color:#fff;text-shadow:3px 3px 0 var(--t)}
+:where(html.xmas-season) .vote-intro{color:#fff}
+:where(html.xmas-season) .vote-intro b{color:var(--yellow)}
+:where(html.xmas-season) .rep-card{background:#fff;color:#274135;border:3px solid #fff;border-radius:18px;box-shadow:6px 6px 0 var(--t)}
+:where(html.xmas-season) .rep-copy small{color:var(--t2)}
+:where(html.xmas-season) .rep-copy em{color:#758d82}
+:where(html.xmas-season) .rep-crown{color:var(--t);text-shadow:2px 2px 0 var(--t2)}
+:where(html.xmas-season) .rep-card.is-empty{border-style:dashed}
+:where(html.xmas-season) .vote-msg{color:var(--yellow)}
+:where(html.xmas-season) .vote-hint{color:#fff}
+:where(html.xmas-season) .vote-row{background:#fff;color:#274135;border:3px solid #fff;border-radius:16px;box-shadow:4px 4px 0 var(--t)}
+:where(html.xmas-season) .vote-row.is-rep{box-shadow:4px 4px 0 var(--t),0 0 0 3px var(--yellow)}
+:where(html.xmas-season) .vote-info small{color:#758d82}
+:where(html.xmas-season) .vote-bar{border-radius:99px;background:#eaf7f1}
+:where(html.xmas-season) .vote-bar i{background:var(--t);border-radius:99px}
+:where(html.xmas-season) .vote-count{color:var(--t2)}
+:where(html.xmas-season) .vote-btn{border:0;border-radius:999px;background:var(--t);color:#fff;box-shadow:0 3px 0 var(--t2);text-shadow:0 1px 0 #0005}
+:where(html.xmas-season) .vote-btn:hover{filter:brightness(1.12)}
+:where(html.xmas-season) .vote-btn.is-voted{background:#fff;color:var(--t2);border:2px solid var(--t);box-shadow:none;text-shadow:none}
+:where(html.xmas-season) .member-rep{background:var(--yellow);color:#4a3200;border-radius:999px}
+:where(html.xmas-season) .member-role-site{background:#758d82}
+:where(html.xmas-season) .bands-hub{border-top:5px solid;border-image:linear-gradient(90deg,#29b6e8,#ffd23a,#ff3d53,#73d8ab) 1}
+:where(html.xmas-season) .bands-heading h2{text-shadow:4px 4px 0 var(--pink)}
+:where(html.xmas-season) .bands-heading h2 em{color:var(--yellow)}
+:where(html.xmas-season) .bands-heading>p:not(.eyebrow):not(.bands-rules){color:var(--muted)}
+:where(html.xmas-season) .bands-rules span{background:#ffffff1f;border:2px solid #fff;border-radius:999px;color:#fff}
+:where(html.xmas-season) .band-mine-card{background:#fff;color:#274135;border:4px solid #fff;border-radius:20px;box-shadow:8px 8px 0 var(--pink)}
+:where(html.xmas-season) .band-mine-card small{color:var(--pink)}
+:where(html.xmas-season) .band-mine-card p{color:#576b62}
+:where(html.xmas-season) .band-mine-card.is-in{box-shadow:8px 8px 0 var(--yellow)}
+:where(html.xmas-season) .band-mine-card .button-quiet{color:#274135;border-color:#274135}
+:where(html.xmas-season) .band-mine-logo{border-radius:50%;box-shadow:0 0 0 4px var(--pink);background:#e3f2eb}
+:where(html.xmas-season) .band-mine .form-message{color:#fff}
+:where(html.xmas-season) .band-check{color:#fff}
+:where(html.xmas-season) .band-check input{accent-color:var(--pink)}
+:where(html.xmas-season) #bandsStatus{color:#fff}
+:where(html.xmas-season) .band-card{background:linear-gradient(#368662,#286c4d);color:#fff;border:3px solid #fff;border-radius:18px;box-shadow:6px 6px 0 var(--cyan)}
+:where(html.xmas-season) .band-card:nth-child(3n/**/+2){box-shadow:6px 6px 0 var(--pink)}
+:where(html.xmas-season) .band-card:nth-child(3n){box-shadow:6px 6px 0 var(--yellow)}
+:where(html.xmas-season) .band-card.is-mine{outline:4px solid var(--yellow);outline-offset:3px}
+:where(html.xmas-season) .band-card-cover{background:linear-gradient(135deg,#4fd79c,#d6243a);border-bottom:3px solid #fff}
+:where(html.xmas-season) .band-ph{color:#fff;text-shadow:3px 3px 0 #0005}
+:where(html.xmas-season) .band-tag{border-radius:999px;border:2px solid #fff}
+:where(html.xmas-season) .band-tag.open{background:#2f9e6e;color:#fff}
+:where(html.xmas-season) .band-tag.closed{background:#758d82;color:#fff}
+:where(html.xmas-season) .band-tag.mine{background:var(--yellow);color:#4a3200}
+:where(html.xmas-season) .band-meta{color:var(--yellow)}
+:where(html.xmas-season) .band-desc{color:#def9ed}
+:where(html.xmas-season) .band-card-body .read-button{background:none;border:0}
+:where(html.xmas-season) .band-chips small{color:#fff}
+:where(html.xmas-season) .band-chip{background:#ffffff26;border:2px solid #ffffff88;border-radius:999px;color:#fff}
+:where(html.xmas-season) .band-detail-logo{border-radius:20px;border:4px solid #fff;box-shadow:5px 5px 0 var(--pink);background:linear-gradient(135deg,#4fd79c,#d6243a)}
+:where(html.xmas-season) .band-detail-title{color:#fff;text-shadow:3px 3px 0 var(--pink)}
+:where(html.xmas-season) .band-detail-desc{color:#eafbf4}
+:where(html.xmas-season) .band-sub{color:var(--yellow)}
+:where(html.xmas-season) .band-member{background:#ffffff1a;border:2px solid #ffffff55;border-radius:14px}
+:where(html.xmas-season) .band-member.is-leader{border-color:var(--yellow)}
+:where(html.xmas-season) .band-member-info small{color:#def9ed}
+:where(html.xmas-season) .band-mini{border:2px solid #fff;background:transparent;color:#fff;border-radius:999px}
+:where(html.xmas-season) .band-mini:hover{background:var(--yellow);border-color:var(--yellow);color:#274135}
+:where(html.xmas-season) .band-mini.danger:hover,:where(html.xmas-season) .band-actions .danger:hover{background:#d63344;border-color:#d63344;color:#fff}
+:where(html.xmas-season) .band-actions{border-top:2px dashed #ffffff66}
+:where(html.xmas-season) .band-actions .form-hint{color:#def9ed}
+:where(html.xmas-season) .band-actions .form-message{color:#fff}
+:where(html.xmas-season) .band-actions .form-message[data-type="error"]{color:#fff3b0}
+:where(html.xmas-season) .band-actions .form-message[data-type="success"]{color:#b8ffd9}
+:where(html.xmas-season) .band-logo-preview img{border-radius:16px;border:3px solid #fff}
+:where(html.xmas-season) .seek-box{border:2px solid #ffffff66;border-radius:14px}
+:where(html.xmas-season) .seek-box legend{color:var(--yellow)}
+:where(html.xmas-season) .seek-group>b{color:#def9ed}
+:where(html.xmas-season) .modal-card .seek-chip span{border:2px solid #ffffff88;border-radius:999px}
+:where(html.xmas-season) .modal-card .seek-chip input:checked+span{background:var(--yellow);border-color:var(--yellow);color:#274135}
+:where(html.xmas-season) .modal-card .seek-chip input:focus-visible+span{outline:3px solid var(--yellow);outline-offset:2px}
+:where(html.xmas-season) .id-band{color:#fff}
+:where(html.xmas-season) .member-avatar .band-ph{text-shadow:none}
+:where(html.xmas-season) .mobile-menu{border:1px solid #ffffff70;border-radius:13px;background:#ffffff12;color:#fff}
+:where(html.xmas-season) .mobile-menu:hover,:where(html.xmas-season) .mobile-menu[aria-expanded="true"]{background:#ffffff25;border-color:var(--yellow)}
+:where(html.xmas-season) .mobile-menu span{border-radius:4px;background:var(--yellow)}
+:where(html.xmas-season) .main-nav{background:linear-gradient(155deg,#1d523a,#297a58);border:1px solid #ffffff55;border-radius:17px;box-shadow:0 18px 45px #0a211788}
+:where(html.xmas-season) .main-nav>a,:where(html.xmas-season) .main-nav .nav-parent{border:0;border-radius:9px;color:#fff}
+:where(html.xmas-season) .main-nav>a:hover,:where(html.xmas-season) .main-nav .nav-parent:hover,:where(html.xmas-season) .main-nav a.on{background:#ffffff16;color:var(--yellow);border:0}
+:where(html.xmas-season) .main-nav .nav-sub{background:transparent;border:0;box-shadow:none}
+:where(html.xmas-season) .main-nav .nav-sub a{border-left:2px solid #ffffff35;border-bottom:0;color:#edfcf5}
+:where(html.xmas-season) .main-nav .nav-sub a:hover{border-left-color:var(--yellow);color:var(--yellow)}
+:where(html.xmas-season) .upload-label:hover .upload-box{background:#ffffff38;border-color:var(--yellow)}
+:where(html.xmas-season) .image-preview,:where(html.xmas-season) .video-preview{border:1px solid #ffffff70;border-radius:12px;background:#194e3655}
+:where(html.xmas-season) .image-preview img{border-radius:8px}
+:where(html.xmas-season) .video-preview video{border-radius:8px;background:#0d251a}
+:where(html.xmas-season) .remove-image{border:0;background:transparent}
+:where(html.xmas-season) .upload-note{color:#edfcf6}
+:where(html.xmas-season) .video-card-placeholder{color:var(--yellow);background:linear-gradient(140deg,#1f5d42,#4fd79c)}
+:where(html.xmas-season) .video-card-placeholder small{color:#fff}
+:where(html.xmas-season) .media-tag{border-radius:5px;background:#ffd23a;color:#1d523a}
+:where(html.xmas-season) .detail-video{border-radius:12px;background:#0d251a}
+:where(html.xmas-season) .admin-video-review video{border-radius:10px;background:#0d251a}
+:where(html.xmas-season) .nav-sub.tree .tree-node::before{border-left:2px solid #ffffff45}
+:where(html.xmas-season) .nav-sub.tree .tree-node::after{border-top:2px solid #ffffff45}
+:where(html.xmas-season) .main-nav .nav-sub.tree a,:where(html.xmas-season) .nav-sub.tree .tree-title{border:0;border-radius:7px;color:#edfcf5}
+:where(html.xmas-season) .main-nav .nav-sub.tree a:hover{background:#ffffff14;color:var(--yellow)}
+:where(html.xmas-season) .nav-sub.tree .tree-title{color:var(--yellow)}
+:where(html.xmas-season) .team-roster h3{color:#fff;text-shadow:3px 3px 0 var(--t)}
+:where(html.xmas-season) .team-roster h3 small{text-shadow:none}
+:where(html.xmas-season) .roster-item{background:#fff;color:#274135;border:3px solid #fff;border-radius:16px;box-shadow:5px 5px 0 var(--t)}
+:where(html.xmas-season) .roster-item::before{border-left:3px solid #ffffffaa}
+:where(html.xmas-season) .roster-item::after{border-top:3px solid #ffffffaa}
+:where(html.xmas-season) .char-avatar{border-radius:50%;background:linear-gradient(160deg,var(--t),var(--t2))}
+:where(html.xmas-season) .char-avatar b{color:#fff}
+:where(html.xmas-season) .char-avatar img{background:linear-gradient(160deg,var(--t),var(--t2))}
+:where(html.xmas-season) .roster-info b{color:var(--t2)}
+:where(html.xmas-season) .roster-info b em{color:#576b62}
+:where(html.xmas-season) .roster-info small{color:#576b62}
+:where(html.xmas-season) .fest{border:3px solid #fff;border-radius:24px;background:linear-gradient(160deg,#ffffff1c,#ffffff0a);box-shadow:8px 8px 0 var(--pink)}
+:where(html.xmas-season) .fest-head h3{color:#fff;text-shadow:4px 4px 0 var(--pink),7px 7px 0 var(--cyan)}
+:where(html.xmas-season) .fest-head h3 em{color:var(--yellow)}
+:where(html.xmas-season) .fest-lead{color:var(--yellow)}
+:where(html.xmas-season) .fest-story p{color:#ecfbf5}
+:where(html.xmas-season) .fest-points li{background:#fff;color:#274135;border-radius:16px;border:3px solid #fff;box-shadow:5px 5px 0 var(--cyan)}
+:where(html.xmas-season) .fest-points li:nth-child(2){box-shadow:5px 5px 0 var(--yellow)}
+:where(html.xmas-season) .fest-points li:nth-child(3){box-shadow:5px 5px 0 var(--pink)}
+:where(html.xmas-season) .fest-points b{color:#359268}
+:where(html.xmas-season) .fest-points span{color:#576b62}
+:where(html.xmas-season) .rep-card.is-open{border-style:solid;border-color:var(--yellow)}
+:where(html.xmas-season) .vote-countdown{color:var(--t2)}
+:where(html.xmas-season) .vote-rank{border-radius:50%;background:var(--t);color:#fff}
+:where(html.xmas-season) .vote-row.r1 .vote-rank{background:#ffd23a;color:#3a2a00}
+:where(html.xmas-season) .vote-note{color:#ffffffcc}
+:where(html.xmas-season) .vote-pick{background:#ffffff1f;border:2px dashed #ffffff80;border-radius:16px}
+:where(html.xmas-season) .vote-pick label{color:#fff}
+:where(html.xmas-season) .vote-pick select{border:2px solid #fff;border-radius:12px;color:#274135;background:#fff}
+:where(html.xmas-season) .id-card .student-id-code{color:#1c523a}
+:where(html.xmas-season) .id-card .student-qr{background:#fff;border:3px solid #ffd23a;border-radius:12px}
+:where(html.xmas-season) .id-card .student-qr-wrap small{color:#2d6049}
+:where(html.xmas-season) .id-card .student-barcode-wrap{background:#fff;border:2px solid #ffd23a;border-radius:9px}
+:where(html.xmas-season) .id-card .student-barcode{background:#fff}
+:where(html.xmas-season) .id-card .student-barcode-wrap small{color:#2d6049}
+:where(html.xmas-season) .id-card .qr-placeholder{color:#2d6049}
+:where(html.xmas-season) .student-card-button{color:#1a4431;background:#ffd23a;border:2px solid #1a4431;border-radius:30px}
+:where(html.xmas-season) .student-card-button.secondary{color:#fff;background:#225f44;border-color:#225f44}
+:where(html.xmas-season) .student-card-button:hover{filter:brightness(1.05)}
+@media print{html.xmas-season,:where(html.xmas-season) body{background:#fff !important}
+:where(html.xmas-season) .id-card{box-shadow:none !important}}
+:where(html.xmas-season) .id-card{--team2:var(--team);--rx:0deg;--ry:0deg;--ang:0deg;color:#fff;border:4px solid transparent;border-radius:24px;background:radial-gradient(130% 70% at 50% 0,color-mix(in srgb,var(--team) 38%,#123b28),#0e3221 62%) padding-box,
+    conic-gradient(from var(--ang),#ff3d53,#ffd23a,#29ff9e,#29b6e8,#73d8ab,#ff3d53) border-box;box-shadow:0 0 38px -8px var(--team),0 24px 50px -20px var(--team2)}
+:where(html.xmas-season) .id-card::before{background:#ffffff40}
+:where(html.xmas-season) .id-card .id-top{background:#0000004d;color:#ffe9a8}
+:where(html.xmas-season) .id-card .profile-cover{background:linear-gradient(125deg,var(--team),#379d73)}
+:where(html.xmas-season) .id-card[data-teams="2"] .profile-cover{background:linear-gradient(115deg,var(--team) 0 49.4%,#fff 49.4% 50.6%,var(--team2) 50.6%)}
+:where(html.xmas-season) .id-glyphs i{color:#fff;text-shadow:0 0 8px #fff8}
+:where(html.xmas-season) .id-card .profile-avatar{border:5px solid #fff;box-shadow:0 0 0 4px var(--team),0 0 0 8px var(--team2),0 8px 24px #0006}
+:where(html.xmas-season) .id-card .team-sticker{filter:drop-shadow(0 6px 10px #0008)}
+:where(html.xmas-season) .id-card h3{color:#fff;background:linear-gradient(100deg,#fff 15%,#ffe9a8 38%,#ffb3bd 50%,#aee8ff 62%,#fff 85%) 0 0/220% 100%;background-position:var(--mx) 50%;background-clip:text}
+:where(html.xmas-season) .id-card>p{color:#def9ed}
+:where(html.xmas-season) .id-card>small,:where(html.xmas-season) .id-card .id-number{color:#c2ebd9}
+:where(html.xmas-season) .id-card .profile-role{background:linear-gradient(100deg,#ffd23a,#ffb3bd,#7fe3ff);color:#164731}
+:where(html.xmas-season) .id-team span{background:linear-gradient(100deg,var(--team),var(--team2));box-shadow:0 0 0 2px #fff6,0 4px 14px -4px var(--team)}
+:where(html.xmas-season) .id-card .student-id-code{color:#ffe9a8}
+:where(html.xmas-season) .id-card .student-qr-wrap small{color:#def9ed}
+:where(html.xmas-season) .id-card .student-qr{box-shadow:0 0 0 3px var(--team2)}
+:where(html.xmas-season) .id-card .id-band{color:#fff}
+:where(html.xmas-season) .holo-foil,:where(html.xmas-season) .holo-sparkle,:where(html.xmas-season) .holo-glare{border-radius:inherit}
+:where(html.xmas-season) .holo-foil{background:repeating-linear-gradient(0deg,#ffffff14 0 1px,#0000 1px 3px),
+    linear-gradient(115deg,#ff001d,#ff8c00 12%,#ffe600 24%,#00e676 36%,#00b0ff 48%,#69e3ab 60%,#ff001d 72%,#ff8c00 84%,#ffe600);background-size:100% 100%,260% 260%;background-position:0 0,var(--mx) var(--my)}
+:where(html.xmas-season) .holo-sparkle{background-image:radial-gradient(circle,#fff 0 1.2px,#0000 2px),radial-gradient(circle,#fff 0 .8px,#0000 1.6px);background-size:46px 46px,29px 29px;background-position:calc(var(--mx)*.7) calc(var(--my)*.7),calc(var(--mx)*-.5) calc(var(--my)*.4)}
+:where(html.xmas-season) .holo-glare{background:radial-gradient(farthest-corner circle at var(--mx) var(--my),#ffffff8c,#fff0 55%)}
+@media print{:where(html.xmas-season) .id-card{--mx:34%;--my:30%;--ang:40deg}}
+:where(html.xmas-season) .id-card{--t-light:color-mix(in srgb,var(--team) 55%,#fff);--t2-light:color-mix(in srgb,var(--team2) 55%,#fff);background:radial-gradient(130% 70% at 50% 0,color-mix(in srgb,var(--team) 38%,#123b28),#0e3221 62%) padding-box,
+    conic-gradient(from var(--ang),var(--team),var(--t-light),var(--team2),var(--t2-light),var(--team)) border-box}
+:where(html.xmas-season) .holo-foil{background:repeating-linear-gradient(0deg,#ffffff10 0 1px,#0000 1px 3px),
+    linear-gradient(115deg,var(--team),var(--t-light) 20%,var(--team2) 40%,var(--t2-light) 60%,var(--team) 80%,var(--t-light));background-size:100% 100%,260% 260%;background-position:0 0,var(--mx) var(--my)}
+:where(html.xmas-season) .id-card .student-qr{border-radius:14px;box-shadow:0 0 0 3px var(--team2),0 12px 26px -10px #000c}
+:where(html.xmas-season) .id-team span{border-radius:18px}
+:where(html.xmas-season) .id-card .id-band{border-radius:999px;background:#ffffff1f;border:1px solid #ffffff40}
+:where(html.xmas-season) .id-card .profile-avatar-ph{border-radius:50%;color:var(--team);background:#e3f2eb}
+:where(html.xmas-season) .id-card .profile-links-preview a:hover{box-shadow:0 6px 14px -6px var(--team)}
+:where(html.xmas-season) .fn-toast{border-radius:30px;background:#164731;color:#ffe9a8;border:2px solid var(--yellow)}
+:where(html.xmas-season).carnet-only,:where(html.xmas-season).carnet-only body{background:#0b291b}
+:where(html.xmas-season) .carnet-solo-bg{background:radial-gradient(#ffffff17 1px,#0000 1.6px) 0 0/22px 22px,
+    radial-gradient(70% 50% at 50% 14%,color-mix(in srgb,var(--bg-team,#ff3d53) 42%,#0000),#0000 72%),
+    radial-gradient(55% 45% at 88% 96%,color-mix(in srgb,var(--bg-team2,#379d73) 38%,#0000),#0000 72%),
+    linear-gradient(180deg,#15452f,#0b291b)}
+:where(html.xmas-season) .carnet-solo-link{border-radius:30px;color:#ffe9a8;border:2px solid #ffffff40}
+:where(html.xmas-season) .carnet-solo-link:hover{filter:brightness(1.1)}
+:where(html.xmas-season) .carnet-solo-link.primary{background:var(--yellow);color:#1a4431;border-color:#1a4431}
+:where(html.xmas-season) .carnet-loading{color:#def9ed}
+:where(html.xmas-season) .carnet-spinner{border-radius:50%;border:4px solid #ffffff2e;border-top-color:var(--yellow)}
+:where(html.xmas-season) .carnet-missing{color:#fff;background:#1e5c40;border:3px solid var(--yellow);border-radius:18px;box-shadow:8px 8px 0 var(--pink)}
+:where(html.xmas-season) .carnet-missing h2{color:var(--yellow)}
+:where(html.xmas-season) .carnet-missing p{color:#def9ed}
+@media print{:where(html.xmas-season) .id-card h3{background:none !important;color:#fff !important}}
+:where(html.xmas-season) .id-card .profile-cover{background:linear-gradient(125deg,var(--team) 0%,color-mix(in srgb,var(--team) 58%,#123b28) 100%) !important;border-bottom:3px solid color-mix(in srgb,var(--team) 72%,#fff)}
+:where(html.xmas-season) .id-card[data-teams="2"] .profile-cover{background:linear-gradient(115deg,var(--team) 0 49.2%,#fff 49.2% 50.8%,var(--team2) 50.8%) !important}
+:where(html.xmas-season) .id-card .id-team span{background:linear-gradient(100deg,var(--team),var(--team2)) !important;color:#fff !important;border:1px solid #ffffffb8;text-shadow:0 1px 3px #0d281c99}
+:where(html.xmas-season) .id-card .profile-avatar{box-shadow:0 0 0 4px var(--team),0 0 0 8px var(--team2),0 8px 24px #0006 !important}
+@media print{html.xmas-season,:where(html.xmas-season).carnet-only,:where(html.xmas-season) body,:where(html.xmas-season).carnet-only body{background:#fff !important}
+:where(html.xmas-season) .id-card{box-shadow:none !important}
+:where(html.xmas-season) .id-card h3{background:none !important;color:#fff !important}}
+:where(html.xmas-season) .id-card{border-color:transparent;background:radial-gradient(125% 78% at 50% 0%,color-mix(in srgb,var(--team) 58%,#123b28),#0e3221 68%) padding-box,
+    conic-gradient(from var(--ang),var(--team),var(--t-light),var(--team2),var(--t2-light),var(--team)) border-box;box-shadow:0 0 18px color-mix(in srgb,var(--team) 78%,transparent),
+    0 0 42px color-mix(in srgb,var(--team2) 55%,transparent),
+    0 24px 50px -20px var(--team2)}
+:where(html.xmas-season) .id-card .profile-cover{filter:saturate(1.35);box-shadow:inset 0 -5px 22px color-mix(in srgb,var(--team) 55%,transparent)}
+:where(html.xmas-season) .id-card .profile-avatar{box-shadow:0 0 0 4px var(--team),0 0 14px 5px var(--team),
+    0 0 0 8px var(--team2),0 0 22px 9px color-mix(in srgb,var(--team2) 72%,transparent),0 8px 24px #0008}
+:where(html.xmas-season) .id-card .id-team span{background:linear-gradient(105deg,var(--team),color-mix(in srgb,var(--team) 45%,#fff),var(--team2));box-shadow:0 0 0 2px #ffffff80,0 0 16px color-mix(in srgb,var(--team) 85%,transparent),
+    0 0 28px color-mix(in srgb,var(--team2) 60%,transparent);filter:saturate(1.3)}
+:where(html.xmas-season) .id-card .team-sticker{filter:drop-shadow(0 0 7px var(--team)) drop-shadow(0 6px 10px #0009)}
+:where(html.xmas-season) .id-card .holo-foil{background:repeating-linear-gradient(0deg,#ffffff18 0 1px,#0000 1px 3px),
+    linear-gradient(115deg,var(--team),color-mix(in srgb,var(--team) 35%,#fff) 22%,var(--team2) 48%,color-mix(in srgb,var(--team2) 35%,#fff) 70%,var(--team));background-size:100% 100%,260% 260%}
+@media print{html.xmas-season,:where(html.xmas-season) body{background:#fff !important}
+:where(html.xmas-season) .id-card{box-shadow:none !important}}
+:where(html.xmas-season) .school-life-hub{background:radial-gradient(circle at 8% 12%,#ffffff20 0 2px,transparent 3px) 0 0/34px 34px,linear-gradient(145deg,#1b4733,#287656 58%,#327c62);border-top:5px solid;border-image:linear-gradient(90deg,#29b6e8,#ffd23a,#ff3d53,#73d8ab) 1;color:#fff}
+:where(html.xmas-season) .school-life-heading h2{color:#fff;text-shadow:4px 4px 0 var(--pink)}
+:where(html.xmas-season) .school-life-heading h2 em{color:var(--yellow)}
+:where(html.xmas-season) .school-life-heading>p:last-child{color:#ecfbf5}
+:where(html.xmas-season) .department-card{background:linear-gradient(155deg,#ffffff18,#ffffff09);border:2px solid #ffffffa6;border-radius:18px;box-shadow:6px 6px 0 #0d281c80}
+:where(html.xmas-season) .department-card::after{border-radius:50%;background:var(--department-accent,#29b6e8)}
+:where(html.xmas-season) .department-card:hover{box-shadow:8px 12px 0 #0d281c80}
+:where(html.xmas-season) .department-tag{color:var(--department-accent,#ffd23a)}
+:where(html.xmas-season) .department-card h3{color:#fff}
+:where(html.xmas-season) .department-card p{color:#ecfbf5}
+:where(html.xmas-season) .department-card li{color:#fff}
+:where(html.xmas-season) .department-card li::before{color:var(--department-accent,#ffd23a)}
+:where(html.xmas-season) .department-status{border:1px solid #ffffff70;border-radius:999px;color:#fff;background:#ffffff12}
+:where(html.xmas-season) .department-link{color:var(--yellow);border-bottom:1px solid currentColor}
+:where(html.xmas-season) .department-link:hover{color:#fff}
+:where(html.xmas-season) .department-council{--department-accent:#ffd23a}
+:where(html.xmas-season) .department-tech{--department-accent:#29b6e8}
+:where(html.xmas-season) .department-art{--department-accent:#ff7585}
+:where(html.xmas-season) .department-science{--department-accent:#8be0a3}
+:where(html.xmas-season) .department-sports{--department-accent:#ff9b55}
+:where(html.xmas-season) .department-library{--department-accent:#bdf3dc}
+:where(html.xmas-season) .department-theater{--department-accent:#ff8390}
+:where(html.xmas-season) .department-music{--department-accent:#ffd23a}
+:where(html.xmas-season) .school-life-note{border:1px dashed #ffffff80;border-radius:13px;background:#ffffff0d}
+:where(html.xmas-season) .school-life-note>span{color:var(--yellow)}
+:where(html.xmas-season) .school-life-note p{color:#ecfbf5}
+:where(html.xmas-season) .school-life-note strong{color:#fff}
+:where(html.xmas-season) .school-life-hub .bands-hub{border-top:2px dashed #ffffff80;background:transparent}
+:where(html.xmas-season) .school-life-hub .bands-heading h2{color:#fff}
+:where(html.xmas-season) .school-life-hub .bands-heading h2 em{color:var(--yellow)}
+:where(html.xmas-season) .school-life-hub .bands-heading>p:not(.eyebrow):not(.bands-rules){color:#ecfbf5}
+:where(html.xmas-season) .department-open-link{border:1px solid var(--line,rgba(255,255,255,.22));border-radius:999px;color:inherit}
+:where(html.xmas-season) .department-open-link:hover{background:rgba(255,255,255,.12)}
+:where(html.xmas-season) .department-page{background:linear-gradient(145deg,rgba(24,73,51,.98),rgba(41,113,85,.92) 55%,rgba(191,43,60,.88));color:#fff}
+:where(html.xmas-season) .department-back{color:#fff}
+:where(html.xmas-season) .department-page-hero{border:1px solid rgba(255,255,255,.2);border-radius:28px;background:rgba(13,36,25,.35);box-shadow:0 24px 70px rgba(0,0,0,.2)}
+:where(html.xmas-season) .department-page-hero .department-icon{border-radius:22px;background:rgba(255,255,255,.13)}
+:where(html.xmas-season) .department-page-hero>p:last-child{color:rgba(255,255,255,.86)}
+:where(html.xmas-season) .department-info-card{border:1px solid rgba(255,255,255,.17);border-radius:22px;background:rgba(13,36,25,.3)}
+:where(html.xmas-season) .department-info-card p,:where(html.xmas-season) .department-info-card li{color:rgba(255,255,255,.86)}
+:where(html.xmas-season) .department-note{color:rgba(255,255,255,.72)}
+@media (min-width: 721px){:where(html.xmas-season) .menu-wrap .main-nav{background:transparent;border:0;border-radius:0;box-shadow:none}
+:where(html.xmas-season) .main-nav .nav-sub{background:linear-gradient(155deg,#1d523a,#297a58);border:1px solid #ffffff55;border-radius:12px;box-shadow:0 14px 35px #0a211788}}
+:where(html.xmas-season) .christmas-2026-section{color:#fff;background:radial-gradient(circle at 15% 15%,#ffffff18 0 2px,transparent 3px) 0 0/34px 34px,radial-gradient(ellipse at 80% 10%,#b62c3c 0,transparent 42%),linear-gradient(145deg,#10271c,#1b4734 52%,#123b3a)}
+:where(html.xmas-season) .christmas-kicker{color:#f7d98b}
+:where(html.xmas-season) .christmas-emblem{filter:drop-shadow(0 10px 20px #0008)}
+:where(html.xmas-season) .christmas-2026-hero h2{text-shadow:0 5px 24px #0008}
+:where(html.xmas-season) .christmas-2026-hero h2 em,:where(html.xmas-season) .christmas-lock-card h2 em{color:#f7d98b}
+:where(html.xmas-season) .christmas-lead{color:#edf7f3}
+:where(html.xmas-season) .christmas-welcome{border:1px solid #f7d98b66;border-radius:26px;background:linear-gradient(135deg,#ffffff16,#ffffff08);box-shadow:0 22px 70px #0004}
+:where(html.xmas-season) .christmas-welcome>span{color:#f7d98b}
+:where(html.xmas-season) .christmas-welcome p{color:#edf7f3}
+:where(html.xmas-season) .christmas-recap-grid article{border:1px solid #ffffff30;border-radius:20px;background:#10271c99}
+:where(html.xmas-season) .christmas-recap-grid article>span{color:#f7d98b}
+:where(html.xmas-season) .christmas-recap-grid p,:where(html.xmas-season) .christmas-edit-note{color:#e2efea}
+:where(html.xmas-season) .christmas-lock{background:rgba(5,15,10,.94);backdrop-filter:blur(13px);color:#fff}
+:where(html.xmas-season) .christmas-lock-card{border:1px solid #f7d98b70;border-radius:28px;background:radial-gradient(ellipse at top,#326250 0,transparent 65%),linear-gradient(145deg,#15281f,#0f201c);box-shadow:0 25px 100px #000b,0 0 50px #d29a4a20}
+:where(html.xmas-season) .christmas-lock-chain{filter:drop-shadow(0 0 12px #f7d98b80)}
+:where(html.xmas-season) .christmas-lock-card>p:not(.christmas-kicker){color:#e3eeea}
+:where(html.xmas-season) .christmas-countdown div{border:1px solid #f7d98b70;border-radius:15px;background:#ffffff0c}
+:where(html.xmas-season) .christmas-countdown strong{color:#f7d98b}
+:where(html.xmas-season) .christmas-countdown span{color:#e4f1ec}
+:where(html.xmas-season) .christmas-lock-card>small{color:#f7d98b}
+:where(html.xmas-season) .christmas-admin-note{border:1px dashed #f7d98b;border-radius:12px;color:#f7d98b;background:#f7d98b12}
+:where(html.xmas-season) .christmas-2026-section{background:radial-gradient(ellipse at 12% 8%,#40967555,transparent 35%),
+ radial-gradient(ellipse at 88% 28%,#2c867155,transparent 38%),
+ linear-gradient(145deg,#0d2017 0%,#193e2e 48%,#183b33 100%)}
+:where(html.xmas-season) .christmas-emblem{border:1px solid #f7d98b88;border-radius:50%;color:#ffe49b;background:radial-gradient(circle,#f7d98b24,transparent 70%)}
+:where(html.xmas-season) .christmas-lights{border-top:2px solid #e9d6a4aa}
+:where(html.xmas-season) .christmas-lights:before{border-bottom:2px solid #e9d6a477;border-radius:0 0 50% 50%}
+:where(html.xmas-season) .christmas-lights i{border-radius:50% 50% 45% 45%;background:#ff4d61;box-shadow:0 0 13px currentColor}
+:where(html.xmas-season) .christmas-lights i:nth-child(3n){background:#74e4c8}
+:where(html.xmas-season) .christmas-lights i:nth-child(3n + 1){background:#ffd36b}
+:where(html.xmas-season) .snowflake{border-radius:50%;background:#fff;filter:drop-shadow(0 0 4px #fff)}
+:where(html.xmas-season) .christmas-intro-strip span{border:1px solid #98d2b866;border-radius:99px;background:#17372999;color:#dff9ee}
+:where(html.xmas-season) .christmas-section-heading h3{color:#fff}
+:where(html.xmas-season) .christmas-section-heading h3 em,:where(html.xmas-season) .christmas-music-copy h3 em,:where(html.xmas-season) .christmas-finale h3 em{color:#f7d98b}
+:where(html.xmas-season) .christmas-section-heading>p:last-child{color:#d1e4dc}
+:where(html.xmas-season) .christmas-recap-grid article{background:linear-gradient(145deg,#214f3b,#183630);border-color:#97ccb555;box-shadow:0 12px 35px #06100b55}
+:where(html.xmas-season) .christmas-recap-grid article:hover{border-color:#f7d98b99}
+:where(html.xmas-season) .christmas-recap-grid article>span{color:#f7d98b}
+:where(html.xmas-season) .christmas-filters button{border:1px solid #97ccb566;border-radius:99px;color:#e2f2eb;background:#163024}
+:where(html.xmas-season) .christmas-filters button:hover,:where(html.xmas-season) .christmas-filters button.active{color:#163024;background:#f7d98b;border-color:#f7d98b;box-shadow:0 0 20px #f7d98b33}
+:where(html.xmas-season) .christmas-photo-card{border:1px solid #97ccb544;border-radius:16px;background:#12271d;box-shadow:0 12px 28px #06100b55}
+:where(html.xmas-season) .christmas-photo-card:hover{border-color:#f7d98b99}
+:where(html.xmas-season) .christmas-photo-card>a{background:#0d1c15}
+:where(html.xmas-season) .christmas-photo-open{border-radius:50%;color:#163024;background:#f7d98b}
+:where(html.xmas-season) .christmas-photo-card figcaption span,:where(html.xmas-season) .christmas-video-card>div span{color:#e5bd75}
+:where(html.xmas-season) .christmas-photo-card figcaption b{color:#f0f8f5}
+:where(html.xmas-season) .christmas-video-card{border:1px solid #97ccb544;border-radius:17px;background:linear-gradient(145deg,#1a3c2d,#122c26);box-shadow:0 12px 30px #06100b55}
+:where(html.xmas-season) .christmas-video-card video{background:#050c09}
+:where(html.xmas-season) .christmas-video-card>div b{color:#f0f8f5}
+:where(html.xmas-season) .christmas-music-panel{border:1px solid #e6c27a77;border-radius:25px;background:radial-gradient(circle at 0 0,#9c3d4a55,transparent 50%),linear-gradient(120deg,#183c2c,#193a33);box-shadow:0 20px 55px #06100b77}
+:where(html.xmas-season) .christmas-music-art{border-radius:22px;background:linear-gradient(145deg,#a33b48,#3b8978);color:#fff;box-shadow:0 12px 28px #0005}
+:where(html.xmas-season) .christmas-music-copy>p:not(.christmas-kicker){color:#dbe9e3}
+:where(html.xmas-season) .christmas-music-button{border:0;border-radius:99px;background:linear-gradient(90deg,#f5d88c,#ffb6be);color:#18372a;box-shadow:0 8px 25px #0004}
+:where(html.xmas-season) .christmas-music-button:hover{filter:brightness(1.06)}
+:where(html.xmas-season) .christmas-music-hint{color:#bcd6cb !important}
+:where(html.xmas-season) .christmas-youtube{border-radius:15px;background:#050c09}
+:where(html.xmas-season) .christmas-youtube iframe{border:0}
+:where(html.xmas-season) .christmas-finale{border:1px solid #f7d98b88;border-radius:28px;background:radial-gradient(ellipse at top,#4a847255,transparent 65%),linear-gradient(145deg,#193e2e,#194239);box-shadow:0 20px 60px #06100b77}
+:where(html.xmas-season) .christmas-finale-stars{color:#f7d98b}
+:where(html.xmas-season) .christmas-finale>p:not(.christmas-kicker){color:#dfeae6}
+:where(html.xmas-season) .christmas-finale>strong{color:#f7d98b}
+:where(html.xmas-season) .christmas-lock{background:radial-gradient(ellipse at 50% 20%,#2f604e66,transparent 45%),rgba(5,15,10,.96)}
+:where(html.xmas-season) .christmas-lock:before,:where(html.xmas-season) .christmas-lock:after{background:repeating-linear-gradient(0deg,#c2e6d8 0 12px,transparent 12px 25px);filter:drop-shadow(0 0 8px #9eeccd)}
+:where(html.xmas-season) .christmas-filter-group button{border:1px solid #d8b87566;border-radius:99px;background:#193629;color:#e2f1eb}
+:where(html.xmas-season) .christmas-filter-group button:hover,:where(html.xmas-season) .christmas-filter-group button.active{background:linear-gradient(110deg,#f1d58c,#f4b9c0);border-color:transparent;color:#18372a;box-shadow:0 5px 18px #e6bd7540}
+:where(html.xmas-season) .christmas-photo-card{border:1px solid #a3c7b944;border-radius:17px;background:linear-gradient(145deg,#1c3d2f,#172f2a);box-shadow:0 12px 28px #06100b55}
+:where(html.xmas-season) .christmas-photo-card:hover{border-color:#e6c27a99}
+:where(html.xmas-season) .christmas-photo-card>a{background:#101e1b}
+:where(html.xmas-season) .christmas-photo-open{border-radius:50%;background:#13261ddc;color:#f6d98e}
+:where(html.xmas-season) .christmas-photo-card.media-error>a:after{background:#12281edd;color:#fff}
+:where(html.xmas-season) .christmas-youtube{border:1px solid #e6c27a77;border-radius:16px;background:#050c09}
+:where(html.xmas-season) .christmas-youtube iframe{border:0}
+:where(html.xmas-season) .christmas-lightbox{background:#07110cf2;backdrop-filter:blur(12px)}
+:where(html.xmas-season) .christmas-lightbox img{border-radius:12px;box-shadow:0 20px 80px #0009}
+:where(html.xmas-season) .christmas-lightbox p{color:#f0f8f5}
+:where(html.xmas-season) .christmas-lightbox-close{border:1px solid #e6c27a88;border-radius:50%;background:#1a3c2d;color:#fff}
+:where(html.xmas-season) .christmas-quick-links #christmasPlayMusic{border:1px solid rgba(255, 220, 150, 0.7);border-radius:50px;background:linear-gradient(110deg, #ffdf91, #ffafb8);color:#1a362b;box-shadow:0 5px 25px rgba(0, 0, 0, 0.2)}
+:where(html.xmas-season) .christmas-quick-links #christmasPlayMusic:hover{box-shadow:0 8px 30px rgba(255, 210, 140, 0.35)}
+:where(html.xmas-season) .christmas-quick-links #christmasPlayMusic.is-playing{background:linear-gradient(110deg, #ffe7a5, #ffc2c9)}
+:where(html.xmas-season) .christmas-quick-links a{border:1px solid #e8c77d88;border-radius:999px;background:linear-gradient(135deg,#2a5442,#1b382b);color:#ffe8ac;box-shadow:0 8px 24px #06100b44}
+:where(html.xmas-season) .christmas-quick-links a:hover{background:linear-gradient(120deg,#5c8f7a,#376753)}
+:where(html.xmas-season) .christmas-music-floating{border:1px solid #e8c77d88;border-radius:999px;background:linear-gradient(135deg,#2a5442,#1b382b);color:#ffe8ac;box-shadow:0 8px 24px #06100b66}
+:where(html.xmas-season) .christmas-music-floating.is-playing{background:linear-gradient(135deg,#9c3d4a,#3a7c61)}
+:where(html.xmas-season) .christmas-lock{background:radial-gradient(ellipse 50% 30% at 18% 8%,#ffffff88,transparent 70%),
+    radial-gradient(ellipse 45% 26% at 82% 14%,#ffffff66,transparent 70%),
+    linear-gradient(180deg,#58cbaf 0%,#79c6f4 42%,#bfe7fb 72%,#e5f6ff 100%);backdrop-filter:none}
+:where(html.xmas-season) .xmas-hills{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'%3E%3Cpath d='M0 300V150C100 108 220 88 330 118C440 148 520 68 650 78C780 88 880 138 1000 98V300Z' fill='%23e3f5ff'/%3E%3Cpath d='M0 300V212C140 160 260 192 400 170C560 146 700 202 840 170C920 152 970 160 1000 156V300Z' fill='%23ffffff'/%3E%3Cpath d='M0 212C140 160 260 192 400 170C560 146 700 202 840 170C920 152 970 160 1000 156' fill='none' stroke='%23bfe4f8' stroke-width='5' vector-effect='non-scaling-stroke' transform='translate(0 5)'/%3E%3C/svg%3E") no-repeat bottom/100% 100%}
+:where(html.xmas-season) .xmas-ground{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 200' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23d9f3ff'/%3E%3Cstop offset='1' stop-color='%2382cbef'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 46C150 14 300 54 480 30C650 8 820 50 1000 24V200H0Z' fill='url(%23g)'/%3E%3Cpath d='M0 46C150 14 300 54 480 30C650 8 820 50 1000 24' fill='none' stroke='%23fff' stroke-width='9' vector-effect='non-scaling-stroke'/%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.65' stroke-width='2' vector-effect='non-scaling-stroke'%3E%3Cpath d='M60 120L180 96L260 130L400 104' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M520 150L640 118L720 148L900 112' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M300 170L420 148L520 176' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M780 176L880 152L960 170' vector-effect='non-scaling-stroke'/%3E%3C/g%3E%3C/svg%3E")  no-repeat bottom/100% 100%}
+:where(html.xmas-season) .xmas-pine{filter:drop-shadow(0 8px 0 #1b0a0c22)}
+:where(html.xmas-season) .xmas-gift{filter:drop-shadow(0 5px 0 #1b0a0c33)}
+:where(html.xmas-season) .xmas-garland{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='46' viewBox='0 0 120 46'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M0 8Q30 32 60 8T120 8' stroke='%231b0a12' stroke-width='16'/%3E%3Cpath d='M0 8Q30 32 60 8T120 8' stroke='%230f7a43' stroke-width='10'/%3E%3Cpath d='M0 8Q30 32 60 8T120 8' stroke='%2332c070' stroke-width='4' stroke-dasharray='3 6'/%3E%3C/g%3E%3Cg stroke='%231b0a12' stroke-width='3'%3E%3Ccircle cx='30' cy='28' r='7' fill='%23d6283a'/%3E%3Ccircle cx='90' cy='28' r='7' fill='%23ffd54a'/%3E%3Cpath d='M60 8l-11-6v12zM60 8l11-6v12z' fill='%234db3ff'/%3E%3Ccircle cx='60' cy='8' r='4.5' fill='%233da5ff'/%3E%3C/g%3E%3Ccircle cx='28' cy='26' r='2' fill='%23fff' opacity='.8'/%3E%3C/svg%3E") repeat-x top left/120px 46px;filter:drop-shadow(0 4px 0 #1b0a0c26)}
+:where(html.xmas-season) .xmas-snow b{border-radius:50%;background:#fff;box-shadow:0 0 0 1px #9fd4f522,0 0 7px 2px #fff8}
+:where(html.xmas-season) .christmas-lock .christmas-lock-card{border:7px solid transparent;border-radius:30px;background:radial-gradient(ellipse 90% 50% at 50% 112%,#ff9a4a70,transparent 70%) padding-box,
+    radial-gradient(ellipse 80% 45% at 50% -8%,#ffffff14,transparent 70%) padding-box,
+    linear-gradient(165deg,#4d1b20 0%,#331519 58%,#193127 100%) padding-box,
+    repeating-linear-gradient(135deg,#d6283a 0 14px,#fff3d6 14px 28px) border-box;box-shadow:0 0 0 4px #1b0a0c,0 9px 0 4px #1b0a0c,0 28px 44px #14403555}
+:where(html.xmas-season) .christmas-lock-card:before{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='30' viewBox='0 0 120 30'%3E%3Cpath d='M0 12Q10 0 22 8T46 8T72 9T98 7T120 12V18Q110 30 98 20T72 22T46 20T22 22T0 20Z' fill='%23fff' stroke='%231b0a12' stroke-width='3'/%3E%3C/svg%3E") repeat-x top/120px 30px}
+:where(html.xmas-season) .christmas-lock-card .christmas-kicker{color:#ffd76a}
+:where(html.xmas-season) .christmas-lock-card h2{color:#fff;text-shadow:-3px -3px 0 #1b0a0c,3px -3px 0 #1b0a0c,-3px 3px 0 #1b0a0c,3px 3px 0 #1b0a0c,0 -3px 0 #1b0a0c,0 4px 0 #1b0a0c,-3px 0 0 #1b0a0c,3px 0 0 #1b0a0c,0 8px 0 #1b0a0c}
+:where(html.xmas-season) .christmas-lock-card h2 em{color:#aaefd0}
+:where(html.xmas-season) .christmas-lock-card>p:not(.christmas-kicker){color:#fdeee8}
+:where(html.xmas-season) .christmas-lock .christmas-countdown div{border:4px solid #1b0a0c;border-radius:20px;background:radial-gradient(circle at 30% 22%,#ff7a85 0,#d6283a 48%,#8a1326 100%);box-shadow:inset 0 0 0 3px #ffe08a,inset 0 -9px 14px #0004,0 6px 0 #1b0a0c}
+:where(html.xmas-season) .christmas-lock .christmas-countdown div:nth-child(even){background:radial-gradient(circle at 30% 22%,#59d48b 0,#1f9d55 48%,#0b5230 100%)}
+:where(html.xmas-season) .christmas-lock .christmas-countdown div:before{border-radius:5px 5px 2px 2px;background:linear-gradient(90deg,#b8650f,#ffe08a 45%,#b8650f);border:3px solid #1b0a0c}
+:where(html.xmas-season) .christmas-lock .christmas-countdown div:after{border-radius:50%;background:#fff}
+:where(html.xmas-season) .christmas-lock .christmas-countdown strong{color:#fff;text-shadow:0 3px 0 #0007}
+:where(html.xmas-season) .christmas-lock .christmas-countdown span{color:#fff7e6}
+:where(html.xmas-season) .christmas-lock-card>small{color:#ffd76a}
+:where(html.xmas-season) .christmas-lock-foot{color:#fff}
+@media (max-width:700px){:where(html.xmas-season) .christmas-lock .christmas-lock-card{border-width:5px;border-radius:24px;box-shadow:0 0 0 3px #1b0a0c,0 7px 0 3px #1b0a0c,0 22px 36px #14403555}
+:where(html.xmas-season) .christmas-lock .christmas-countdown div{border-width:3px}
+:where(html.xmas-season) .christmas-lock-card h2{text-shadow:-2px -2px 0 #1b0a0c,2px -2px 0 #1b0a0c,-2px 2px 0 #1b0a0c,2px 2px 0 #1b0a0c,0 -2px 0 #1b0a0c,0 3px 0 #1b0a0c,-2px 0 0 #1b0a0c,2px 0 0 #1b0a0c,0 6px 0 #1b0a0c}
+:where(html.xmas-season) .xmas-garland{background-size:96px 40px}}
+:where(html.xmas-season) .christmas-home-btn{border:3px solid #1b0a0c;border-radius:999px;background:linear-gradient(180deg,#fff3d6,#ffd76a);color:#3a161a;box-shadow:0 4px 0 #1b0a0c,inset 0 2px 0 #fff9}
+:where(html.xmas-season) .christmas-home-btn:hover{box-shadow:0 6px 0 #1b0a0c,inset 0 2px 0 #fff9}
+:where(html.xmas-season) .christmas-home-btn:active{box-shadow:0 1px 0 #1b0a0c}
+:where(html.xmas-season) .christmas-home-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+:where(html.xmas-season) .modal-card input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="hidden"]),:where(html.xmas-season) .modal-card select,:where(html.xmas-season) .modal-card textarea{background:#fff;color:#274135;border:2px solid #fff;border-radius:10px;caret-color:#274135}
+:where(html.xmas-season) .modal-card input::placeholder,:where(html.xmas-season) .modal-card textarea::placeholder{color:#7a9186}
+:where(html.xmas-season) .modal-card input:focus,:where(html.xmas-season) .modal-card select:focus,:where(html.xmas-season) .modal-card textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px #ffd23a55}
+:where(html.xmas-season) .modal-card input:-webkit-autofill{box-shadow:0 0 0 1000px #fff inset}
+/* --- departments.css (97 reglas) --- */
+:where(html.xmas-season) .dept-live-panel{--d1:#75ddae;--d2:#c1f1da;--dbg:rgba(16,31,24,.72);border:1px solid rgba(255,255,255,.16);border-radius:22px;background:var(--dbg);box-shadow:0 16px 45px rgba(0,0,0,.22);color:#fff}
+:where(html.xmas-season) .dept-stat{border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+:where(html.xmas-season) .dept-stat b{color:var(--d2)}
+:where(html.xmas-season) .dept-about{border-radius:16px;background:rgba(255,255,255,.06);border-left:4px solid var(--d1)}
+:where(html.xmas-season) .dept-about h3{color:var(--d2)}
+:where(html.xmas-season) .dept-about li::marker{color:var(--d1)}
+:where(html.xmas-season) .dept-locked,:where(html.xmas-season) .dept-member-state,:where(html.xmas-season) .dept-readonly{border-radius:12px;background:rgba(255,255,255,.08)}
+:where(html.xmas-season) .dept-live-tab{border:1px solid rgba(255,255,255,.22);border-radius:999px;background:transparent;color:inherit}
+:where(html.xmas-season) .dept-live-tab:hover{background:rgba(255,255,255,.1)}
+:where(html.xmas-season) .dept-live-tab.active{background:var(--d1);border-color:var(--d1);color:#0d1b15}
+:where(html.xmas-season) .dept-section-title{color:var(--d2)}
+:where(html.xmas-season) .dept-chip{border-radius:999px;background:var(--d1);color:#0d1b15}
+:where(html.xmas-season) .dept-chip-warn{background:#ffbe3c}
+:where(html.xmas-season) .empty-state{border:1px dashed rgba(255,255,255,.25);border-radius:14px}
+:where(html.xmas-season) .dept-create{border:1px solid rgba(255,255,255,.18);border-radius:14px}
+:where(html.xmas-season) .dept-create summary{color:var(--d2)}
+:where(html.xmas-season) .dept-create input,:where(html.xmas-season) .dept-create textarea,:where(html.xmas-season) .dept-create select,:where(html.xmas-season) .dept-election input,:where(html.xmas-season) .dept-election select,:where(html.xmas-season) .dept-note-input{border-radius:9px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:inherit}
+:where(html.xmas-season) p[role=status][data-type=error]{color:#ff9aa8}
+:where(html.xmas-season) p[role=status][data-type=success]{color:#8be0a3}
+:where(html.xmas-season) .dept-content-card{border:1px solid rgba(255,255,255,.15);border-radius:16px;background:rgba(255,255,255,.05)}
+:where(html.xmas-season) .dept-content-card video,:where(html.xmas-season) .dept-card-img{border-radius:12px}
+:where(html.xmas-season) .dept-card-link{color:var(--d2)}
+:where(html.xmas-season) .dept-review-actions button,:where(html.xmas-season) .dept-request-row button{border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.1);color:inherit}
+:where(html.xmas-season) .dept-review-actions button:hover,:where(html.xmas-season) .dept-request-row button:hover{background:var(--d1);color:#0d1b15}
+:where(html.xmas-season) .dept-pending-requests{border-radius:12px;background:rgba(255,190,60,.1)}
+:where(html.xmas-season) .dept-request-row{border-top:1px solid rgba(255,255,255,.12)}
+:where(html.xmas-season) .dept-member{border-radius:16px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:inherit}
+:where(html.xmas-season) .dept-member:hover{border-color:var(--d1)}
+:where(html.xmas-season) .dept-member.is-leader{border-color:var(--d1);background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
+:where(html.xmas-season) .dept-avatar{border-radius:50%;background:var(--d1);color:#0d1b15;border:2px solid var(--d2)}
+:where(html.xmas-season) .dept-member-info em{color:var(--d2)}
+:where(html.xmas-season) .dept-winner{border-radius:12px;background:rgba(255,210,58,.15)}
+:where(html.xmas-season) .dept-toast{border-radius:12px;background:#183226;color:#fff;border:1px solid rgba(255,255,255,.25);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+:where(html.xmas-season) .dept-toast.success{border-color:#8be0a3}
+:where(html.xmas-season) .dept-toast.error{border-color:#ff7b8f}
+:where(html.xmas-season) .department-lock{border-radius:999px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.3)}
+:where(html.xmas-season) .department-page.department-council{background:linear-gradient(160deg,#16362f,#2b5f54 55%,#35654f)}
+:where(html.xmas-season) .department-council .department-page-hero{border-color:#ffd23a88;background:linear-gradient(135deg,rgba(255,210,58,.12),rgba(16,39,34,.55));border-top:6px solid #ffd23a}
+:where(html.xmas-season) [data-layout=podium]{--d1:#ffd23a;--d2:#ffe58a;--dbg:rgba(16,42,37,.78)}
+:where(html.xmas-season) [data-layout=podium] .dept-leaders .dept-member{border-width:2px}
+:where(html.xmas-season) [data-layout=podium] .dept-leaders .dept-member::before{color:#ffd23a}
+:where(html.xmas-season) [data-layout=podium] .dept-content-card{border-left:5px solid #ffd23a}
+:where(html.xmas-season) .department-page.department-tech{background:radial-gradient(circle at 80% 0,#0e4a63 0,transparent 45%),linear-gradient(160deg,#081b16,#0a2a3d 60%,#1b4a3f)}
+:where(html.xmas-season) .department-tech .department-page-hero{border-color:#29b6e888;background:rgba(5,19,16,.7)}
+:where(html.xmas-season) .department-tech .department-page-hero h2::before{color:#29e8b6}
+:where(html.xmas-season) .department-tech .department-page-hero h2::after{color:#29e8b6}
+:where(html.xmas-season) [data-layout=terminal]{--d1:#29e8b6;--d2:#7be9ff;--dbg:rgba(5,19,16,.86);border-color:#29b6e866}
+:where(html.xmas-season) [data-layout=terminal]::before{color:#29e8b6}
+:where(html.xmas-season) [data-layout=terminal] .dept-live-tab{border-radius:6px}
+:where(html.xmas-season) [data-layout=terminal] .dept-stat,:where(html.xmas-season) [data-layout=terminal] .dept-member,:where(html.xmas-season) [data-layout=terminal] .dept-about,:where(html.xmas-season) [data-layout=terminal] .dept-content-card{border-radius:6px}
+:where(html.xmas-season) [data-layout=terminal] .dept-content-card{border-left:3px solid #29e8b6;background:rgba(41,232,182,.05)}
+:where(html.xmas-season) [data-layout=terminal] .dept-member::before{color:#29e8b6}
+:where(html.xmas-season) [data-layout=terminal] .dept-avatar{border-radius:8px}
+:where(html.xmas-season) .department-page.department-art{background:radial-gradient(circle at 10% 10%,#ff758555,transparent 40%),radial-gradient(circle at 90% 70%,#ff9b5555,transparent 40%),linear-gradient(150deg,#133729,#265747 60%,#7d2a34)}
+:where(html.xmas-season) .department-art .department-page-hero{border:3px solid #ff7585;border-radius:34px 10px 34px 10px;background:rgba(15,43,33,.55)}
+:where(html.xmas-season) [data-layout=gallery]{--d1:#ff7585;--d2:#ffc2c9;--dbg:rgba(16,45,34,.8)}
+:where(html.xmas-season) [data-layout=gallery] .dept-content-card{border-radius:18px;border:2px solid #ffffff30;background:rgba(255,255,255,.07)}
+:where(html.xmas-season) [data-layout=gallery] .dept-card-img{border-radius:12px}
+:where(html.xmas-season) [data-layout=gallery] .dept-avatar{border-radius:42% 58% 55% 45%}
+:where(html.xmas-season) [data-layout=gallery] .dept-live-tab{border-radius:14px 4px 14px 4px}
+:where(html.xmas-season) .department-page.department-science{background:linear-gradient(160deg,#04261f,#0b4a3b 55%,#16513f)}
+:where(html.xmas-season) .department-science .department-page-hero{border-style:dashed;border-color:#8be0a3aa;background:rgba(2,28,22,.6)}
+:where(html.xmas-season) [data-layout=lab]{--d1:#8be0a3;--d2:#c3f5d0;--dbg:rgba(3,30,24,.82)}
+:where(html.xmas-season) [data-layout=lab] .dept-content-card{border:2px dashed #8be0a380;background:rgba(139,224,163,.06)}
+:where(html.xmas-season) [data-layout=lab] .dept-content-card::before{color:#8be0a3}
+:where(html.xmas-season) [data-layout=lab] .dept-stat{border-style:dashed}
+:where(html.xmas-season) [data-layout=lab] .dept-avatar{border-radius:12px}
+:where(html.xmas-season) .department-page.department-sports{background:repeating-linear-gradient(115deg,#131d19 0 38px,#182621 38px 76px),linear-gradient(#131d19,#131d19)}
+:where(html.xmas-season) .department-sports .department-page-hero{border:none;border-left:10px solid #ff9b55;border-radius:6px;background:rgba(255,155,85,.1)}
+:where(html.xmas-season) [data-layout=scoreboard]{--d1:#ff9b55;--d2:#ffc79e;--dbg:rgba(17,27,23,.86)}
+:where(html.xmas-season) [data-layout=scoreboard] .dept-stat{background:#000;border-color:#ff9b55;border-radius:8px}
+:where(html.xmas-season) [data-layout=scoreboard] .dept-stat b{color:#ff9b55}
+:where(html.xmas-season) [data-layout=scoreboard] .dept-content-card{border-radius:8px;border-left:6px solid #ff9b55}
+:where(html.xmas-season) [data-layout=scoreboard] .dept-content-card[data-content-type=match_result]{background:linear-gradient(90deg,rgba(255,155,85,.2),rgba(255,255,255,.04));border-left-color:#ffe36e}
+:where(html.xmas-season) [data-layout=scoreboard] .dept-live-tab{border-radius:4px}
+:where(html.xmas-season) [data-layout=scoreboard] .dept-member{border-radius:8px}
+:where(html.xmas-season) .department-page.department-library{background:linear-gradient(160deg,#1c392c,#315c49 55%,#3a6754)}
+:where(html.xmas-season) .department-library .department-page-hero{border-color:#bdf3dcaa;background:rgba(241,252,247,.08);border-radius:6px 28px 28px 6px;border-left:12px solid #bdf3dc}
+:where(html.xmas-season) [data-layout=book]{--d1:#bdf3dc;--d2:#dff9ee;--dbg:rgba(26,53,41,.82)}
+:where(html.xmas-season) [data-layout=book] .dept-content-card{border-radius:4px 14px 14px 4px;border-left:8px double #bdf3dc;background:rgba(241,252,247,.06)}
+:where(html.xmas-season) .department-page.department-theater{background:radial-gradient(ellipse at 50% -10%,#ff839055,transparent 55%),linear-gradient(180deg,#3a070c,#5b0d15 60%,#2a060a)}
+:where(html.xmas-season) .department-theater .department-page-hero{border:2px solid #ffd23a88;border-radius:200px 200px 24px 24px;background:radial-gradient(ellipse at top,rgba(255,220,150,.22),rgba(40,5,9,.6) 70%)}
+:where(html.xmas-season) [data-layout=stage]{--d1:#ff8390;--d2:#ffc2c8;--dbg:rgba(42,6,10,.84)}
+:where(html.xmas-season) [data-layout=stage] .dept-live-tab{border-radius:4px 14px 4px 14px;border-color:#ffd23a88}
+:where(html.xmas-season) [data-layout=stage] .dept-content-card{border-radius:18px;background:radial-gradient(ellipse at top,rgba(255,220,150,.14),rgba(255,255,255,.03) 70%);border-color:#ffd23a55}
+:where(html.xmas-season) [data-layout=stage] .dept-avatar{border-color:#ffd23a;box-shadow:0 0 18px #ffd23a66}
+:where(html.xmas-season) .admin-article{border-bottom:1px solid rgba(255,255,255,.12)}
+:where(html.xmas-season) #departmentAssignForm input,:where(html.xmas-season) #departmentAssignForm select{border-radius:9px;border:1px solid rgba(255,255,255,.2);background:rgba(19,36,28,.9);color:inherit}
+@media (max-width:640px){:where(html.xmas-season) .dept-live-panel{border-radius:14px}
+:where(html.xmas-season) .department-theater .department-page-hero{border-radius:60px 60px 20px 20px}}
+:where(html.xmas-season) .department-open-link.is-locked{background:rgba(0,0,0,.2)}
+:where(html.xmas-season) .dept-chat-refresh{border:1px solid var(--d1);background:transparent;color:inherit;border-radius:999px}
+:where(html.xmas-season) .dept-chat-messages{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(0,0,0,.2)}
+:where(html.xmas-season) .dept-chat-message{border-radius:14px 14px 14px 4px;background:rgba(255,255,255,.09)}
+:where(html.xmas-season) .dept-chat-message.mine{background:color-mix(in srgb,var(--d1) 22%,transparent);border:1px solid color-mix(in srgb,var(--d1) 50%,transparent);border-radius:14px 14px 4px 14px}
+:where(html.xmas-season) .dept-chat-message b{color:var(--d2)}
+:where(html.xmas-season) .dept-chat-form{border:1px solid rgba(255,255,255,.16);border-radius:14px;background:rgba(255,255,255,.04)}
+:where(html.xmas-season) .dept-chat-form textarea{border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(0,0,0,.25);color:inherit}
+/* --- department-games.css (31 reglas) --- */
+:where(html.xmas-season) .rol-head h3{color:var(--d2)}
+:where(html.xmas-season) .rol-label{color:var(--d2)}
+:where(html.xmas-season) .rol-role,:where(html.xmas-season) .rol-pal{border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:inherit}
+:where(html.xmas-season) .rol-role:hover,:where(html.xmas-season) .rol-pal:hover,:where(html.xmas-season) .rol-pal.on{border-color:var(--d1)}
+:where(html.xmas-season) .rol-pal i{border-radius:6px}
+:where(html.xmas-season) .rol-sheet{border-radius:14px;background:rgba(255,255,255,.07);border-left:4px solid var(--d1)}
+:where(html.xmas-season) .rol-sheet span{color:var(--d2)}
+:where(html.xmas-season) .rol-meter i{border-radius:99px;background:rgba(255,255,255,.14)}
+:where(html.xmas-season) .rol-meter b{background:var(--d1)}
+:where(html.xmas-season) .rol-btn{border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit}
+:where(html.xmas-season) .rol-btn:hover,:where(html.xmas-season) .rol-btn.on{background:var(--d1);border-color:var(--d1);color:#0d1b15}
+:where(html.xmas-season) .rol-card{border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15)}
+:where(html.xmas-season) .rol-note{border-radius:10px;background:rgba(255,255,255,.1)}
+:where(html.xmas-season) .rol-term{border-radius:12px;background:#07110c}
+:where(html.xmas-season) .rol-line{border:0;border-radius:6px;background:transparent;color:#9dffb5}
+:where(html.xmas-season) .rol-line:hover{background:rgba(157,255,181,.16)}
+:where(html.xmas-season) .rol-score b{color:var(--d2)}
+:where(html.xmas-season) .rol-cards3 div{border-radius:12px;background:rgba(255,255,255,.08);border:1px dashed var(--d1)}
+:where(html.xmas-season) .rol-cards3 small{color:var(--d2)}
+:where(html.xmas-season) .rol-text{border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit}
+:where(html.xmas-season) .rol-arcade{border:1px solid rgba(125,224,189,.28);border-radius:16px;background:linear-gradient(145deg,#142622,#1e3630);color:#f5faf9}
+:where(html.xmas-season) .rol-arcade-head p,:where(html.xmas-season) .rol-arcade-help{color:#bed3ce}
+:where(html.xmas-season) .rol-arcade-canvas{border-radius:12px;background:#142622}
+:where(html.xmas-season) .rol-arcade-canvas:focus-visible{outline:3px solid #7de0bd;outline-offset:2px}
+:where(html.xmas-season) .rol-arcade-controls button{border:0;border-radius:999px;background:#7de0bd;color:#162d28}
+:where(html.xmas-season) .rol-rankings{border:1px solid rgba(125,224,189,.22);border-radius:15px;background:rgba(11,26,22,.38)}
+:where(html.xmas-season) .rol-rankings h4,:where(html.xmas-season) .rol-rankings h5{color:var(--d2)}
+:where(html.xmas-season) .rol-rankings li{border-radius:9px;background:rgba(255,255,255,.06)}
+:where(html.xmas-season) .rol-rankings li b{color:var(--d2)}
+:where(html.xmas-season) .rol-arcade-score{border-radius:999px;background:rgba(255,255,255,.1)}
+:where(html.xmas-season) .rol-arcade-canvas{box-shadow:0 8px 24px rgba(0,0,0,.24)}
+/* --- team.css (45 reglas) --- */
+:where(html.xmas-season) .crew-hero h1,:where(html.xmas-season) .crew-hero h2{color:#fff;text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--cyan)}
+:where(html.xmas-season) .crew-hero h1 em,:where(html.xmas-season) .crew-hero h2 em{color:var(--yellow)}
+:where(html.xmas-season) .crew-hero p:last-child{color:#ecfbf5}
+:where(html.xmas-season) .crew-block{border:3px solid #ffffff66;border-radius:28px}
+:where(html.xmas-season) .crew-block-ff{background:radial-gradient(#ffffff26 2px,#0000 2.5px) 0 0/22px 22px,linear-gradient(160deg,#ff3d5355,#ffd23a2e)}
+:where(html.xmas-season) .crew-block-dev{background:linear-gradient(160deg,#16473199,#1e5c4066)}
+:where(html.xmas-season) .crew-block-support{background:repeating-linear-gradient(135deg,#ffffff14 0 14px,#0000 14px 28px),linear-gradient(160deg,#36c9ff33,#7be0b533)}
+:where(html.xmas-season) .block-num{border:3px solid #fff;border-radius:50%;background:var(--yellow);color:#274135;box-shadow:4px 4px 0 var(--pink)}
+:where(html.xmas-season) .block-head h2{color:#fff;text-shadow:3px 3px 0 var(--pink)}
+:where(html.xmas-season) .block-head p{color:#ecfbf5}
+:where(html.xmas-season) .crew-photo{background:var(--tone)}
+:where(html.xmas-season) .crew-funcs li::before{border-radius:50%;background:var(--tone);color:#274135}
+:where(html.xmas-season) .ff-pass{background:#fff;color:#274135;border:3px solid #fff;border-radius:22px;box-shadow:8px 8px 0 var(--tone)}
+:where(html.xmas-season) .ff-top{background:#164731;color:var(--yellow)}
+:where(html.xmas-season) .ff-top b{border-radius:99px;background:var(--pink);color:#fff}
+:where(html.xmas-season) .ff-photo{background:radial-gradient(#ffffff59 2px,#0000 2.5px) 0 0/16px 16px,var(--tone)}
+:where(html.xmas-season) .ff-photo::after{background:linear-gradient(#0000,#164731d9)}
+:where(html.xmas-season) .ff-photo h3{color:#fff;text-shadow:3px 3px 0 var(--pink)}
+:where(html.xmas-season) .ff-body .crew-role{border-radius:999px;background:var(--yellow);color:#274135}
+:where(html.xmas-season) .ff-body .crew-label{color:#73d8ab}
+:where(html.xmas-season) .ff-body .crew-funcs li{color:#465b51}
+:where(html.xmas-season) .ff-code{border-top:3px dashed #d3efe2;color:#96b1a5}
+:where(html.xmas-season) .group-head{border-bottom:3px dashed #ffffff80}
+:where(html.xmas-season) .group-icon{border:3px solid #fff;border-radius:50%;background:var(--yellow)}
+:where(html.xmas-season) .group-head h3{color:#fff;text-shadow:2px 2px 0 var(--pink)}
+:where(html.xmas-season) .group-head p{color:#ecfbf5}
+:where(html.xmas-season) .crew-member{background:#fff;color:#274135;border:3px solid #fff;border-radius:20px;box-shadow:6px 6px 0 var(--tone)}
+:where(html.xmas-season) .crew-strip{background:var(--rainbow);color:#fff;text-shadow:1px 1px 0 #164731}
+:where(html.xmas-season) .crew-strip i{border-radius:99px;background:#164731}
+:where(html.xmas-season) .crew-member .crew-photo{border-bottom:3px solid #fff}
+:where(html.xmas-season) .crew-member h4{color:#359268}
+:where(html.xmas-season) .crew-member .crew-role{border-radius:999px;background:var(--pink);color:#fff}
+:where(html.xmas-season) .crew-member .crew-label{color:#73d8ab}
+:where(html.xmas-season) .crew-member .crew-funcs li{color:#465b51}
+:where(html.xmas-season) .crew-code{color:#96b1a5}
+:where(html.xmas-season) .support-art::before{border-radius:50%;background:var(--pink);border:4px solid #fff;box-shadow:7px 7px 0 var(--yellow)}
+:where(html.xmas-season) .support-art img{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+:where(html.xmas-season) .support-tag{border-radius:999px;background:var(--yellow);color:#274135}
+:where(html.xmas-season) .support-body h3{color:#fff;text-shadow:3px 3px 0 var(--pink)}
+:where(html.xmas-season) .support-bubble{border:3px solid #fff;border-radius:18px;background:#fff;color:#274135;box-shadow:5px 5px 0 var(--cyan)}
+:where(html.xmas-season) .support-bubble::before{background:#fff;border-radius:0 0 0 5px}
+:where(html.xmas-season) .support-body .crew-label{color:var(--yellow)}
+:where(html.xmas-season) .support-body .crew-funcs li{color:#fff}
+@media (max-width:640px){:where(html.xmas-season) .support-bubble::before{border-radius:5px 0 0 0}}
+:where(html.xmas-season) .support-card{--tone:var(--yellow)}
+/* --- rol-escolar.css (58 reglas) --- */
+:where(html.xmas-season) .rol-school button{border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit}
+:where(html.xmas-season) .rol-school button[aria-pressed="true"]{background:#ffc933;border-color:#ffc933;color:#152b21}
+:where(html.xmas-season) .rol-school ol{border-radius:18px;background:#112d20;color:#fff}
+:where(html.xmas-season) .rol-avatar{border-radius:50%;background:#ff3d53}
+:where(html.xmas-season) .rol-bubble{border-radius:18px 18px 18px 4px;background:#2d5543}
+:where(html.xmas-season) .own .rol-bubble{border-radius:18px 18px 4px 18px;background:#429475}
+:where(html.xmas-season) .rol-who{color:#ffd23a}
+:where(html.xmas-season) .rol-school .rol-quote{border:0;border-left:4px solid #29d3e8;border-radius:8px;background:rgba(0,0,0,.25)}
+:where(html.xmas-season) .rol-school .rol-actions button{border:0}
+:where(html.xmas-season) .rol-msg.evento .rol-bubble{background:#ffd23a;color:#241400;border:3px dashed #ff3d53}
+:where(html.xmas-season) .evento .rol-who{color:#7a1420}
+:where(html.xmas-season) .rol-roll b{color:#0d1b15}
+:where(html.xmas-season) .rol-roll.win b{background:#7dffa8}
+:where(html.xmas-season) .rol-roll.fail b{background:#ff9a9a}
+:where(html.xmas-season) .rol-msg.flash .rol-bubble{outline:3px solid #29d3e8}
+:where(html.xmas-season) #rolContext{border-left:4px solid #29d3e8;background:rgba(0,0,0,.25)}
+:where(html.xmas-season) .school-intro{color:#fff}
+:where(html.xmas-season) .school-intro h1 em{color:#ffd23a}
+:where(html.xmas-season) .school-intro a{color:#ffd23a}
+:where(html.xmas-season) .school-intro .si-cta{border-radius:999px;background:#ffd23a;color:#241400}
+:where(html.xmas-season) .si-letter{border-radius:6px;background:#fff3b0;color:#213a2f;box-shadow:8px 8px 0 #ff3d53}
+:where(html.xmas-season) .si-steps li{border-radius:16px;background:rgba(15,43,30,.45)}
+:where(html.xmas-season) .si-steps li::before{color:#29d3e8}
+:where(html.xmas-season) .school-intro .si-map a{border:2px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(15,43,30,.45);color:#fff}
+:where(html.xmas-season) .school-intro .si-map a:hover,:where(html.xmas-season) .school-intro .si-map a:focus-visible{border-color:#ffd23a}
+:where(html.xmas-season) .rol-mission{border-radius:16px;background:#ffd23a;color:#241400;border:3px dashed #ff3d53}
+:where(html.xmas-season) .rol-mission.done{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.4)}
+:where(html.xmas-season) .rol-school details{border-radius:14px;background:rgba(15,43,30,.45)}
+:where(html.xmas-season) .rol-school select{border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:inherit}
+:where(html.xmas-season) .rol-school select option{background:#1e543c;color:#fff}
+:where(html.xmas-season) .rol-school select option:disabled{color:#a3c8b7}
+:where(html.xmas-season) .rol-school input,:where(html.xmas-season) .rol-school textarea{border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:inherit}
+:where(html.xmas-season) #rolRank,:where(html.xmas-season) .si-rank{border-radius:14px;background:rgba(15,43,30,.45)}
+:where(html.xmas-season) #rolRank ol,:where(html.xmas-season) .si-rank ol{background:none}
+:where(html.xmas-season) .rol-dialog{border:0;border-radius:18px;background:#fff3b0;color:#213a2f}
+:where(html.xmas-season) .rol-dialog::backdrop{background:rgba(8,26,18,.7)}
+:where(html.xmas-season) .rol-dialog button{border-radius:999px;border:2px solid currentColor;background:none}
+@media (max-width:600px){:where(html.xmas-season) #rolForm{background:#1e5c40}}
+:where(html.xmas-season) .weekly-missions-nav{border:1px solid rgba(255, 207, 54, .55);background:rgba(255, 207, 54, .12);color:#ffd43b;border-radius:12px}
+:where(html.xmas-season) .weekly-missions-nav:hover{background:rgba(255, 207, 54, .25)}
+:where(html.xmas-season) .weekly-missions-dialog{border:1px solid rgba(255,255,255,.2);border-radius:20px;color:white;background:#235942;box-shadow:0 20px 70px rgba(0,0,0,.5)}
+:where(html.xmas-season) .weekly-missions-dialog::backdrop{background:rgba(7,21,15,.78);backdrop-filter:blur(5px)}
+:where(html.xmas-season) .weekly-missions-header{background:linear-gradient(120deg,#2e6a50,#3e8167)}
+:where(html.xmas-season) .weekly-missions-header span{color:#ffd43b}
+:where(html.xmas-season) .weekly-missions-header h2{color:#ffd43b}
+:where(html.xmas-season) .weekly-missions-header p{color:#e6faf2}
+:where(html.xmas-season) #weeklyMissionsClose{background:transparent;border:0;color:white}
+:where(html.xmas-season) .weekly-mission-card{border:1px solid rgba(255,255,255,.2);border-radius:14px;background:rgba(255,255,255,.07)}
+:where(html.xmas-season) .weekly-mission-title h3{color:#ffe16a}
+:where(html.xmas-season) .weekly-mission-status{color:#ffcf54}
+:where(html.xmas-season) .weekly-mission-card.is-complete{border-color:#55d69b;background:rgba(42,190,125,.12)}
+:where(html.xmas-season) .weekly-mission-card.is-complete .weekly-mission-status{color:#68edac}
+:where(html.xmas-season) .weekly-mission-card p{color:#e8f7f1}
+:where(html.xmas-season) .weekly-mission-card small{color:#ddf4ea}
+:where(html.xmas-season) .weekly-mission-bar{border-radius:20px;background:rgba(255,255,255,.15)}
+:where(html.xmas-season) .weekly-mission-bar span{border-radius:inherit;background:#ffd43b}
+:where(html.xmas-season) .weekly-mission-card.is-complete .weekly-mission-bar span{background:#55d69b}
+:where(html.xmas-season) .weekly-missions-footer{color:#ffe16a;background:rgba(0,0,0,.15)}
+/* --- fnafhs-comunidad.css (145 reglas) --- */
+:where(html.xmas-season) .fc-toolbar button{border:1px solid #ffffff80;background:#ffffff18;color:inherit;border-radius:999px}
+:where(html.xmas-season) .fc-toolbar button:hover{background:#ffffff32}
+:where(html.xmas-season) .fc-toolbar i{border-radius:20px;background:#ff3d53;color:#fff}
+:where(html.xmas-season) .fc-report-link{border:0;background:transparent;color:#ffd23a}
+:where(html.xmas-season) .fc-modal{background:#0c2218d9}
+:where(html.xmas-season) .fc-dialog{background:#286c4d;color:#fff;border:3px solid #ffd23a;border-radius:18px;box-shadow:8px 8px 0 #ff3d53}
+:where(html.xmas-season) .fc-dialog h2{color:#ffd23a}
+:where(html.xmas-season) .fc-close{border:0;background:none;color:#fff}
+:where(html.xmas-season) .fc-field,:where(html.xmas-season) .fc-form label{color:inherit}
+:where(html.xmas-season) .fc-field input,:where(html.xmas-season) .fc-form input,:where(html.xmas-season) .fc-form select,:where(html.xmas-season) .fc-form textarea{border:2px solid #fff;border-radius:9px;background:#fff;color:#1c4432}
+:where(html.xmas-season) .fc-primary,:where(html.xmas-season) .fc-contest button,:where(html.xmas-season) .fc-event button,:where(html.xmas-season) .fc-art-grid button{border:0;border-radius:999px;background:#ff3d53;color:#fff}
+:where(html.xmas-season) .fc-result,:where(html.xmas-season) .fc-notice{border:1px solid #ffffff50;border-radius:10px;background:#ffffff12;color:inherit}
+:where(html.xmas-season) .fc-notice.unread{border-left:4px solid #ffd23a;background:#ffffff24}
+:where(html.xmas-season) .fc-toast{border-radius:12px;background:#164731;color:#fff;border:2px solid #ffd23a;box-shadow:0 8px 28px #0005}
+:where(html.xmas-season) .fc-community{background:linear-gradient(145deg,#1d523a,#348764);color:#fff;border-top:5px solid #29b6e8}
+:where(html.xmas-season) .fc-community-head h2{color:#ffd23a}
+:where(html.xmas-season) .fc-community-head p:last-child{color:#def9ed}
+:where(html.xmas-season) .fc-panel{background:#ffffff12;border:2px solid #ffffff70;border-radius:16px}
+:where(html.xmas-season) .fc-panel h3{color:#ffd23a}
+:where(html.xmas-season) .fc-option{background:#ffffff12;border-radius:8px}
+:where(html.xmas-season) .fc-event{border-bottom:1px solid #ffffff38}
+:where(html.xmas-season) .fc-event time,:where(html.xmas-season) .fc-event small{color:#def9ed}
+:where(html.xmas-season) .fc-contest{border-bottom:1px solid #ffffff38}
+:where(html.xmas-season) .fc-contest p{color:#def9ed}
+:where(html.xmas-season) .fc-contest small{color:#def9ed}
+:where(html.xmas-season) .fc-art-grid img{border-radius:10px;border:2px solid #fff}
+:where(html.xmas-season) .fc-badge{border:1px solid #ffd23a;border-radius:999px;background:#ffd23a18;color:#fff}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] body{background:#f2fcf8 !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .site-header,:where(html.xmas-season) html[data-fnafhs-theme="light"] .account-area{background:#fff !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .topline,:where(html.xmas-season) html[data-fnafhs-theme="light"] .site-footer{background:#e2f5ed !important;color:#2a5341 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .masthead,:where(html.xmas-season) html[data-fnafhs-theme="light"] .school-intro,:where(html.xmas-season) html[data-fnafhs-theme="light"] .school-life-hub,:where(html.xmas-season) html[data-fnafhs-theme="light"] .crew-page,:where(html.xmas-season) html[data-fnafhs-theme="light"] .edition-section,:where(html.xmas-season) html[data-fnafhs-theme="light"] .about-section,:where(html.xmas-season) html[data-fnafhs-theme="light"] .department-section,:where(html.xmas-season) html[data-fnafhs-theme="light"] .departments-section{background:#f2fcf8 !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .news-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] .department-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] .ff-pass,:where(html.xmas-season) html[data-fnafhs-theme="light"] .modal-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] .band-detail-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-dialog{background:#fff !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .news-card p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .department-card p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .about-section>p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .lead{color:#4b6459 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .submit-section,:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-section{background:#e2f6ed !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .paper-form,:where(html.xmas-season) html[data-fnafhs-theme="light"] .pending-card{background:#fff !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-community{background:#e9fbf3 !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-panel{background:#fff !important;color:#1d3b2e !important;border-color:#b1d4c5 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-panel p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-event time,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-event small,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-contest p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-contest small{color:#4b6459 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-dialog{border-color:#73d8ab !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-toolbar button{color:#1d3b2e;border-color:#73d8ab;background:#fff}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .main-nav,:where(html.xmas-season) html[data-fnafhs-theme="light"] .main-nav a,:where(html.xmas-season) html[data-fnafhs-theme="light"] .user-chip{color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .button-quiet{color:#1d3b2e !important;border-color:#73d8ab !important}
+:where(html.xmas-season) .fc-admin-create-grid form{background:#20503a;border:1px solid #6ebd9a;border-radius:12px;color:#fff}
+:where(html.xmas-season) .fc-admin-create-grid h4{color:#ffd23a}
+:where(html.xmas-season) .fc-admin-create-grid label{color:#fff}
+:where(html.xmas-season) .fc-admin-create-grid input,:where(html.xmas-season) .fc-admin-create-grid textarea{border-radius:7px}
+:where(html.xmas-season) .fc-profile-badges{border-top:1px solid #ffffff45}
+:where(html.xmas-season) .fc-profile-badges>b{color:#ffd23a}
+:where(html.xmas-season) .fc-badge-mini{border:1px solid #ffd23a;border-radius:20px;background:#ffd23a18;color:inherit}
+:where(html.xmas-season) .admin-head-tools .button{color:#fff !important;border-color:#ffffff80 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-body{background:#f2fcf8 !important;color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-header{background:#fff !important;color:#1d3b2e !important;border-bottom:2px solid #b1d4c5 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-main,:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-comments{color:#1d3b2e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-gate,:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-article,:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-comments-list{background:#fff !important;color:#1d3b2e !important;border-color:#b1d4c5 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .admin-head-tools .button{color:#1d3b2e !important;border-color:#73d8ab !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community){background:#f2fcf8 !important;color:#1d3b2e !important;border-color:#c3e1d4 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) h1,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) h2,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) h3,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) h4,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) p,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) li,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) label,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) small{color:#2d4c3e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .eyebrow,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .card-meta{color:#55a985 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .news-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .band-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .department-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .profile-preview-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .rol-card,:where(html.xmas-season) html[data-fnafhs-theme="light"] main>section:not(.fc-community) .team-card{background:#fff !important;color:#1d3b2e !important;border-color:#b1d4c5 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-sub{background:#fff !important;color:#1d3b2e !important;border-color:#b1d4c5 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-sub a,:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-parent{color:#1d3b2e !important}
+:where(html.xmas-season) .fc-install-menu{border:0;border-radius:8px;background:#ff3249;color:#fff}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] body{background:#f2f8f5 !important;color:#25362e !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .site-header{background:#fff !important;color:#274638 !important;border-bottom:1px solid #d8e8e1 !important;box-shadow:0 3px 16px #1c423212 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .topline{background:#eaf5f0 !important;color:#4d7161 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-community{background:linear-gradient(145deg,#f2f9f6,#e8f4ef) !important;color:#293d34 !important;border-top-color:#96c8b3 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-community-head h2,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-panel h3{color:#498f71 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-community-head p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-panel p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-event time,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-event small,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-contest p,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-contest small{color:#5a6b64 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-panel{background:#fff !important;color:#293d34 !important;border:1px solid #d0e4db !important;box-shadow:0 5px 18px #284a3c0d !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-option,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-result,:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-notice{background:#f4faf7 !important;color:#293d34 !important;border-color:#d8e8e1 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-dialog{background:#fff !important;color:#293d34 !important;border:2px solid #96c8b3 !important;box-shadow:0 18px 50px #18362a30 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-close{color:#3a5f4f !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-toolbar button{background:#f4faf7 !important;color:#3a5f4f !important;border:1px solid #bed9ce !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-toolbar button:hover{background:#e9f5f0 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-install-menu{background:#4f9e7c !important;color:#fff !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-sub{background:#fff !important;color:#293d34 !important;border:1px solid #d8e8e1 !important;box-shadow:0 12px 30px #1a362a20 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-sub a,:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-parent{color:#293d34 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .nav-sub a:hover{background:#ebf6f1 !important;color:#498f71 !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .button-quiet{color:#3a5f4f !important;border-color:#adccbf !important}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .site-footer{background:#e4efea !important;color:#41584e !important}
+:where(html.xmas-season) .fc-events-page .fc-event{border:1px solid #ffffff35;border-radius:13px;background:#ffffff0b}
+:where(html.xmas-season) .fc-events-page .fc-event button{border:0;border-radius:20px}
+:where(html.xmas-season) .fc-events-back{border:1px solid #ffffff55;border-radius:25px;color:inherit}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-events-page{background:linear-gradient(145deg, #f2f9f6, #e8f4ef);color:#293d34}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-events-page .fc-panel{background:#fff;border-color:#d0e4db;color:#293d34}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-events-page .fc-event{background:#f4faf7;border-color:#d8e8e1}
+:where(html.xmas-season) html[data-fnafhs-theme="light"] .fc-events-page .fc-event button{background:#549f7f;color:#fff}
+:where(html.xmas-season) .fc-community{background:radial-gradient(ellipse at 15% 0%,#44957255,transparent 45%),linear-gradient(145deg,#1a4532,#2c7255 65%,#1d533c);color:#fff}
+:where(html.xmas-season) .fc-community-head h2{color:#ffd33d}
+:where(html.xmas-season) .fc-panel{border:1px solid #ffffff55;border-radius:18px;background:#ffffff12;box-shadow:0 12px 35px #0b251a35}
+:where(html.xmas-season) .fc-panel h3{color:#ffd33d}
+:where(html.xmas-season) .fc-panel-intro{color:#eee}
+:where(html.xmas-season) .fc-art-card{border:1px solid #ffffff38;border-radius:14px;background:#132f22}
+:where(html.xmas-season) .fc-art-card>a{background:#0c1e16}
+:where(html.xmas-season) .fc-art-card p{color:#e2f1ea}
+:where(html.xmas-season) .fc-art-card small{color:#d0f6e5}
+:where(html.xmas-season) .fc-contest{border-bottom:1px solid #ffffff25}
+:where(html.xmas-season) .fc-contest:last-child{border-bottom:0}
+:where(html.xmas-season) .fc-contest p{color:#e2f2eb}
+:where(html.xmas-season) .fc-contest-status{color:#a8f0c2}
+:where(html.xmas-season) .fc-badge{border-radius:999px;background:#ffd33d1c;border:1px solid #ffd33d88;color:#ffe58a}
+:where(html.xmas-season) .fc-primary{border:0;border-radius:10px;background:#ffd33d;color:#1d533c}
+:where(html.xmas-season) .fc-primary:hover{filter:brightness(1.08)}
+:where(html.xmas-season) .public-profile-card{background:linear-gradient(150deg,#28694c,#32795a) !important;color:#fff !important;border:3px solid #ffd23a !important;border-radius:20px !important;box-shadow:8px 8px 0 #ff3d53,0 24px 90px #0009 !important}
+:where(html.xmas-season) .public-profile-card h2{color:#ffd23a !important}
+:where(html.xmas-season) .public-profile-card p{color:#e9fbf3 !important}
+:where(html.xmas-season) .public-profile-card .public-profile-avatar{border:4px solid #ffd23a !important;background:#fff !important}
+:where(html.xmas-season) .public-profile-kicker{color:#ffd23a !important}
+:where(html.xmas-season) .public-profile-handle{color:#fff !important}
+:where(html.xmas-season) .public-profile-facts{background:#ffffff12;border:1px solid #ffffff35;border-radius:12px;color:#edfcf5}
+:where(html.xmas-season) .public-profile-stats span{border-radius:10px;background:#ffffff12;border:1px solid #ffffff30}
+:where(html.xmas-season) .public-profile-stats b{color:#ffd23a}
+:where(html.xmas-season) .public-profile-stats small{color:#e9fbf3}
+:where(html.xmas-season) .public-profile-badges-button{border:0;border-radius:999px;background:#ffd23a;color:#20533d}
+:where(html.xmas-season) .public-profile-links a{border-color:#ffffff60 !important;color:#ffd23a !important;border-radius:8px}
+:where(html.xmas-season) .public-profile-no-links{color:#e2f9ef}
+:where(html.xmas-season) .fc-badge-intro{color:#e9fbf3}
+:where(html.xmas-season) .fc-badge-card{border-radius:12px;border:1px solid #ffffff40;background:#ffffff12}
+:where(html.xmas-season) .fc-badge-card.locked{filter:saturate(.45)}
+:where(html.xmas-season) .fc-badge-icon{border-radius:50%;background:#ffd23a22;border:2px solid #ffd23a}
+:where(html.xmas-season) .fc-badge-card b{color:#ffd23a}
+:where(html.xmas-season) .fc-badge-card small{color:#e2f9ef}
+:where(html.xmas-season) .fc-badge-foot{color:#e2f9ef}
+:where(html.xmas-season) .public-profile-card{background:linear-gradient(150deg,#28694c,#32795a) !important;color:#fff !important;border:3px solid #ffd23a !important;border-radius:20px !important;box-shadow:8px 8px 0 #ff3d53,0 24px 90px #0009 !important}
+:where(html.xmas-season) .public-profile-card h2{color:#ffd23a !important}
+:where(html.xmas-season) .public-profile-card p{color:#e9fbf3 !important}
+:where(html.xmas-season) .public-profile-card .public-profile-avatar{border:4px solid #ffd23a !important;background:#fff !important}
+:where(html.xmas-season) .public-profile-kicker{color:#ffd23a !important}
+:where(html.xmas-season) .public-profile-handle{color:#fff !important}
+:where(html.xmas-season) .public-profile-facts{background:#ffffff12;border:1px solid #ffffff35;border-radius:12px;color:#edfcf5}
+:where(html.xmas-season) .public-profile-stats span{border-radius:10px;background:#ffffff12;border:1px solid #ffffff30}
+:where(html.xmas-season) .public-profile-stats b{color:#ffd23a}
+:where(html.xmas-season) .public-profile-stats small{color:#e9fbf3}
+:where(html.xmas-season) .public-profile-badges-button{border:0;border-radius:999px;background:#ffd23a;color:#20533d}
+:where(html.xmas-season) .public-profile-links a{border-color:#ffffff60 !important;color:#ffd23a !important;border-radius:8px}
+:where(html.xmas-season) .public-profile-no-links{color:#e2f9ef}
+:where(html.xmas-season) .fc-badge-intro{color:#e9fbf3}
+:where(html.xmas-season) .fc-badge-card{border-radius:12px;border:1px solid #ffffff40;background:#ffffff12}
+:where(html.xmas-season) .fc-badge-card.locked{filter:saturate(.45)}
+:where(html.xmas-season) .fc-badge-icon{border-radius:50%;background:#ffd23a22;border:2px solid #ffd23a}
+:where(html.xmas-season) .fc-badge-card b{color:#ffd23a}
+:where(html.xmas-season) .fc-badge-card small{color:#e2f9ef}
+:where(html.xmas-season) .fc-badge-foot{color:#e2f9ef}
+:where(html.xmas-season) .public-profile-card .modal-close{color:#fff !important}
+:where(html.xmas-season) .public-profile-card .modal-close:hover{color:#ffd23a !important}
+/* --- fnsn-campus.css (30 reglas) --- */
+:where(html.xmas-season) .fnsn-feature-hero h2 em{color:#9eedca}
+:where(html.xmas-season) .fnsn-panel{border:1px solid rgba(158,237,202,.24);border-radius:20px;background:rgba(18,38,29,.72);box-shadow:0 16px 45px rgba(0,0,0,.16)}
+:where(html.xmas-season) .fnsn-form input,:where(html.xmas-season) .fnsn-form textarea,:where(html.xmas-season) .fnsn-form select,:where(html.xmas-season) .fnsn-toolbar input,:where(html.xmas-season) .fnsn-panel select{border:1px solid rgba(158,237,202,.35);border-radius:10px;background:rgba(255,255,255,.07);color:inherit}
+:where(html.xmas-season) .fnsn-form select option,:where(html.xmas-season) .fnsn-panel select option{color:#15221c}
+:where(html.xmas-season) .fnsn-item{border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.045)}
+:where(html.xmas-season) .fnsn-actions button,:where(html.xmas-season) .fnsn-map button,:where(html.xmas-season) .fnsn-quiz-option{border:1px solid rgba(158,237,202,.35);border-radius:10px;background:rgba(158,237,202,.1);color:inherit}
+:where(html.xmas-season) .fnsn-student-card,:where(html.xmas-season) .fnsn-character-card{border:1px solid rgba(255,255,255,.12);border-radius:15px;background:rgba(255,255,255,.055)}
+:where(html.xmas-season) .fnsn-student-card{color:inherit}
+:where(html.xmas-season) .fnsn-student-card img{background:rgba(255,255,255,.06)}
+:where(html.xmas-season) .fnsn-character-card img{background:rgba(0,0,0,.15)}
+:where(html.xmas-season) .fnsn-rarity{border-radius:20px;background:rgba(255,255,255,.1)}
+:where(html.xmas-season) .fnsn-rarity.legendario{background:#a77b25}
+:where(html.xmas-season) .fnsn-rarity.epico{background:#509e7e}
+:where(html.xmas-season) .fnsn-rarity.raro{background:#3b927d}
+:where(html.xmas-season) .fnsn-rarity.especial{background:#277b6e}
+:where(html.xmas-season) .fnsn-rarity.comun{background:#62636c}
+:where(html.xmas-season) .fnsn-winner{border-radius:15px;background:rgba(255,205,85,.08);border:1px solid rgba(255,205,85,.25)}
+:where(html.xmas-season) .fnsn-quiz-question{border-bottom:1px solid rgba(255,255,255,.1)}
+:where(html.xmas-season) .fnsn-quiz-option[aria-pressed=true]{background:rgba(158,237,202,.35);border-color:#b3f1d6}
+:where(html.xmas-season) .fnsn-map-info{border-radius:12px;background:rgba(158,237,202,.09)}
+:where(html.xmas-season) .fnsn-profile-extra{border:1px solid rgba(158,237,202,.25);border-radius:14px;background:rgba(18,38,29,.5)}
+:where(html.xmas-season) .fnsn-profile-extra input,:where(html.xmas-season) .fnsn-profile-extra select{border-radius:9px;border:1px solid rgba(158,237,202,.35);background:rgba(255,255,255,.07);color:inherit}
+:where(html.xmas-season) .fnsn-xp{border-radius:12px;background:rgba(158,237,202,.12)}
+:where(html.xmas-season) .fnsn-xp-track{border-radius:10px;background:rgba(255,255,255,.13)}
+:where(html.xmas-season) .fnsn-xp-track span{background:linear-gradient(90deg,#77c4a2,#f4c95d)}
+:where(html.xmas-season) .fnsn-modal-backdrop{background:rgba(4,11,8,.78);backdrop-filter:blur(5px)}
+:where(html.xmas-season) .fnsn-modal-card{border:1px solid rgba(158,237,202,.4);border-radius:18px;background:#172b22;box-shadow:0 25px 80px rgba(0,0,0,.5)}
+:where(html.xmas-season) .fnsn-modal-card>img{border-radius:12px}
+:where(html.xmas-season) .fnsn-modal-close{border:0;background:transparent;color:inherit}
+:where(html.xmas-season) .fnsn-ficha-form input,:where(html.xmas-season) .fnsn-ficha-form select,:where(html.xmas-season) .fnsn-ficha-form textarea{border-radius:9px;border:1px solid rgba(158,237,202,.35);background:rgba(255,255,255,.07);color:inherit}

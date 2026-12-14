@@ -1,0 +1,129 @@
+/* ═══════════════════════════════════════════════════════════════
+   FNAFHS · TEMA NAVIDEÑO (solo del 1 al 24 de diciembre)
+   Lo carga navidad-tema.js únicamente en esas fechas.
+   Va DESPUÉS de navidad-colores.css (recoloreo automático).
+   ═══════════════════════════════════════════════════════════════ */
+html.xmas-season{
+  --xm-red:#d7263d; --xm-red2:#ff4d62; --xm-pine:#0b2a1d; --xm-pine2:#12402b; --xm-pine3:#1d6a46;
+  --xm-gold:#ffd23a; --xm-cream:#fff6e0; --xm-ice:#bfe6ff;
+  --yellow:var(--xm-gold); --pink:var(--xm-red); --orange:var(--xm-red2); --cyan:var(--xm-ice);
+  --navy:#0a2418; --paper:#12402b; --dark:#0a2418; --line:#4e9a74;
+  --xm-candy:repeating-linear-gradient(135deg,#d7263d 0 12px,#fff6e0 12px 24px);
+}
+
+/* ── Fondo: noche de invierno con estrellitas y nieve en el suelo ── */
+html.xmas-season body{
+  background:
+    radial-gradient(1.6px 1.6px at 12% 8%,#fff9 50%,#0000 52%) 0 0/230px 210px,
+    radial-gradient(1.2px 1.2px at 64% 42%,#fff8 50%,#0000 52%) 0 0/170px 190px,
+    radial-gradient(ellipse 120% 60% at 50% 0,#1d6a4655,transparent 70%),
+    linear-gradient(180deg,#06170f 0%,#0b2a1d 42%,#12402b 78%,#3b1018 100%) fixed;
+  color:var(--xm-cream);
+}
+html.xmas-season ::selection{background:var(--xm-red);color:#fff}
+
+/* ── Nieve que cae (canvas creado por navidad-tema.js) ── */
+.xmas-snow{position:fixed;inset:0;width:100%;height:100%;z-index:60;pointer-events:none}
+
+/* ── Franja superior ── */
+html.xmas-season .topline{background:var(--xm-red);color:#fff;text-shadow:0 1px 0 #0004;letter-spacing:2px;
+  background-image:linear-gradient(90deg,#0000 0,#ffffff1a 50%,#0000 100%);background-size:240px 100%;animation:xmShine 7s linear infinite}
+@keyframes xmShine{from{background-position:-240px 0}to{background-position:calc(100% + 240px) 0}}
+
+/* ── Encabezado: bastón de caramelo + luces ── */
+html.xmas-season .site-header{background:linear-gradient(180deg,#0e3223,#0a2418);border-bottom:0;border-image:none;position:sticky;
+  box-shadow:0 6px 18px #0007}
+html.xmas-season .site-header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:8px;background:var(--xm-candy);box-shadow:0 2px 0 #0005;pointer-events:none}
+html.xmas-season .main-nav a:hover,html.xmas-season .main-nav a.on{color:var(--xm-gold);border-color:var(--xm-gold)}
+html.xmas-season .christmas-nav-link{background:linear-gradient(#e0323f,#a8121f)!important;color:#fff!important;border-radius:99px;padding:6px 14px!important;box-shadow:0 0 0 2px var(--xm-gold),0 0 16px #ff4d6288;animation:xmPulse 2.2s ease-in-out infinite}
+@keyframes xmPulse{50%{box-shadow:0 0 0 2px var(--xm-gold),0 0 26px #ff4d62}}
+
+.xmas-lights{position:relative;z-index:25;height:34px;margin-top:-2px;overflow:hidden;pointer-events:none}
+.xmas-lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-14px;height:30px;border-bottom:2px solid #0b0b0b;border-radius:0 0 50% 50%/0 0 100% 100%;opacity:.9}
+.xmas-lights i{position:absolute;top:0;width:11px;height:16px;margin-left:-5px;border-radius:50% 50% 55% 55%/35% 35% 65% 65%;background:var(--c);
+  box-shadow:0 0 10px 2px var(--c),0 0 22px var(--c);animation:xmBlink 1.6s ease-in-out infinite alternate;animation-delay:var(--d)}
+.xmas-lights i::before{content:"";position:absolute;left:3px;top:-5px;width:5px;height:6px;background:#2b2b2b;border-radius:1px}
+@keyframes xmBlink{from{opacity:.35;filter:saturate(.7)}to{opacity:1;filter:saturate(1.3)}}
+
+/* ── BANNER (espacio reservado) ── */
+.xmas-banner{position:relative;max-width:1240px;margin:22px auto 0;padding:0 clamp(12px,3vw,28px)}
+.xmas-banner-frame{position:relative;width:100%;aspect-ratio:16/5;min-height:170px;max-height:430px;overflow:hidden;border-radius:22px;
+  background:linear-gradient(180deg,#0f3a28,#0a2418);border:4px solid var(--xm-cream);
+  box-shadow:0 0 0 4px var(--xm-red),0 0 0 7px var(--xm-gold),0 22px 50px #000a}
+.xmas-banner-frame img.xmas-banner-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:none}
+.xmas-banner.has-img img.xmas-banner-img{display:block}
+.xmas-banner.has-img .xmas-banner-fallback{display:none}
+.xmas-banner-link{position:absolute;inset:0;z-index:3}
+/* Mientras no haya imagen: mensaje festivo con cuenta atrás */
+.xmas-banner-fallback{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:14px 18px;
+  background:
+    radial-gradient(ellipse 60% 90% at 50% 120%,#ffffffee 0 30%,transparent 31%),
+    radial-gradient(1.6px 1.6px at 15% 25%,#fff 50%,#0000 52%) 0 0/120px 90px,
+    radial-gradient(ellipse at 50% 0,#2c8f63aa,transparent 70%),
+    linear-gradient(180deg,#0b2a1d,#14503a)}
+.xmas-banner-fallback small{font:800 clamp(10px,1.6vw,14px) var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--xm-gold)}
+.xmas-banner-fallback b{font:400 clamp(30px,6.2vw,76px)/1 Bangers,var(--serif);letter-spacing:3px;color:#fff;-webkit-text-stroke:2px #0a2418;text-shadow:4px 4px 0 var(--xm-red),7px 7px 0 #0a2418}
+.xmas-banner-fallback em{font:700 clamp(12px,1.9vw,19px) var(--sans);font-style:normal;color:var(--xm-cream)}
+.xmas-count{display:inline-flex;align-items:center;gap:.5em;justify-self:center;margin-top:4px;padding:.35em 1.1em;border-radius:99px;background:linear-gradient(#e0323f,#a8121f);color:#fff;font:800 clamp(11px,1.7vw,15px) var(--sans);letter-spacing:.04em;box-shadow:0 0 0 2px var(--xm-gold)}
+.xmas-banner-fallback::before,.xmas-banner-fallback::after{content:"🎄";position:absolute;bottom:6%;font-size:clamp(34px,7vw,92px);filter:drop-shadow(0 4px 6px #0008)}
+.xmas-banner-fallback::before{left:5%}.xmas-banner-fallback::after{right:5%;content:"🎁"}
+.xmas-banner-note{display:none}
+
+/* ── Portada ── */
+html.xmas-season .masthead{border:0;border-image:none;position:relative}
+html.xmas-season .masthead::before{background:
+  linear-gradient(105deg,#0000 28%,#ffffff12 28% 34%,#0000 34%),linear-gradient(75deg,#0000 66%,#ffffff12 66% 72%,#0000 72%)}
+html.xmas-season .masthead::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;pointer-events:none;
+  background:radial-gradient(circle 14px at 14px 100%,#fff 96%,#0000) 0 0/28px 26px repeat-x,radial-gradient(circle 9px at 28px 100%,#e6f2ff 96%,#0000) 0 6px/28px 20px repeat-x}
+html.xmas-season .masthead-title{color:#fff;-webkit-text-stroke:2px #0a2418;text-shadow:5px 5px 0 var(--xm-red),9px 9px 0 #0a2418}
+html.xmas-season .masthead-title em{color:var(--xm-gold)}
+html.xmas-season .masthead-bottom{border-top:2px dashed #ffffff55}
+html.xmas-season .doodle{color:var(--xm-cream);text-shadow:0 0 12px #fff8;animation:xmFloat 5s ease-in-out infinite alternate}
+html.xmas-season .doodle:nth-of-type(2n){animation-delay:-2s;color:var(--xm-gold)}
+html.xmas-season .doodle:nth-of-type(3n){color:#ff8a98}
+@keyframes xmFloat{from{translate:0 -4px}to{translate:0 8px}}
+
+/* ── Tarjetas, botones, avisos ── */
+html.xmas-season .news-card{background:linear-gradient(#17543a,#0e3a28);border:3px solid var(--xm-cream);box-shadow:6px 6px 0 var(--xm-red)}
+html.xmas-season .news-card:nth-child(3n+2){box-shadow:6px 6px 0 var(--xm-gold)}
+html.xmas-season .news-card:nth-child(3n){box-shadow:6px 6px 0 var(--xm-ice)}
+html.xmas-season .button-primary{background:linear-gradient(#e0323f,#b01624);box-shadow:0 4px 0 #6f0c17;color:#fff}
+html.xmas-season .button-primary:hover{background:linear-gradient(#ff5468,#d7263d)}
+html.xmas-season .button-quiet{border-color:var(--xm-cream)}
+html.xmas-season .editor-note{background:var(--xm-cream);color:#3a1a14;box-shadow:8px 9px 0 var(--xm-red)}
+html.xmas-season .eyebrow,html.xmas-season .card-meta{color:var(--xm-gold)}
+html.xmas-season .site-footer{border-top:8px solid transparent;border-image:var(--xm-candy) 8;background:#071a11}
+html.xmas-season :focus-visible{outline-color:var(--xm-gold)}
+
+/* ── Más blanco y colores navideños: todo lo que antes era de color "por equipo" ahora rota rojo · verde · dorado · blanco ── */
+html.xmas-season .team-card,html.xmas-season .crew-member,html.xmas-season .roster-item{--xc:var(--xm-red)}
+html.xmas-season :is(.team-card,.crew-member,.roster-item):nth-child(4n+2){--xc:#2fae70}
+html.xmas-season :is(.team-card,.crew-member,.roster-item):nth-child(4n+3){--xc:var(--xm-gold)}
+html.xmas-season :is(.team-card,.crew-member,.roster-item):nth-child(4n){--xc:#fff}
+html.xmas-season .team-card{box-shadow:8px 8px 0 var(--xc)}
+html.xmas-season .crew-member{box-shadow:6px 6px 0 var(--xc)}
+html.xmas-season .roster-item{box-shadow:5px 5px 0 var(--xc)}
+html.xmas-season .crew-photo{background:var(--xm-cream)}
+html.xmas-season .team-card-count,html.xmas-season .team-count{background:var(--xm-red);color:#fff;border-color:#fff}
+html.xmas-season .team-card-count *,html.xmas-season .team-count *{color:#fff}
+html.xmas-season .profile-preview-card{box-shadow:7px 8px 0 var(--xm-red)}
+html.xmas-season .profile-avatar{box-shadow:0 0 0 4px var(--xm-red),0 0 0 8px #fff}
+html.xmas-season .student-qr{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--xm-red)}
+/* Nieve acumulada en las tarjetas y títulos de sección */
+html.xmas-season .news-card::before,html.xmas-season .team-card::before{content:"";position:absolute;left:8px;right:8px;top:-7px;height:14px;border-radius:12px 12px 8px 8px;background:#fff;box-shadow:0 2px 0 #cfe6ff;z-index:2;pointer-events:none}
+html.xmas-season .editor-note,html.xmas-season .si-letter{background:#fff;color:#3a1a14}
+html.xmas-season .si-letter{box-shadow:8px 8px 0 var(--xm-red)}
+html.xmas-season .masthead-title{-webkit-text-stroke-color:#0a2418}
+
+/* ── Móvil ── */
+@media(max-width:720px){
+  .xmas-banner{margin-top:14px;padding:0 10px}
+  .xmas-banner-frame{aspect-ratio:16/9;min-height:150px;border-radius:16px;border-width:3px}
+  .xmas-lights{height:26px}
+  html.xmas-season .topline{letter-spacing:.8px;white-space:nowrap;overflow:hidden}
+  html.xmas-season .masthead-title{text-shadow:3px 3px 0 var(--xm-red),5px 5px 0 #0a2418}
+}
+@media(prefers-reduced-motion:reduce){
+  html.xmas-season .topline,.xmas-lights i,html.xmas-season .doodle,html.xmas-season .christmas-nav-link{animation:none}
+  .xmas-snow{display:none}
+}

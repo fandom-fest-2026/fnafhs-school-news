@@ -1,0 +1,55 @@
+/* Juegos de rol por departamento (usa --d1/--d2 de cada departamento) */
+.rol-wrap{display:grid;gap:1rem}
+.rol-head{display:flex;gap:.9rem;align-items:center}.rol-head h3{margin:0;color:var(--d2)}.rol-head p{margin:.2rem 0 0;opacity:.85;line-height:1.5}
+.rol-icon{font-size:2.4rem}
+.rol-label{margin:.2rem 0;font-weight:800;color:var(--d2)}
+.rol-roles,.rol-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.7rem}
+.rol-role,.rol-pal{display:grid;gap:.3rem;text-align:left;padding:.9rem;border-radius:14px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:inherit;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
+.rol-role:hover,.rol-pal:hover,.rol-pal.on{transform:translateY(-2px);border-color:var(--d1)}.rol-role small{opacity:.8}
+.rol-pal span{display:flex;gap:4px}.rol-pal i{flex:1;height:26px;border-radius:6px}
+.rol-sheet{display:grid;gap:.4rem;padding:.9rem 1rem;border-radius:14px;background:rgba(255,255,255,.07);border-left:4px solid var(--d1)}
+.rol-sheet div:first-child{display:grid}.rol-sheet small{opacity:.75}.rol-sheet span{color:var(--d2);font-weight:700}
+.rol-meter{display:grid;grid-template-columns:110px 1fr 34px;gap:.6rem;align-items:center;font-size:.85rem}
+.rol-meter i{height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}.rol-meter b{display:block;height:100%;background:var(--d1);transition:width .3s}
+.rol-meters{font-weight:700}
+.rol-choices{display:flex;flex-wrap:wrap;gap:.5rem}
+.rol-btn{padding:.55rem 1rem;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.rol-btn:hover,.rol-btn.on{background:var(--d1);border-color:var(--d1);color:#10091f}
+.rol-card{padding:1rem 1.2rem;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);display:grid;gap:.6rem}
+.rol-card h4{margin:0;font-size:1.2rem}.rol-card p{margin:0;line-height:1.6}.rol-card small{opacity:.7}
+.rol-note{margin:0;padding:.6rem .8rem;border-radius:10px;background:rgba(255,255,255,.1)}
+.rol-term{display:grid;gap:2px;padding:.8rem;border-radius:12px;background:#07110c;font-family:"DM Mono",monospace}
+.rol-line{display:flex;gap:.8rem;text-align:left;padding:.3rem .5rem;border:0;border-radius:6px;background:transparent;color:#9dffb5;cursor:pointer;font:inherit}
+.rol-line:hover{background:rgba(157,255,181,.16)}.rol-line.is-cleared{opacity:.35}.rol-line span{opacity:.5;width:1.5rem}
+.rol-log{margin:0;padding-left:1.1rem;display:grid;gap:.3rem}
+.rol-score{display:flex;align-items:center;justify-content:center;gap:1.4rem;font-weight:800}.rol-score span{display:grid;text-align:center}.rol-score b{font-size:2.4rem;color:var(--d2)}
+.rol-cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.6rem}
+.rol-cards3 div{padding:.8rem;border-radius:12px;background:rgba(255,255,255,.08);border:1px dashed var(--d1)}.rol-cards3 small{display:block;color:var(--d2);font-weight:800}
+.rol-text{width:100%;padding:.8rem;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.25);color:inherit;font:inherit}
+.rol-story{white-space:pre-wrap}
+@media(max-width:560px){.rol-meter{grid-template-columns:80px 1fr 30px}}
+
+
+/* Arcade ligero: canvas de tamaño fijo, sin dependencias externas */
+.rol-arcade{margin:18px 0;padding:16px;border:1px solid rgba(125,224,189,.28);border-radius:16px;background:linear-gradient(145deg,#101a2a,#19283b);color:#f4f7fb}
+.rol-arcade-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.rol-arcade-head h4{margin:0 0 4px}.rol-arcade-head p,.rol-arcade-help{margin:0;color:#b9c9d8;font-size:.88rem}
+.rol-arcade-canvas{display:block;width:100%;max-width:600px;height:auto;aspect-ratio:3/2;margin:0 auto;border-radius:12px;background:#101a2a;touch-action:none;cursor:pointer;user-select:none}
+.rol-arcade-canvas:focus-visible{outline:3px solid #7de0bd;outline-offset:2px}
+.rol-arcade-controls{display:flex;justify-content:center;gap:10px;margin-top:12px}
+.rol-arcade-controls button{border:0;border-radius:999px;padding:10px 22px;background:#7de0bd;color:#102033;font-weight:800;cursor:pointer}
+.rol-arcade-controls button:disabled{opacity:.55;cursor:not-allowed}
+.rol-arcade-help{text-align:center;margin-top:9px}
+@media(prefers-reduced-motion:reduce){.rol-arcade *{animation:none!important;transition:none!important}}
+
+/* Tablas de récords y ranking global */
+.rol-rankings{display:grid;gap:12px;padding:14px;border:1px solid rgba(125,224,189,.22);border-radius:15px;background:rgba(8,17,29,.38)}
+.rol-rankings h4,.rol-rankings h5{margin:0;color:var(--d2)}
+.rol-rankings [data-game-ranking],.rol-rankings [data-faction-ranking]{display:grid;gap:7px}
+.rol-rankings ol{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.rol-rankings li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px;border-radius:9px;background:rgba(255,255,255,.06)}
+.rol-rankings li span{min-width:0}.rol-rankings li small{display:inline-block;margin-left:6px;opacity:.65}.rol-rankings li b{white-space:nowrap;color:var(--d2)}
+.rol-ranking-loading{margin:0;opacity:.7;font-size:.9rem}
+.rol-arcade-score{align-self:center;margin-right:auto;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-weight:800;font-variant-numeric:tabular-nums}
+.rol-arcade{overflow:hidden}.rol-arcade-canvas{box-shadow:0 8px 24px rgba(0,0,0,.24)}
+@media(max-width:560px){.rol-arcade-head{align-items:flex-start}.rol-rankings li{font-size:.9rem}}

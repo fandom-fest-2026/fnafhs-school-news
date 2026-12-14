@@ -1,0 +1,90 @@
+/* Temas por sección (solo en temporada navideña) */
+.sec-hero{display:none}
+.xmas-season #hemeroteca .sec-hero{display:block;position:relative;overflow:hidden;margin:0 0 24px;padding:28px clamp(18px,4vw,42px);min-height:160px;border-radius:22px;border:4px var(--line-s,solid) var(--a);background:var(--bg);color:var(--t);box-shadow:8px 8px 0 var(--b)}
+.xmas-season #hemeroteca .sec-hero h2{margin:0;max-width:75%;font:400 clamp(30px,5vw,56px)/1.05 Bangers,Impact,sans-serif;letter-spacing:2px;color:var(--t)}
+.xmas-season #hemeroteca .sec-hero p{margin:8px 0 0;max-width:70%;font-weight:700;color:var(--t)}
+.sec-hero div{position:absolute;right:20px;top:50%;translate:0 -50%;display:flex;gap:6px;font-size:clamp(26px,5vw,52px)}
+.sec-hero i{font-style:normal;transform:rotate(-10deg)}
+.sec-hero i:nth-child(2){transform:translateY(-18px) rotate(8deg)}
+.sec-hero img{position:absolute;right:0;bottom:0;height:100%;max-width:40%;object-fit:contain}
+.sec-hero.has-art div{display:none}
+@media(max-width:600px){.xmas-season #hemeroteca .sec-hero h2,.xmas-season #hemeroteca .sec-hero p{max-width:100%}.sec-hero div{position:static;translate:none;margin-top:18px}.sec-hero img{display:none}.sec-hero.has-art div{display:flex}}
+
+/* Tarjetas de cada sección */
+.xmas-season #hemeroteca .news-card{position:relative;border:3px var(--line-s,solid) var(--a)!important;border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--b)}
+.xmas-season #hemeroteca .news-card::after{content:var(--icon);position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#fff;border:3px solid var(--a);font-size:20px}
+
+/* a = borde · b = sombra · t = texto · bg = fondo de la portada */
+.xmas-season #hemeroteca[data-sec="todas"]{--a:#ffd23a;--b:#b3213b;--t:#fff;--bg:repeating-linear-gradient(90deg,#1f6b4a 0 56px,#185539 56px 60px)}
+.xmas-season #hemeroteca[data-sec="noticia"]{--a:#b3213b;--b:#14372a;--t:#2a1b16;--bg:repeating-linear-gradient(#fff8e8 0 23px,#e6d9bd 23px 24px)}
+.xmas-season #hemeroteca[data-sec="rumor"]{--a:#c9a2ff;--b:#1a0d33;--t:#fff;--line-s:dashed;--bg:radial-gradient(circle at 85% 20%,#7b4fc4,#2c1757 60%)}
+.xmas-season #hemeroteca[data-sec="entrevista"]{--a:#ffc46b;--b:#5a1f14;--t:#fff3dc;--bg:radial-gradient(ellipse at 50% 120%,#d9641e,#6b2a18 55%,#3a1710)}
+.xmas-season #hemeroteca[data-sec="evento"]{--a:#ffe27a;--b:#8a5bf0;--t:#fff;--bg:radial-gradient(#ffe27a 2px,transparent 3px) 0 0/34px 34px,linear-gradient(#16204f,#2a1f6e)}
+.xmas-season #hemeroteca[data-sec="aviso"]{--a:#a86b36;--b:#5c3718;--t:#f4fff6;--bg:#204c3a}
+.xmas-season #hemeroteca[data-sec="carta"]{--a:#d6283a;--b:#2467b3;--t:#3b241c;--line-s:dashed;--bg:#fdf1d8}
+.xmas-season #hemeroteca[data-sec="batalla"]{--a:#ffd23a;--b:#0d0a1f;--t:#fff;--bg:linear-gradient(110deg,#c4203f 0 49%,#ffd23a 49% 51%,#1f5fc4 51%)}
+.xmas-season #hemeroteca[data-sec="ship"]{--a:#ff5c93;--b:#1f7a4d;--t:#7a0f38;--bg:radial-gradient(#ff8fb655 6px,transparent 7px) 0 0/42px 42px,linear-gradient(#fff0f5,#ffd1e0)}
+.xmas-season #hemeroteca[data-sec="batalla"] .sec-hero h2,.xmas-season #hemeroteca[data-sec="batalla"] .sec-hero p{text-shadow:2px 2px 0 #0d0a1f}
+
+/* Menú: los submenús SOLO se abren al hacer clic */
+.main-nav .nav-group:not(.open)>.nav-sub{display:none!important}
+.main-nav .nav-group:not(.open):hover .caret{transform:none!important}
+
+/* ===== Diseño completo y distinto de cada sección ===== */
+.xmas-season #hemeroteca[data-sec]{background:var(--page)!important;color:var(--ink-s)!important}
+.xmas-season #hemeroteca[data-sec] :is(.section-heading,.feed-toolbar) :is(h2,h3,p,label){color:var(--ink-s)!important}
+.xmas-season #hemeroteca[data-sec] .news-card{background:var(--card,#fff)!important}
+.xmas-season #hemeroteca[data-sec] .news-card :is(h4,p,span,small){color:var(--ct,#24201c)!important}
+
+.xmas-season #hemeroteca[data-sec="todas"]{--page:linear-gradient(#123c2b,#0c281d);--ink-s:#fff}
+
+/* Noticias: periódico, la primera a doble ancho */
+.xmas-season #hemeroteca[data-sec="noticia"]{--page:repeating-linear-gradient(#f3ead6 0 27px,#e8dcc0 27px 28px);--ink-s:#2a1b16;--card:#fffdf6}
+.xmas-season #hemeroteca[data-sec="noticia"] .news-card{border-radius:0;border-width:1px 1px 6px!important;box-shadow:none;font-family:Georgia,serif}
+.xmas-season #hemeroteca[data-sec="noticia"] .news-card h4{font:700 28px/1.15 "Playfair Display",Georgia,serif}
+@media(min-width:900px){.xmas-season #hemeroteca[data-sec="noticia"] .news-card:first-child{grid-column:span 2}}
+
+/* Rumores: globos de chisme en un pasillo nocturno */
+.xmas-season #hemeroteca[data-sec="rumor"]{--page:radial-gradient(#fff3 1.5px,transparent 2px) 0 0/48px 48px,linear-gradient(#24104a,#0e0620);--ink-s:#eaddff;--card:#3b2270;--ct:#f4edff}
+.xmas-season #hemeroteca[data-sec="rumor"] .news-card{border-radius:34px 34px 34px 4px;transform:rotate(-1.2deg)}
+.xmas-season #hemeroteca[data-sec="rumor"] .news-card:nth-child(even){border-radius:34px 34px 4px 34px;transform:rotate(1.2deg)}
+
+/* Entrevistas: foto a un lado, charla al otro */
+.xmas-season #hemeroteca[data-sec="entrevista"]{--page:linear-gradient(90deg,#4a1c12,#7a3219,#4a1c12);--ink-s:#ffe9c7;--card:#fff1da}
+.xmas-season #hemeroteca[data-sec="entrevista"] .news-grid{grid-template-columns:1fr;max-width:900px;margin-inline:auto}
+@media(min-width:700px){.xmas-season #hemeroteca[data-sec="entrevista"] .news-card{flex-direction:row}.xmas-season #hemeroteca[data-sec="entrevista"] .news-card>:is(img,.image-placeholder){width:38%;height:auto;min-height:220px}}
+
+/* Eventos: entradas de gala */
+.xmas-season #hemeroteca[data-sec="evento"]{--page:radial-gradient(#ffe27a 1.5px,transparent 2px) 0 0/30px 30px,linear-gradient(#0d1440,#2a1a63);--ink-s:#ffe9a0;--card:#ffe9a8}
+.xmas-season #hemeroteca[data-sec="evento"] .news-card{-webkit-mask:radial-gradient(circle 16px at 0 220px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 220px,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 16px at 0 220px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 16px at 100% 220px,#0000 98%,#000) right/51% 100% no-repeat}
+.xmas-season #hemeroteca[data-sec="evento"] .news-card-body{border-top:4px dashed #2a1a63}
+
+/* Avisos: corcho con notas pegadas */
+.xmas-season #hemeroteca[data-sec="aviso"]{--page:radial-gradient(#7a4a2255 2px,transparent 3px) 0 0/14px 14px,#c28a52;--ink-s:#2e1a08;--card:#fff59d}
+.xmas-season #hemeroteca[data-sec="aviso"] .news-card{border:0!important;border-radius:2px;rotate:-2deg;box-shadow:3px 10px 16px #0005}
+.xmas-season #hemeroteca[data-sec="aviso"] .news-card:nth-child(3n+2){--card:#b9f0d0;rotate:2deg}
+.xmas-season #hemeroteca[data-sec="aviso"] .news-card:nth-child(3n){--card:#ffc9d6;rotate:-.6deg}
+
+/* Cartas: sobres de correo aéreo */
+.xmas-season #hemeroteca[data-sec="carta"]{--page:linear-gradient(#a81f33,#7c1424);--ink-s:#fff4dc;--card:#fdf3dc}
+.xmas-season #hemeroteca[data-sec="carta"] .news-card{border:12px solid!important;border-image:repeating-linear-gradient(135deg,#d6283a 0 12px,#fff 12px 18px,#2467b3 18px 30px,#fff 30px 36px) 12!important;border-radius:0}
+.xmas-season #hemeroteca[data-sec="carta"] .news-card :is(h4,p){font-family:"Segoe Print","Bradley Hand",cursive}
+
+/* Batallas: escenario rojo contra azul */
+.xmas-season #hemeroteca[data-sec="batalla"]{--page:linear-gradient(105deg,#5c0c1e 0 49.6%,#ffd23a 49.6% 50.4%,#0c2a66 50.4%);--ink-s:#fff;--card:#a91c38;--ct:#fff}
+.xmas-season #hemeroteca[data-sec="batalla"] .news-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:44px}
+.xmas-season #hemeroteca[data-sec="batalla"] .news-card{border-radius:4px;transform:skewY(-1.5deg)}
+.xmas-season #hemeroteca[data-sec="batalla"] .news-card:nth-child(even){--card:#1b4fa8;transform:skewY(1.5deg)}
+
+/* Ships: fotos polaroid bajo el muérdago */
+.xmas-season #hemeroteca[data-sec="ship"]{--page:radial-gradient(#ff5c9340 9px,transparent 10px) 0 0/60px 60px,#ffdbe8;--ink-s:#7a0f38;--card:#fff}
+.xmas-season #hemeroteca[data-sec="ship"] .news-card{border:0!important;padding:12px 12px 22px;border-radius:6px;rotate:-2.5deg;box-shadow:0 10px 24px #a0184c45}
+.xmas-season #hemeroteca[data-sec="ship"] .news-card:nth-child(even){rotate:2.5deg}
+.xmas-season #hemeroteca[data-sec="ship"] .news-card::before{content:"💞";position:absolute;left:50%;top:0;translate:-50% 0;font-size:34px;z-index:2}
+
+/* Menú de perfil como botón */
+#accountDropdown .account-trigger{min-height:48px;padding:6px 18px 6px 8px;border:3px solid #ffd23a!important;border-radius:40px;background:#fff!important;color:#24201c!important;box-shadow:3px 3px 0 #b3213b;cursor:pointer}
+#accountDropdown .account-trigger:active{translate:2px 2px;box-shadow:1px 1px 0 #b3213b}
+#accountDropdown .account-dropdown-menu .account-menu-item{display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:46px;margin:6px 0;padding:10px 14px;border:2px solid #b3213b!important;border-radius:12px;background:#fff!important;color:#24201c!important;font-weight:700;cursor:pointer}
+#accountDropdown .account-dropdown-menu .account-menu-item[hidden]{display:none}
+#accountDropdown .account-dropdown-menu .account-menu-item:hover{background:#ffd23a!important}

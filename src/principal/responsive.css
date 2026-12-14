@@ -1,0 +1,53 @@
+/* FNAFHS · Ajustes para celulares y tablets. Se carga al final. */
+html,body{overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+img,video,canvas,iframe{max-width:100%}
+.team-hero{overflow:hidden}
+
+/* Tablets y celulares */
+@media (max-width:1024px){
+  main section,main article,main header,.team-hero-copy,.dept-stat,.news-card{min-width:0}
+  main :is(h1,h2,h3,h4,p){overflow-wrap:break-word}
+  main table{display:block;max-width:100%;overflow-x:auto}
+  .dept-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  .rol-arcade-canvas{width:100%!important;height:auto!important;touch-action:none}
+  .modal-card,.modal>div:not(.modal-backdrop){max-height:90dvh;overflow-y:auto}
+}
+@media (min-width:601px) and (max-width:1024px){
+  .news-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Celulares */
+@media (max-width:600px){
+  .news-grid,.rol-roles{grid-template-columns:minmax(0,1fr)!important;gap:18px}
+  .news-card{rotate:none!important;transform:none!important}
+  .team-hero{grid-template-columns:minmax(0,1fr)!important}
+  .team-hero h2{font-size:clamp(30px,11vw,52px)}
+  .masthead-bottom{flex-direction:column;align-items:center;gap:6px;text-align:center}
+  input,select,textarea{font-size:16px!important;max-width:100%} /* evita el zoom del iPhone */
+  .header-actions button,#loginButton,#joinButton,.rol-btn,.dept-live-tab{min-height:44px}
+  .dept-live-tabs{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px}
+  .dept-live-tab{flex:0 0 auto}
+  .rol-choices{display:flex;flex-direction:column;gap:10px}
+  .rol-choices .rol-btn{width:100%}
+}
+@media (max-width:380px){
+  .dept-stats{gap:6px!important;font-size:13px}
+}
+/* Celular en horizontal */
+@media (orientation:landscape) and (max-height:500px){
+  .modal-card{max-height:96dvh}
+  .main-nav.open{max-height:75dvh;overflow-y:auto}
+}
+
+/* Filtros de día legibles sobre el periódico */
+.xmas-season #hemeroteca[data-sec="noticia"] .feed-toolbar button:not(.active):not([aria-pressed="true"]),
+.xmas-season #hemeroteca[data-sec="noticia"] [data-day]:not(.active):not([aria-pressed="true"]){color:#2a1b16!important;border-color:#2a1b16!important;background:#fff!important}
+
+/* Menú móvil: panel a todo lo ancho, debajo de la cabecera */
+@media (max-width:720px){
+  .site-header .menu-wrap{position:static!important}
+  .site-header .menu-wrap .main-nav.open{position:absolute!important;top:100%!important;left:10px!important;right:10px!important;width:auto!important;max-width:none!important;max-height:calc(100dvh - 140px);overflow-y:auto!important;overscroll-behavior:contain;display:flex!important;flex-direction:column;align-items:stretch;gap:6px;padding:12px!important;background:#123c2b!important;border:2px solid #ffd23a!important;border-radius:16px}
+  .main-nav.open>*{width:100%!important;box-sizing:border-box;margin:0!important}
+  .main-nav.open .nav-parent,.main-nav.open>a{min-height:44px;justify-content:flex-start;text-align:left}
+  .main-nav.open .nav-sub a{white-space:normal;min-height:40px}
+}

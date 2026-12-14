@@ -1,0 +1,236 @@
+.rol-school{max-width:760px;margin:0 auto;padding:2rem 1rem;display:grid;gap:1rem}
+.rol-school.is-off{display:none}
+.rol-school nav,.rol-school .rol-tools{display:flex;flex-wrap:wrap;gap:.5rem}
+.rol-school button{padding:.5rem .9rem;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.rol-school button[aria-pressed="true"]{background:#ffc933;border-color:#ffc933;color:#1b1030}
+.rol-school ol{list-style:none;margin:0;padding:.8rem;max-height:60vh;overflow:auto;display:flex;flex-direction:column;gap:.8rem;border-radius:18px;background:#160b33;color:#fff}
+.rol-school ol:empty{display:none}
+.rol-msg{display:flex;gap:.5rem;align-items:flex-end;align-self:flex-start;max-width:88%}
+.rol-msg.own{flex-direction:row-reverse;align-self:flex-end}
+.rol-avatar{width:40px;height:40px;flex:none;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#ff3d9a;font-weight:800}
+.rol-bubble{min-width:0;padding:.6rem .8rem;border-radius:18px 18px 18px 4px;background:#35235f}
+.own .rol-bubble{border-radius:18px 18px 4px 18px;background:#7a2ea8}
+.rol-who{color:#ffd23a;font-weight:800;text-decoration:none}
+.rol-bubble p{margin:.3rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.rol-time{display:block;text-align:right;opacity:.7;font-size:.75rem}
+.rol-school .rol-quote{display:block;width:100%;margin:.3rem 0;text-align:left;border:0;border-left:4px solid #29d3e8;border-radius:8px;background:rgba(0,0,0,.25);font-weight:400;font-size:.85rem;overflow-wrap:anywhere}
+.rol-actions{display:flex;flex-wrap:wrap;gap:.2rem}
+.rol-school .rol-actions button{padding:.2rem .4rem;border:0;font-size:.75rem;opacity:.8}
+.rol-msg.evento .rol-bubble{background:#ffd23a;color:#241400;border:3px dashed #ff3d9a}
+.evento .rol-who{color:#7a1450}.rol-tag{display:block;margin-top:.3rem}
+.rol-roll{display:flex;align-items:center;gap:.6rem;font-weight:800}
+.rol-roll b{display:grid;place-items:center;width:46px;height:50px;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);font-size:1.2rem;color:#10091f}
+.rol-roll.win b{background:#7dffa8}.rol-roll.fail b{background:#ff9a9a}
+.rol-msg.flash .rol-bubble{outline:3px solid #29d3e8}
+#rolContext{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.4rem .8rem;border-left:4px solid #29d3e8;background:rgba(0,0,0,.25);overflow-wrap:anywhere}
+#rolContext[hidden]{display:none}
+.rol-school form{display:grid;gap:.5rem}.rol-school form[hidden]{display:none}
+.rol-school textarea{width:100%;padding:.8rem;font:inherit}
+
+/* Presentación del colegio */
+.school-intro{max-width:1100px;margin:0 auto;padding:2.5rem 1.2rem;display:grid;gap:1.4rem;color:#fff}
+.school-intro.is-off{display:none}
+.school-intro h1{margin:0;font-size:clamp(2rem,5vw,3.4rem);line-height:1.1}
+.school-intro h1 em{display:block;color:#ffd23a}
+.school-intro h2{margin:.6rem 0 0}
+.school-intro p{line-height:1.7;font-size:1.05rem}
+.school-intro a{color:#ffd23a}
+.si-welcome{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.school-intro .si-cta{display:inline-block;padding:.8rem 1.6rem;border-radius:999px;background:#ffd23a;color:#241400;font-weight:800;text-decoration:none}
+.si-letter{padding:1.4rem;border-radius:6px;background:#fff3b0;color:#2b1b40;transform:rotate(1.5deg);box-shadow:8px 8px 0 #ff3d9a}
+.si-letter h2{margin:0}
+.si-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.8rem;margin:0;padding:0;list-style:none;counter-reset:paso}
+.si-steps li{counter-increment:paso;padding:1rem;border-radius:16px;background:rgba(20,8,50,.45)}
+.si-steps li::before{content:counter(paso);display:block;font-size:2rem;font-weight:800;color:#29d3e8}
+.si-steps b{display:block}
+.si-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem}
+.school-intro .si-map a{display:grid;gap:.3rem;padding:1rem;border:2px solid rgba(255,255,255,.35);border-radius:18px;background:rgba(20,8,50,.45);color:#fff;text-decoration:none}
+.school-intro .si-map a:hover,.school-intro .si-map a:focus-visible{border-color:#ffd23a}
+.si-map span{font-size:2.2rem}
+@media(max-width:720px){.si-welcome{grid-template-columns:1fr}}
+
+/* Extras */
+#rolExtras{display:grid;gap:.8rem}
+#rolExtras:not(:has(*)){display:none}
+.rol-mission{padding:1rem;border-radius:16px;background:#ffd23a;color:#241400;border:3px dashed #ff3d9a}
+.rol-mission.done{background:rgba(255,255,255,.12);color:inherit;border-color:rgba(255,255,255,.4)}
+.rol-mission p{margin:.3rem 0}
+#rolSchedule{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#rolSchedule:empty{display:none}
+.rol-school details{padding:.6rem .9rem;border-radius:14px;background:rgba(20,8,50,.45)}
+.rol-school summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
+.rol-school form label{display:grid;gap:.2rem}
+.rol-school select{padding:.7rem;font:inherit;font-size:16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:inherit;width:100%;box-sizing:border-box}
+.rol-school select option{background:#2a1260;color:#fff}
+.rol-school select option:disabled{color:#a99bd0}
+.rol-school input,.rol-school textarea{padding:.7rem;font:inherit;font-size:16px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.25);color:inherit;width:100%;box-sizing:border-box}
+#rolRank,.si-rank{padding:.8rem 1rem;border-radius:14px;background:rgba(20,8,50,.45)}
+#rolRank h3,.si-rank h3{margin:0 0 .3rem}#rolRank ol,.si-rank ol{margin:0;padding-left:1.3rem;display:block;max-height:none;background:none;padding-block:0}
+.si-rank[hidden],#rolRank[hidden],#rolMission[hidden]{display:none}
+.rol-dialog{max-width:min(92vw,420px);padding:1.2rem;border:0;border-radius:18px;background:#fff3b0;color:#2b1b40}
+.rol-dialog::backdrop{background:rgba(10,4,30,.7)}
+.rol-dialog button{min-height:44px;padding:.5rem 1.2rem;border-radius:999px;border:2px solid currentColor;background:none;font:inherit;font-weight:800}
+
+/* Teléfono */
+html{-webkit-text-size-adjust:100%}
+.rol-school nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:.4rem;-webkit-overflow-scrolling:touch}
+.rol-school nav button{flex:none;scroll-snap-align:start}
+.rol-school button,.si-cta,.si-map a{min-height:44px;touch-action:manipulation}
+@media(max-width:600px){
+  .rol-school{padding:1rem .6rem calc(1rem + env(safe-area-inset-bottom))}
+  .rol-school ol{max-height:55dvh}
+  .rol-msg{max-width:96%}.rol-avatar{width:32px;height:32px}
+  .rol-school .rol-actions button{min-height:36px;padding:.3rem .6rem}
+  #rolForm{position:sticky;bottom:0;padding:.6rem 0 env(safe-area-inset-bottom);background:#2a0f6b;z-index:5}
+  .school-intro{padding:1.5rem .8rem}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+
+/* ===================================
+   MISIONES SEMANALES FNAFHS
+=================================== */
+
+.weekly-missions-nav {
+  border: 1px solid rgba(255, 207, 54, .55);
+  background: rgba(255, 207, 54, .12);
+  color: #ffd43b;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+  white-space: nowrap;
+}
+
+.weekly-missions-nav:hover {
+  background: rgba(255, 207, 54, .25);
+}
+
+.weekly-missions-dialog {
+  width: min(620px, 92vw);
+  max-height: 85vh;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  color: white;
+  background: #351765;
+  box-shadow: 0 20px 70px rgba(0,0,0,.5);
+}
+
+.weekly-missions-dialog::backdrop {
+  background: rgba(10, 3, 25, .78);
+  backdrop-filter: blur(5px);
+}
+
+.weekly-missions-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px;
+  background: linear-gradient(120deg,#432078,#682e91);
+}
+
+.weekly-missions-header span {
+  color: #ffd43b;
+  font-size: 11px;
+  font-weight: 900;
+}
+
+.weekly-missions-header h2 {
+  color: #ffd43b;
+  margin: 10px 0;
+}
+
+.weekly-missions-header p {
+  margin: 0;
+  color: #eee1ff;
+}
+
+#weeklyMissionsClose {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+.weekly-missions-content {
+  padding: 20px;
+  overflow-y: auto;
+  max-height: 55vh;
+}
+
+.weekly-mission-card {
+  padding: 17px;
+  margin-bottom: 13px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+}
+
+.weekly-mission-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.weekly-mission-title h3 {
+  margin: 0;
+  color: #ffe16a;
+  font-size: 17px;
+}
+
+.weekly-mission-status {
+  font-size: 10px;
+  font-weight: 900;
+  color: #ffcf54;
+  white-space: nowrap;
+}
+
+.weekly-mission-card.is-complete {
+  border-color: #55d69b;
+  background: rgba(42,190,125,.12);
+}
+
+.weekly-mission-card.is-complete .weekly-mission-status {
+  color: #68edac;
+}
+
+.weekly-mission-card p {
+  color: #eee5fa;
+  font-size: 14px;
+}
+
+.weekly-mission-card small {
+  color: #e5d7fa;
+}
+
+.weekly-mission-bar {
+  height: 8px;
+  border-radius: 20px;
+  background: rgba(255,255,255,.15);
+  overflow: hidden;
+  margin: 12px 0 7px;
+}
+
+.weekly-mission-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #ffd43b;
+  transition: width .3s ease;
+}
+
+.weekly-mission-card.is-complete .weekly-mission-bar span {
+  background: #55d69b;
+}
+
+.weekly-missions-footer {
+  padding: 15px 22px;
+  text-align: center;
+  color: #ffe16a;
+  background: rgba(0,0,0,.15);
+  font-size: 13px;
+}

@@ -1,0 +1,17 @@
+/* Menú simplificado: botones únicos "Feed" y "Equipos HS", botón "＋ Publicar" y filtros de equipos */
+
+/* Botones simples del menú (mismo aspecto que el resto de enlaces) */
+.main-nav>.nav-feed,.main-nav>.nav-teams{white-space:nowrap}
+
+/* ＋ Publicar (dentro del feed, en todas las secciones) */
+.feed-toolbar .publish-btn{margin-left:auto;display:inline-flex;align-items:center;gap:.45em;white-space:nowrap;padding:.7em 1.3em;font-weight:800}
+.feed-toolbar .publish-btn span{font-size:1.25em;line-height:1}
+@media(max-width:720px){.feed-toolbar .publish-btn{width:100%;justify-content:center;margin-left:0}}
+
+/* Filtros de la página de equipos */
+.teams-filter{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:1100px;margin:0 auto 26px}
+.teams-filter button{cursor:pointer;border:2px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:.5em 1.25em;font:700 14px var(--serif);letter-spacing:.2px;transition:background .15s,color .15s,transform .15s}
+.teams-filter button:hover{transform:translateY(-2px);border-color:var(--yellow);color:var(--yellow)}
+.teams-filter button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.teams-empty{text-align:center;color:var(--muted);font:600 15px var(--sans)}
+.teams-grid [hidden]{display:none!important}
