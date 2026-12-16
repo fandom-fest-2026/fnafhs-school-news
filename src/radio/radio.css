@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap');
+#radio{max-width:1100px;margin:0 auto;padding:32px 16px 100px}
+.rd-deck,.rd-card{--c:hsl(var(--h,330) 70% 32%);--l:rgb(255 255 255/.13);color:#fff;background-color:var(--c)}
+[data-p="0"]{background-image:repeating-linear-gradient(45deg,var(--l) 0 8px,transparent 8px 22px)}
+[data-p="1"]{background-image:radial-gradient(var(--l) 25%,transparent 26%);background-size:22px 22px}
+[data-p="2"]{background-image:repeating-radial-gradient(circle at 100% 0,var(--l) 0 6px,transparent 6px 20px)}
+[data-p="3"]{background-image:conic-gradient(var(--l) 25%,transparent 0 50%,var(--l) 0 75%,transparent 0);background-size:30px 30px}
+[data-p="4"]{background-image:repeating-linear-gradient(90deg,var(--l) 0 3px,transparent 3px 16px)}
+[data-p="5"]{background-image:repeating-conic-gradient(from 0deg at 0 100%,var(--l) 0 8deg,transparent 8deg 18deg)}
+.rd-deck{display:flex;flex-wrap:wrap;gap:28px;align-items:center;justify-content:center;padding:28px;border-radius:28px}
+.rd-disc{width:200px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:repeating-radial-gradient(#111 0 3px,#2b2b2b 3px 5px)}
+.rd-disc span{font-size:54px;background:var(--c);border-radius:50%;width:100px;height:100px;display:grid;place-items:center}
+.on .rd-disc{animation:rd-spin 5s linear infinite}@keyframes rd-spin{to{rotate:360deg}}
+.rd-info{flex:1;min-width:250px}.rd-info h2{color:#fff;margin:6px 0 12px;font:700 clamp(1.5rem,4vw,2.4rem)/1.1 Fredoka,sans-serif}
+.rd-air{margin:0}.on .rd-air::after{content:" · al aire"}
+.rd-eq{display:flex;gap:4px;height:28px;align-items:end}.rd-eq i{width:7px;height:5px;background:#fff;border-radius:3px}
+.on .rd-eq i{animation:rd-eq .7s ease-in-out infinite alternate}.on .rd-eq i:nth-child(odd){animation-delay:-.4s}.on .rd-eq i:nth-child(3n){animation-duration:.45s}@keyframes rd-eq{to{height:28px}}
+.rd-seek{width:100%;accent-color:#fff}.rd-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.rd-btns button,.rd-mini button,.rd-mini a{border:0;border-radius:99px;padding:10px 15px;background:#fff;color:#1b1024;font-weight:700;cursor:pointer;text-decoration:none}
+.rd-vol{width:100px;accent-color:#fff}
+.rd-search{width:100%;box-sizing:border-box;margin:22px 0 14px;padding:13px 18px;border-radius:99px;border:2px solid #8886;background:transparent;color:inherit;font:inherit}
+.rd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rd-card{min-height:140px;border:3px solid transparent;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;content-visibility:auto}
+.rd-card[hidden]{display:none}.rd-card span{font-size:34px}.rd-card b{text-shadow:0 1px 4px #000a}.rd-card.sel{border-color:#fff;box-shadow:0 0 0 3px var(--c)}
+.rd-mini{position:fixed;z-index:9999;left:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:start;gap:8px}
+.rd-mini[hidden],.rd-box{display:none}.rd-mini.open .rd-box{display:grid;gap:10px;width:220px;padding:14px;border-radius:18px;background:#1b1024;color:#fff;box-shadow:0 8px 30px #0008;text-align:center}
+.rd-mini .rd-bubble{width:58px;height:58px;padding:0;font-size:26px;box-shadow:0 4px 18px #0008;border:3px solid #e0468c}
+.rd-mini.on .rd-bubble{animation:rd-pulse 1.4s infinite alternate}@keyframes rd-pulse{to{scale:1.1}}
+@media(prefers-reduced-motion:reduce){#radio *,.rd-mini *{animation:none!important}}
+
+/* estilo futurista */
+#radio{--n1:#35e6ff;--n2:#b45cff;margin-block:20px;border-radius:32px;background:radial-gradient(circle at 15% 0,#35e6ff26,transparent 45%),radial-gradient(circle at 90% 10%,#b45cff33,transparent 45%),#070b1c;color:#eaf6ff}
+.rd-deck{position:relative;background-color:#0d1230;border:1px solid var(--n1);box-shadow:0 0 34px hsl(var(--h,200) 90% 60%/.45),inset 0 0 70px hsl(var(--h,200) 80% 45%/.55)}
+.rd-info h2{font-family:Orbitron,Fredoka,sans-serif;text-shadow:0 0 14px var(--n1)}
+.rd-disc{box-shadow:0 0 0 3px var(--n1),0 0 30px var(--n2);background-size:cover;background-position:center}.rd-disc.art span{visibility:hidden}
+.rd-eq i{background:linear-gradient(var(--n1),var(--n2))}
+.rd-btns button,.rd-mini button,.rd-mini a{background:#ffffff14;color:#fff;border:1px solid var(--n1,#35e6ff)}
+.rd-btns button:hover,.rd-mini button:hover{box-shadow:0 0 14px var(--n1,#35e6ff)}
+.rd-btns .rd-play{background:var(--n1);color:#061022;min-width:64px}
+.rd-search{border-color:#35e6ff66}
+.rd-card{position:relative;overflow:hidden;min-height:170px;border:1px solid hsl(var(--h) 90% 65%/.7)}
+.rd-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.7)}
+.rd-card span,.rd-card b{position:relative}.rd-card:hover{box-shadow:0 0 22px hsl(var(--h) 90% 60%)}
+.rd-mini .rd-box{background:#0b1028;border:1px solid #35e6ff}.rd-mini .rd-bubble{background:#0b1028;border:2px solid #35e6ff}
+/* temporada navideña: se quita sola cuando la página deja de usar xmas-season */
+html.xmas-season #radio{--n1:#ffd66b;--n2:#ff3b5c;background:radial-gradient(2px 2px at 20px 30px,#fff,transparent) 0 0/90px 110px,radial-gradient(1.5px 1.5px at 60px 80px,#fff9,transparent) 0 0/130px 90px,linear-gradient(170deg,#5c0a1d,#071d18 60%)}
+html.xmas-season .rd-deck{background-color:#3a0815}
+html.xmas-season .rd-air::before{content:"🎄 Edición navideña · "}
+html.xmas-season .rd-search{border-color:#ffd66b88}
+html.xmas-season .rd-mini .rd-box,html.xmas-season .rd-mini .rd-bubble{--n1:#ffd66b;background:#4a0a18;border-color:#ffd66b}
+html.xmas-season .rd-mini::before{content:"🎅";font-size:22px}
+
+/* portadas */
+.rd-card{aspect-ratio:1;padding:10px;content-visibility:visible}
+.rd-card img[src^="personajes/"]{object-fit:contain;object-position:bottom;filter:drop-shadow(0 0 10px #0009)}
+.rd-card span{z-index:1;font-size:24px}.rd-card b{z-index:1;margin:auto -10px -10px;padding:8px 10px;background:#000b;font-size:.9rem}
+.rd-disc.art{background-color:#10163a;background-repeat:no-repeat;background-size:contain!important}
+.rd-card img{filter:none}.rd-disc.art:not(.pj){background-size:cover!important}

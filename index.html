@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="src/principal/nav-simple.css?v=1">
   <link rel="stylesheet" href="src/navidad/feed-temas.css?v=3">
   <link rel="stylesheet" href="src/principal/responsive.css?v=2">
+<link rel="stylesheet" href="src/radio/radio.css?v=4">
   <script src="src/navidad/navidad-tema.js?v=2"></script>
 </head>
 <body>
@@ -691,7 +692,7 @@
 
     <section class="fnsn-feature-page" id="personaje" data-view="personaje"><header class="fnsn-feature-hero"><p class="eyebrow">TEST DE PERSONALIDAD FNAFHS</p><h2>¿Qué personaje <em>eres?</em></h2><p>Responde según tu forma de ser y descubre qué personaje coincide más contigo.</p></header><div class="fnsn-panel"><div id="fnsnQuiz" class="fnsn-list"></div></div></section>
 
-    <section class="fnsn-feature-page" id="radio" data-view="radio"><header class="fnsn-feature-hero"><p class="eyebrow">TRANSMISIÓN DEL CAMPUS</p><h2>Radio <em>escolar</em></h2><p>Programas, anuncios y espacios temáticos de FNAFHS.</p></header><div class="fnsn-panel fnsn-radio"><div class="fnsn-radio-icon">📻</div><h3>La radio está preparando su primera emisión</h3><p>El reproductor permanecerá sin canciones hasta contar con archivos y permisos de uso. Por ahora este espacio podrá anunciar programas y novedades.</p><span class="fnsn-status">● SIN AUDIO · PRÓXIMAMENTE</span></div></section>
+    <section id="radio" data-view="radio"><div id="radio-app"></div></section>
 
     <section class="fnsn-feature-page" id="mapa" data-view="mapa"><header class="fnsn-feature-hero"><p class="eyebrow">EXPLORA EL CAMPUS</p><h2>Mapa del <em>colegio</em></h2><p>Selecciona un lugar para conocer su función y acceder a sus secciones.</p></header><div class="fnsn-panel"><div id="fnsnCampusMap" class="fnsn-map"><button data-place="entrada">🚪<b>Entrada principal</b></button><button data-place="aulas">🏫<b>Aulas</b></button><button data-place="biblioteca">📚<b>Biblioteca</b></button><button data-place="auditorio">🎤<b>Auditorio</b></button><button data-place="cafeteria">🍎<b>Cafetería</b></button><button data-place="patio">🌳<b>Patio central</b></button><button data-place="departamentos">🎨<b>Departamentos</b></button><button data-place="arcade">🎮<b>Sala arcade</b></button></div><div id="fnsnMapInfo" class="fnsn-map-info" aria-live="polite">Selecciona un lugar del mapa.</div></div></section>
 
@@ -892,6 +893,7 @@
   <script src="src/comunidad/fnsn-campus.js?v=3"></script>
   <script src="src/navidad/feed-temas.js?v=1"></script>
 <script src="src/principal/nav-simple.js?v=1"></script>
+<script src="src/radio/radio.js?v=5"></script>
 <script>if("serviceWorker"in navigator&&location.protocol==="https:")addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
 </html>
