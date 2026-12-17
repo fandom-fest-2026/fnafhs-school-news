@@ -149,7 +149,21 @@ function activateTab(root, id) {
 
 /* ---------- chat independiente por club/departamento ---------- */
 const chatBusy = new WeakSet();
-async function loadClubChat(root, d) {
+const chatSubs = new Map();
+function liveChat(root, d) {
+  chatSubs.forEach((ch, el) => { if (!el.isConnected) { client.removeChannel(ch); chatSubs.delete(el); } });
+  const box = $("[data-chat-area]", root); if (!box || chatSubs.has(box)) return;
+  let t;
+  chatSubs.set(box, client.channel(`chat-${root._departmentId}-${Date.now()}`)
+    .on("postgres_changes", { event: "*", schema: "public", table: "department_chat_messages", filter: `department_id=eq.${root._departmentId}` },
+      () => { clearTimeout(t); t = setTimeout(function run() { if (!box.isConnected) return; if (chatBusy.has(box)) t = setTimeout(run, 400); else loadClubChat(root, d, true); }, 300); })
+    .subscribe());
+}
+document.addEventListener("keydown", e => {
+  if (e.key !== "Enter" || e.shiftKey || e.isComposing || !e.target.matches?.(".dept-chat-form textarea") || !matchMedia("(pointer:fine)").matches) return;
+  e.preventDefault(); if (!e.repeat) e.target.form.requestSubmit();
+});
+async function loadClubChat(root, d, silent) {
   const box = $("[data-chat-area]", root); if (!box || chatBusy.has(box)) return;
   const mine = root._myMembership;
   if (!session || (!mine && !root._isAdmin)) {
@@ -157,18 +171,21 @@ async function loadClubChat(root, d) {
     return;
   }
   if (!root._departmentId) { box.textContent = "No se pudo identificar este club. Vuelve a intentarlo."; return; }
-  chatBusy.add(box); box.innerHTML = `<p class="dept-muted">Cargando conversación…</p>`;
+  chatBusy.add(box); if (!silent) box.innerHTML = `<p class="dept-muted">Cargando conversación…</p>`;
   try {
     const { data, error } = await client.from("department_chat_messages")
       .select("id,user_id,message,created_at")
       .eq("department_id", root._departmentId).order("created_at", { ascending: false }).limit(40);
     if (error) throw error;
     const rows = (data || []).reverse();
+    liveChat(root, d);
     const ids = [...new Set(rows.map(x => x.user_id))]; const names = {};
     if (ids.length) { const { data: ps, error: pe } = await client.from("profiles").select("id,username,character_name").in("id", ids); if (pe) throw pe; (ps || []).forEach(x => names[x.id] = x); }
+    const old = silent && $("textarea", box), draft = old ? old.value : "", focused = old && old === document.activeElement;
     box.innerHTML = `<div class="dept-chat-head"><div><h3 class="dept-section-title">💬 ${esc(d.name)} · Sala privada</h3><p>Conversación visible solo para integrantes activos y administración. Se muestran los últimos 40 mensajes.</p></div><button type="button" class="dept-chat-refresh" data-chat-refresh>↻ Actualizar</button></div>
       <div class="dept-chat-messages" role="log" aria-live="polite">${rows.length ? rows.map(x => `<article class="dept-chat-message${x.user_id === session.user.id ? " mine" : ""}"><b>${esc(pName(names[x.user_id]))}</b><p>${esc(x.message)}</p><time>${new Date(x.created_at).toLocaleString("es-PE", { dateStyle:"short", timeStyle:"short" })}</time></article>`).join("") : `<div class="empty-state">Todavía no hay mensajes. ¡Inicia la conversación!</div>`}</div>
       <form class="dept-chat-form" data-club-chat="${esc(d.slug)}"><label for="chat-${esc(d.slug)}">Tu mensaje</label><textarea id="chat-${esc(d.slug)}" name="message" rows="2" maxlength="1000" required placeholder="Escribe algo para tu equipo…"></textarea><div><small>Máximo 1000 caracteres.</small><button class="button button-primary">Enviar mensaje</button></div><p role="status"></p></form>`;
+    const input = $("textarea", box); if (input && draft) input.value = draft; if (input && focused) input.focus();
     const log = $(".dept-chat-messages", box); if (log) log.scrollTop = log.scrollHeight;
   } catch (err) { box.innerHTML = `<div class="empty-state">No se pudo cargar el chat. Comprueba que ejecutaste la migración SQL. <small>${esc(err.message)}</small></div><button type="button" class="dept-chat-refresh" data-chat-refresh>Reintentar</button>`; }
   finally { chatBusy.delete(box); }

@@ -1,0 +1,6 @@
+.badge-grid{display:flex;flex-wrap:wrap;gap:18px;justify-content:center}
+.badge-item{width:240px;text-align:center}
+.badge-item img{width:180px;max-width:100%}
+.badge-item.locked img{filter:grayscale(1);opacity:.55}
+#badgeQr,#badgeGive{text-align:center;margin-top:28px}
+.badge-qr-code{display:inline-block;background:#fff;padding:14px;border-radius:12px}

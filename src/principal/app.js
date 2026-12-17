@@ -2131,7 +2131,7 @@ document.addEventListener("submit", (event) => {
     deportes:"deportes",
     literatura:"literatura",
     teatro:"teatro",
-    navidad2026:"navidad2026",rol:"rol",comunidad:"comunidad",fcCommunity:"comunidad",agenda:"agenda",horario:"horario",objetos:"objetos",anuario:"anuario",coleccion:"coleccion",premios:"premios",personaje:"personaje",radio:"radio",mapa:"mapa",clasificacion:"clasificacion"
+    navidad2026:"navidad2026",rol:"rol",comunidad:"comunidad",fcCommunity:"comunidad",agenda:"agenda",horario:"horario",objetos:"objetos",anuario:"anuario",coleccion:"coleccion",insignias:"insignias",premios:"premios",personaje:"personaje",radio:"radio",mapa:"mapa",clasificacion:"clasificacion"
   };
 
   const VIEW_CATEGORY={ediciones:""};

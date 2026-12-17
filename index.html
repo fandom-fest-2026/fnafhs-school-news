@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="src/principal/logos.css?v=2">
   <link rel="stylesheet" href="src/comunidad/fnafhs-comunidad.css?v=3">
   <link rel="stylesheet" href="src/comunidad/fnsn-campus.css?v=2">
+  <link rel="stylesheet" href="src/colegio/insignias.css?v=1">
   <link rel="stylesheet" href="src/principal/nav-simple.css?v=1">
   <link rel="stylesheet" href="src/navidad/feed-temas.css?v=3">
   <link rel="stylesheet" href="src/principal/responsive.css?v=2">
@@ -63,6 +64,7 @@
             <div class="tree-node"><a href="#horario">🗓️ Mi horario</a></div>
             <div class="tree-node"><a href="#objetos">🔎 Objetos perdidos</a></div>
             <div class="tree-node"><a href="#anuario">📖 Anuario</a></div>
+            <div class="tree-node"><a href="#insignias">🎖️ Insignias de evento</a></div>
             <div class="tree-node"><a href="#coleccion">🃏 Colección FNAFHS</a></div>
             <div class="tree-node"><a href="#premios">🏆 Premios FNAFHS</a></div>
             <div class="tree-node"><a href="#personaje">✨ ¿Qué personaje eres?</a></div>
@@ -686,6 +688,7 @@
 
     <section class="fnsn-feature-page" id="anuario" data-view="anuario"><header class="fnsn-feature-hero"><p class="eyebrow">GENERACIÓN FNAFHS</p><h2>Anuario <em>escolar</em></h2><p>Conoce a los estudiantes que forman parte del campus.</p></header><div class="fnsn-panel"><div class="fnsn-toolbar"><input id="fnsnYearbookSearch" placeholder="Buscar estudiante o departamento…" aria-label="Buscar estudiante"></div><div id="fnsnYearbookGrid" class="fnsn-grid">Cargando anuario…</div></div></section>
 
+    <section class="fnsn-feature-page" id="insignias" data-view="insignias"><header class="fnsn-feature-hero"><p class="eyebrow">EVENTOS DEL COLEGIO</p><h2>Insignias de evento</h2><p>Solo se consiguen asistiendo en persona.</p></header><div class="fnsn-panel"><div id="badgeGive" hidden></div><div id="badgeList" class="badge-grid">Cargando…</div><div id="badgeQr"></div></div></section>
     <section class="fnsn-feature-page" id="coleccion" data-view="coleccion"><header class="fnsn-feature-hero"><p class="eyebrow">COLECCIÓN OFICIAL DEL CAMPUS</p><h2>Tarjetas <em>FNAFHS</em></h2><p>Reúne personajes de distintas rarezas. Cada personaje aparece una sola vez en el catálogo.</p></header><div class="fnsn-panel"><div class="fnsn-toolbar"><button id="fnsnOpenPack" class="button button-primary" type="button">Abrir sobre de tarjetas</button><span id="fnsnPackResult" role="status"></span></div><div id="fnsnCardCollection" class="fnsn-grid"></div></div></section>
 
     <section class="fnsn-feature-page" id="premios" data-view="premios"><header class="fnsn-feature-hero"><p class="eyebrow">RECONOCIMIENTO A LA COMUNIDAD</p><h2>Premios <em>FNAFHS</em></h2><p>Vota por el artista del mes y descubre quién recibe el reconocimiento.</p></header><div class="fnsn-panel"><div id="fnsnAwardVote" class="fnsn-list"></div><div class="fnsn-winner"><h3>🌟 Artista elegido</h3><div id="fnsnAwardWinner">Todavía no hay un artista elegido.</div></div></div></section>
@@ -877,20 +880,23 @@
   <script src="src/principal/config.js?v=8"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
-  <script src="src/principal/app.js?v=36"></script>
+  <script src="src/principal/app.js?v=37"></script>
   <script src="src/navidad/navidad2026.js?v=11"></script>
+  <script src="src/navidad/cabana.js?v=3"></script>
+  <script src="src/navidad/navidad-futuro.js?v=4"></script>
   <script src="src/comunidad/bands.js?v=8"></script>
   <script src="src/colegio/carnet-holo.js?v=2"></script>
   <script src="src/juegos/department-arcade.js?v=1"></script>
   <script src="src/juegos/role-games.js?v=1"></script>
   <script src="src/juegos/department-games.js?v=11"></script>
-  <script src="src/departamentos/departments.js?v=20"></script>
+  <script src="src/departamentos/departments.js?v=21"></script>
   <script src="src/colegio/rol-escolar.js?v=4"></script>
   <script src="src/colegio/rol-extras.js?v=3" defer></script>
   <script src="src/comunidad/fnafhs-comunidad.js?v=6"></script>
   <script src="src/juegos/misiones-semanales.js?v=1"></script>
   <link rel="stylesheet" href="src/colegio/rol-escolar.css?v=6">
-  <script src="src/comunidad/fnsn-campus.js?v=3"></script>
+  <script src="src/comunidad/fnsn-campus.js?v=4"></script>
+  <script src="src/colegio/insignias.js?v=1"></script>
   <script src="src/navidad/feed-temas.js?v=1"></script>
 <script src="src/principal/nav-simple.js?v=1"></script>
 <script src="src/radio/radio.js?v=5"></script>
