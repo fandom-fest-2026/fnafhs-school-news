@@ -2,6 +2,17 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
+  <script>
+    // La copia de GitHub Pages es solo estática: ahí la API (PHP) no corre y el login da "405 Not Allowed".
+    // Quien entre por github.io pasa a la web real en Hostinger, con la misma página, ?consulta y #enlace.
+    (function () {
+      var REAL = "https://graceful-bisque-pheasant-09.hostingersite.com";
+      if (/\.github\.io$/i.test(location.hostname)) {
+        var p = location.pathname.replace(/^\/fnafhs-school-news(?=\/|$)/i, "") || "/";
+        location.replace(REAL + p + location.search + location.hash);
+      }
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#2a0f6b">
   <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="FNAFHS">

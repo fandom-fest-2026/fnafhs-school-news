@@ -1,6 +1,6 @@
 /* Caché sencilla: los archivos del colegio cargan al instante y sin gastar datos.
    Solo se guardan archivos de este mismo sitio; la API (/api) nunca pasa por aquí, salvo las imágenes públicas. */
-const CACHE = "fnafhs-v34";
+const CACHE = "fnafhs-v35";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
