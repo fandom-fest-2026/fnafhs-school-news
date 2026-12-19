@@ -1,7 +1,9 @@
 # Todo /api pasa por index.php; las carpetas internas no se pueden abrir desde el navegador.
 Options -Indexes
 RewriteEngine On
-RewriteRule ^(lib|rpc|sql|tools)(/|$) - [F,L]
+# Bloquea abrir archivos internos (pero deja pasar las rutas de la API como /api/rpc/<nombre>)
+RewriteRule ^(lib|rpc|sql|tools)/.*\.[A-Za-z0-9]+$ - [F,L]
+RewriteRule ^(lib|rpc|sql|tools)/?$ - [F,L]
 RewriteRule ^config\.local\.php$ - [F,L]
 RewriteRule ^tools-translate\.py$ - [F,L]
 RewriteCond %{HTTP:Authorization} .
