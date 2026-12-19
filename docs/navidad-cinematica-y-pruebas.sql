@@ -13,9 +13,9 @@ UPDATE public.christmas_secret
 SET test_user_id = '6ae24c7a-5aea-4976-a33b-28e62ce92f62'
 WHERE id = 1;
 
--- 2) Fecha oficial: sábado 19 de diciembre, 2:30 p. m. (hora de Perú)
+-- 2) Fecha oficial: sábado 19 de diciembre, 3:30 p. m. (hora de Perú)
 UPDATE public.christmas_secret
-SET unlock_at = '2026-12-19 14:30:00-05'
+SET unlock_at = '2026-12-19 15:30:00-05'
 WHERE id = 1;
 
 -- 3) El video de la cinemática viaja DENTRO del contenido secreto:

@@ -2211,7 +2211,7 @@ document.addEventListener("submit", (event) => {
 
 
   // Especial Navidad 2026: bloqueo y vista previa exclusiva para administradores.
-  const CHRISTMAS_UNLOCK_AT = new Date("2026-12-19T14:30:00-05:00").getTime(); // igual que christmas_secret.unlock_at
+  const CHRISTMAS_UNLOCK_AT = new Date("2026-12-19T15:30:00-05:00").getTime(); // igual que christmas_secret.unlock_at
   let christmasTimer = null;
   const CHRISTMAS_BREAK_MS = 8000; // duración TOTAL de la animación de la cadena (en milisegundos)
   function injectChristmasUnlockStyles(){
