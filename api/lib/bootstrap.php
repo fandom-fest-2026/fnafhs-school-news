@@ -22,6 +22,8 @@ function cfg(): array {
         $pw = @posix_getpwuid(posix_geteuid());
         if (!empty($pw['dir'])) $candidates[] = $pw['dir'] . '/fnafhs_config.php';
     }
+    // Carpeta del sitio en Hostinger (junto a public_html, no se publica): domains/<sitio>/fnafhs_config.php
+    $candidates[] = dirname(__DIR__, 3) . '/fnafhs_config.php';
     $candidates[] = dirname(__DIR__, 5) . '/fnafhs_config.php';
     $candidates[] = dirname(__DIR__) . '/config.local.php'; // solo para desarrollo, ignorado por git
     foreach ($candidates as $c) {
