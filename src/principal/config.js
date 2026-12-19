@@ -1,4 +1,6 @@
-// Supabase Project URL y anon/public key (no uses service_role aquí)
-window.SUPABASE_URL='https://nxgprxehhenswkgafpgb.supabase.co';
-window.SUPABASE_ANON_KEY='sb_publishable_FrF12mkeCSrS_g-XzgEDkQ_xJIe0nfV';
+// La web ya no usa Supabase: los datos vienen de la API propia en /api (PHP + MySQL en Hostinger).
+// Las variables SUPABASE_* se mantienen solo porque el código las revisa antes de crear el cliente;
+// no son claves de nada. Las credenciales de la base viven solo en el servidor.
+window.SUPABASE_URL='api';
+window.SUPABASE_ANON_KEY='no-key';
 window.SUPABASE_STORAGE_BUCKET = 'article-images';

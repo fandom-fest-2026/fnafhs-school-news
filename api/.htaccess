@@ -1,0 +1,13 @@
+# Todo /api pasa por index.php; las carpetas internas no se pueden abrir desde el navegador.
+Options -Indexes
+RewriteEngine On
+RewriteRule ^(lib|rpc|sql|tools)(/|$) - [F,L]
+RewriteRule ^config\.local\.php$ - [F,L]
+RewriteRule ^tools-translate\.py$ - [F,L]
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.php [L,QSA]
+<FilesMatch "\.(py|sql|md)$">
+  Require all denied
+</FilesMatch>
