@@ -1,0 +1,11 @@
+BANNER NAVIDEÑO
+===============
+Pon aquí tu banner con este nombre exacto:   navidad-banner.webp   (también sirve .jpg/.png si cambias el nombre en navidad-tema.js, línea BANNER_IMG)
+
+Medidas recomendadas
+  · 1600 x 500 px (proporción 16:5). Se ve completo en computador.
+  · En celular se recorta un poco a los lados (proporción 16:9), así que deja lo importante (texto/personajes) en el CENTRO.
+  · Peso ideal: menos de 300 KB (formato .webp).
+
+Mientras no exista ese archivo, la página muestra un banner festivo automático con la cuenta atrás para Navidad.
+Para que el banner lleve a algún sitio al hacer clic, escribe el enlace en BANNER_LINK dentro de navidad-tema.js (ej. "#navidad2026").

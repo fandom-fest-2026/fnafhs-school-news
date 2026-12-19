@@ -2211,7 +2211,7 @@ document.addEventListener("submit", (event) => {
 
 
   // Especial Navidad 2026: bloqueo y vista previa exclusiva para administradores.
-  const CHRISTMAS_UNLOCK_AT = new Date("2026-12-20T13:30:00-05:00").getTime();
+  const CHRISTMAS_UNLOCK_AT = new Date("2026-12-19T14:30:00-05:00").getTime(); // igual que christmas_secret.unlock_at
   let christmasTimer = null;
   const CHRISTMAS_BREAK_MS = 8000; // duración TOTAL de la animación de la cadena (en milisegundos)
   function injectChristmasUnlockStyles(){
@@ -2533,15 +2533,62 @@ document.addEventListener("submit", (event) => {
   // (función get_christmas_content) solo a administradores o cuando la hora REAL
   // del servidor ya pasó. Cambiar la hora o el HTML desde "Inspeccionar" no sirve.
   const christmasState={loaded:false,loading:false,tries:0};
+  const CHRISTMAS_INTRO_KEY="fnafhs_navidad2026_intro_visto";
+  let christmasBreakWait=null,christmasBreakDone=null; // promesa: la cadena termina de romperse
+  // Cuenta autorizada para pruebas (christmas_secret.test_user_id). Lo confirma el servidor.
+  const christmasTester={uid:null,is:false,checked:false,checking:false,force:false};
+  function checkChristmasTester(){
+    const uid=state.session?.user?.id||null;
+    if(uid!==christmasTester.uid)Object.assign(christmasTester,{uid,is:false,checked:false,checking:false,force:false});
+    if(!uid||christmasTester.checked||christmasTester.checking||!state.client)return;
+    christmasTester.checking=true;
+    state.client.rpc("is_christmas_test_user")
+      .then(({data,error})=>{christmasTester.is=!error&&data===true;})
+      .catch(()=>{})
+      .finally(()=>{christmasTester.checking=false;christmasTester.checked=true;updateChristmasGate();});
+  }
+  function syncChristmasTestButton(lock,show){
+    let b=$("#christmasTestUnlock");
+    if(!show){if(b)b.remove();return;}
+    if(b)return;
+    b=document.createElement("button");
+    b.id="christmasTestUnlock";b.type="button";
+    b.textContent="🧪 Probar desbloqueo (cuenta de pruebas)";
+    Object.assign(b.style,{display:"block",margin:"14px auto 0",padding:"11px 17px",border:"1px dashed #e8c77d",borderRadius:"999px",background:"#00000055",color:"#ffe8ac",font:"700 12px var(--sans)",cursor:"pointer"});
+    b.addEventListener("click",()=>{christmasTester.force=true;updateChristmasGate();});
+    const foot=lock.querySelector(".christmas-lock-foot");
+    if(foot)foot.after(b);else lock.querySelector(".christmas-lock-card")?.appendChild(b);
+  }
+  // ¿Toca mostrar la cinemática? Usuarios normales: una vez por dispositivo. Cuenta de pruebas: siempre.
+  // Administradores: no, salvo que abran la página con ?intro=1 para verla.
+  function christmasIntroDue(){
+    if(isChristmasAdmin())return /[?&]intro=1(&|$)/.test(location.search);
+    if(christmasTester.is)return true;
+    try{return localStorage.getItem(CHRISTMAS_INTRO_KEY)!=="1";}catch(_){return true;}
+  }
+  function markChristmasIntroSeen(){
+    if(isChristmasAdmin()||christmasTester.is)return;
+    try{localStorage.setItem(CHRISTMAS_INTRO_KEY,"1");}catch(_){}
+  }
   async function loadChristmasContent(){
     if(christmasState.loaded||christmasState.loading)return;
     christmasState.loading=true;
     const box=$("#christmas2026Content");
+    const cinema=window.FNAFHSChristmasCinematic;
+    const waitFor=christmasBreakWait; // cadena rompiéndose (si la hay): el video espera a que termine
+    const introDue=!!cinema&&christmasIntroDue();
+    // Mientras se confirma el video, la página de la sorpresa no se deja ver
+    if(introDue){cinema.injectStyle();document.body.classList.add("christmas-intro-pending");}
     if(box&&!box.childElementCount)box.innerHTML='<p class="christmas-lead" style="text-align:center">🎁 Abriendo la sorpresa…</p>';
     try{
       if(!state.client)throw new Error("sin cliente");
       const {data,error}=await state.client.rpc("get_christmas_content");
       if(error||!data)throw error||new Error("sin datos");
+      // CINEMÁTICA: video a pantalla completa, sin pausa ni cierre, y recién después la sorpresa
+      if(introDue&&data.intro_video_url){
+        const watched=await cinema.run({url:data.intro_video_url,waitFor});
+        if(watched)markChristmasIntroSeen();
+      }
       const quick=$("#christmasQuickHost");
       if(quick)quick.innerHTML=data.quick_html||"";
       if(box)box.innerHTML=data.content_html||"";
@@ -2557,6 +2604,9 @@ document.addEventListener("submit", (event) => {
           if(location.hash==="#navidad2026")loadChristmasContent();
         },2500);
       }else christmasState.loading=false;
+    }finally{
+      // La sorpresa ya está lista detrás: se quita el video con un desvanecido
+      if(cinema&&(christmasState.loaded||christmasState.tries>40)){cinema.close();document.body.classList.remove("christmas-intro-pending");}
     }
   }
 
@@ -2568,7 +2618,9 @@ document.addEventListener("submit", (event) => {
     if(!lock)return;
     const onPage=location.hash==="#navidad2026";
     const admin=isChristmasAdmin();
-    const remaining=CHRISTMAS_UNLOCK_AT-Date.now();
+    if(onPage&&!admin&&CHRISTMAS_UNLOCK_AT>Date.now())checkChristmasTester();
+    // La cuenta de pruebas puede simular el desbloqueo con su botón (antes de la fecha real)
+    const remaining=christmasTester.force?0:CHRISTMAS_UNLOCK_AT-Date.now();
     const locked=onPage&&!admin&&remaining>0;
     const wasLocked=document.body.classList.contains("christmas-is-locked");
     const bursting=onPage&&document.body.classList.contains("christmas-unlocked");
@@ -2578,11 +2630,15 @@ document.addEventListener("submit", (event) => {
     // Si ya se había cargado y ahora vuelve a estar bloqueado (p. ej. un admin cerró sesión),
     // se recarga la página para que no quede nada del especial en memoria.
     if(locked&&christmasState.loaded){location.reload();return;}
+    syncChristmasTestButton(lock,locked&&christmasTester.is);
+    // ¿Se está rompiendo la cadena ahora? Si sí, el video espera a que termine la animación.
+    const breaking=onPage&&remaining<=0&&wasLocked&&document.body.dataset.christmasWasLocked==="1";
+    if(breaking)christmasBreakWait=new Promise(r=>{christmasBreakDone=r;});
     if(onPage&&!locked)loadChristmasContent();
     if(locked){document.body.dataset.christmasWasLocked="1";ensureChainFx(lock);}
     // Solo se "rompe la cadena" si seguimos en la página y la fecha YA llegó.
     // Sin esto, salir del apartado (atrás/adelante) lanzaba la animación sin sorpresa.
-    if(onPage&&remaining<=0&&wasLocked&&document.body.dataset.christmasWasLocked==="1"){
+    if(breaking){
       injectChristmasUnlockStyles();
       ["#christmasDays","#christmasHours","#christmasMinutes","#christmasSeconds"].forEach(sel=>{const n=$(sel);if(n)n.textContent="00";});
       window.setTimeout(()=>{
@@ -2601,6 +2657,7 @@ document.addEventListener("submit", (event) => {
         lock.querySelector("#christmasChainFx")?.remove();
         lock.classList.remove("has-fx");
         const rowEl=lock.querySelector(".christmas-lock-chain");if(rowEl)rowEl.style.minHeight="";
+        if(christmasBreakDone){christmasBreakDone();christmasBreakDone=null;} // ahora sí puede salir el video
       },CHRISTMAS_BREAK_MS+100);
       delete document.body.dataset.christmasWasLocked;
     }
