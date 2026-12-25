@@ -1,14 +1,8 @@
 <?php
-// Entrada única de la API: /api/<ruta>. Reemplaza a Supabase (datos, funciones, sesión, archivos y "tiempo real").
+// Entrada única de la API: /api/<ruta>. Solo reparte cada petición; las reglas viven en contextos/ (ver DOMINIO.md).
 declare(strict_types=1);
 
-require __DIR__ . '/lib/bootstrap.php';
-require __DIR__ . '/lib/schema.php';
-require __DIR__ . '/lib/query.php';
-require __DIR__ . '/lib/helpers.php';
-require __DIR__ . '/lib/hooks.php';
-require __DIR__ . '/lib/auth.php';
-require __DIR__ . '/lib/storage.php';
+require __DIR__ . '/compartido/cargar.php';
 
 ini_set('display_errors', '0');
 header('X-Content-Type-Options: nosniff');
@@ -35,9 +29,8 @@ try {
     if ($method === 'POST' && $path === 'query') {
         json_out(run_query(json_input(), $uid));
     } elseif ($method === 'POST' && preg_match('#^rpc/([a-z0-9_]+)$#', $path, $m)) {
-        $file = __DIR__ . '/rpc/' . $m[1] . '.php';
-        if (!is_file($file)) throw new ApiError("Could not find the function public.{$m[1]}", 404, 'PGRST202');
-        $fn = require $file;
+        $fn = caso_de_uso($m[1]);
+        if ($fn === null) throw new ApiError("Could not find the function public.{$m[1]}", 404, 'PGRST202');
         $pdo = db();
         $pdo->beginTransaction();
         try {

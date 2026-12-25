@@ -1,4 +1,6 @@
-"""Traduce expresiones SQL de Postgres (políticas/funciones de Supabase) a MySQL/MariaDB."""
+"""Traduce expresiones SQL de Postgres (políticas/funciones de Supabase) a MySQL/MariaDB.
+
+Histórico: se usó una sola vez en la migración. Los permisos vigentes se editan en contextos/<contexto>/infraestructura/permisos.php."""
 import re, json, sys
 
 def find_close(s, i):
