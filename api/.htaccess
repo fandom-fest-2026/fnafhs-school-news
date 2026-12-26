@@ -4,6 +4,8 @@ RewriteEngine On
 # Bloquea abrir archivos internos (pero deja pasar las rutas de la API como /api/rpc/<nombre>)
 RewriteRule ^(lib|rpc|sql|tools)/.*\.[A-Za-z0-9]+$ - [F,L]
 RewriteRule ^(lib|rpc|sql|tools)/?$ - [F,L]
+# Código interno de la API (los nombres viejos lib/ y rpc/ siguen bloqueados por si quedaran archivos en el servidor)
+RewriteRule ^(compartido|contextos)(/|$) - [F,L]
 RewriteRule ^config\.local\.php$ - [F,L]
 RewriteRule ^tools-translate\.py$ - [F,L]
 RewriteCond %{HTTP:Authorization} .
